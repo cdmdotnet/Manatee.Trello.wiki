@@ -17,7 +17,7 @@ If you would like to use a different REST client, you will have to build the pro
 
 - IRestResponse<T> - Extends IRestResponse to add a typed Data property.
 
-Once you have your implementations, set the RestRequestProvider property on the IRestClientProvider to the IRestRequestProvider implementation, then set the RestClientProvider property on the TrelloServiceConfiguration class to the IRestClientProvider implementation.  Now your TrelloService instance will use your preferred REST provider.
+Once you have your implementations, set the RestRequestProvider property on the IRestClientProvider to the IRestRequestProvider implementation, then set the RestClientProvider property on the TrelloServiceConfiguration class to the IRestClientProvider implementation.
 
     public class MyRestRequestProvider : IRestRequestProvider
     {
