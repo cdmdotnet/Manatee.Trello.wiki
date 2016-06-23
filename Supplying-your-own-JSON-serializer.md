@@ -1,4 +1,4 @@
-In addition to configuring Manatee.Trello to use a custom REST provider, you can also instruct the library to use a custom JSON serializer.  Two serializers are available on Nuget already:
+You can instruct the library to use a custom JSON serializer.  Two serializers are available on Nuget already:
 
 - [Manatee.Json](https://www.nuget.org/packages/Manatee.Trello.ManateeJson/) - This is my own JSON serializer, and it's the best... because it's mine.
 
