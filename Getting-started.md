@@ -116,7 +116,7 @@ The AppKey and UserToken must be supplied by existing users of Trello.  All requ
 
 *New functionality as of v1.3.0*
 
-Manatee.Trello can use multiple authorizations simultaneously.  This can be extremely useful when bridging two systems.  By using multiple authorizations, you can be consistent between the two systems (the correct users make cards or add comments, etc.).
+Manatee.Trello can use multiple authorizations simultaneously.  This can be extremely useful when bridging two systems or user profiles.  By using multiple authorizations, you can be consistent between the two systems (the correct users make cards or add comments, etc.).
 
 To enable this, simply create a new instance of teh `TrelloAuthorization` class and pass it into the constructor of your entity.  The authorization will be retained throughout the lifetime of that entity.
 
