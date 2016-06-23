@@ -1,4 +1,4 @@
-Manatee.Trello is a .Net wrapper for [Trello’s RESTful API](https://trello.com/docs/api/index.html) written C#.  The goal of this library is to expose the functionality of Trello as an intuitive, fully object-oriented design which implements a _Lazy Initialization_ design pattern; that is, no object is loaded until its details have been requested.
+Manatee.Trello is a .Net wrapper for [Trello’s RESTful API](https://developers.trello.com/advanced-reference) written C#.  The goal of this library is to expose the functionality of Trello as an intuitive, fully object-oriented design which implements a _Lazy Initialization_ design pattern; that is, no object is loaded until its details have been requested.
 
 Every object possesses the properties one would expect to find by simply using the [Trello web UI](http://trello.com).  For example, a Board has a collection of Lists, each of which has a collection of Cards.  A Card also references back to the List and Board in which it is contained.  All objects are also cached so that memory is not wasted on multiple references to a single object.
 
