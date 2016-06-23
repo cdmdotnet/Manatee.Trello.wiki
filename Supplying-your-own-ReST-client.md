@@ -1,6 +1,6 @@
 Manatee.Trello has no default REST provider.  However, two additional Nuget packages [Manatee.Trello.RestSharp](https://www.nuget.org/packages/Manatee.Trello.RestSharp/) and [Manatee.Trello.WebApi](https://www.nuget.org/packages/Manatee.Trello.WebApi/) are available which provide compatible REST providers.
 
-- Manatee.Trello.RestSharp is backed by (you guessed it) [RestSharp](http://restsharp.org/).  There have been some [issues](https://trello.com/c/9oqS8oxg) with the .Net 4.5+ versions.
+- Manatee.Trello.RestSharp is backed by (you guessed it) [RestSharp](http://restsharp.org/).  There have been some [issues](https://trello.com/c/9oqS8oxg) with the .Net 4.5+ versions, so it's suggested you don't use this one unless you are using .Net 4.0 or earlier.
 - Manatee.Trello.WebApi is backed by the ASP.Net WebApi libraries.  Only .Net 4.5+ is supported for this library.
 
 If you would like to use a different REST client, you will have to build the provider yourself.  The Manatee.Trello.Rest namespace contains a number of interfaces which must be implemented in order to use your preferred REST provider.
