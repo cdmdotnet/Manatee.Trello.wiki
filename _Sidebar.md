@@ -18,6 +18,6 @@
 
 [Webhooks](/gregsdennis/Manatee.Trello/wiki/Webhooks)
 
+[PowerUps](/gregsdennis/Manatee.Trello/wiki/PowerUps)
+
 [Support](/gregsdennis/Manatee.Trello/wiki/Support)
-
-
