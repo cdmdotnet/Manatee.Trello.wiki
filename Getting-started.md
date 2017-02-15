@@ -4,7 +4,7 @@ Before entities can be created, Manatee.Trello must be configured using the `Tre
 
 - Application Key & User Token - These identify the application and provide access to Trello data.  The user token is not explicitly required, but without it you will only gain read-only access to publicly available information.
 - JSON Serializer/Deserializer/Factory - The serializer & deserializer facilitate object data translation between Trello's servers and Manatee.Trello.  The factory allows Manatee.Trello to create JSON objects internally.  More information can be found on the [Json Serializer](Json) page.
-- REST Provider - This facilitates communications between Trello's servers and Manatee.Trello.  More information can be found on the [Rest Provider](Rest) page.
+- REST Provider - This facilitates communication between Trello's servers and Manatee.Trello.  More information can be found on the [Rest Provider](Rest) page.
 
 The `TrelloConfiguration` static class also exposes several other configuration options.  These can be found on the [Configuration](Configuration) page.
 
