@@ -6,7 +6,7 @@ Before entities can be created, Manatee.Trello must be configured using the `Tre
 - JSON Serializer/Deserializer/Factory - The serializer & deserializer facilitate object data translation between Trello's servers and Manatee.Trello.  The factory allows Manatee.Trello to create JSON objects internally.  More information can be found on the [Json Serializer](Json) page.
 - REST Provider - This facilitates communications between Trello's servers and Manatee.Trello.  More information can be found on the [Rest Provider](Rest) page.
 
-The `TrelloConfiguration` static class also exposes several other configuration options.  These can be found on the [Configuration](Config) page.
+The `TrelloConfiguration` static class also exposes several other configuration options.  These can be found on the [Configuration](Configuration) page.
 
 The code below gives an example of configuring Manatee.Trello.
 
