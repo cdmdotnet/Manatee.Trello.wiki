@@ -1,4 +1,4 @@
-##Configuration
+## Configuration
 
 Before entities can be created, Manatee.Trello must be configured using the `TrelloConfiguration`, `TrelloAuthorization`, and `TrelloProcessor` classes.  To do this, several components will be required:
 
@@ -18,7 +18,7 @@ The code below gives an example of configuring Manatee.Trello.
     TrelloAuthorization.Default.AppKey = "[your application key]";
     TrelloAuthorization.Default.UserToken = "[your user token]";
 
-##Reading data
+## Reading data
 
 The Trello API requires all users to supply an application key (AppKey) to access any data.  Supplying only an AppKey enables read-only access publicly-visible data.
 
@@ -28,7 +28,7 @@ For example, to find all cards which exist on a public board, simply instantiate
     var board = new Board("[your board id]");
     var cards = board.Cards;
 
->**Tip:** You can filter most collection types using the `Filter()` extension method.  For example, you can use `board.Cards.Filter(CardFilter.Closed)` to get all archived cards for the board.  For consistency, the extension method will return a new collection object.
+> **Tip:** You can filter most collection types using the `Filter()` extension method.  For example, you can use `board.Cards.Filter(CardFilter.Closed)` to get all archived cards for the board.  For consistency, the extension method will return a new collection object.
 
 It should be noted that no API calls have yet been made.  It's not until we actually enumerate the cards that the data is accessed.  If we had instead accessed one of the non-collection properties on the board, a call would have been made to download the board's data.  This would be a separate call than the one used to download the cards.  So if we were to print out the board's name and all of the names of the cards, a total of two calls will be made.
 
@@ -41,13 +41,13 @@ It should be noted that no API calls have yet been made.  It's not until we actu
         Console.Writeline(card);
     }
 
->**NOTE:** Some of the objects on Trello (most notably cards) have a `shortLink` ID.  This is visible in the URL when viewing a card in a browser.  These IDs can be passed into the constructors of Manatee.Trello objects.  However a call will be made when accessing the `Id` property on these object.  This call is skipped when accessing the `Id` property for an object which has been instantiated using the full 24-character ID.
+> **NOTE:** Some of the objects on Trello (most notably cards) have a `shortLink` ID.  This is visible in the URL when viewing a card in a browser.  These IDs can be passed into the constructors of Manatee.Trello objects.  However a call will be made when accessing the `Id` property on these object.  This call is skipped when accessing the `Id` property for an object which has been instantiated using the full 24-character ID.
 
-##Writing data
+## Writing data
 
 Writing (changing data, adding cards, etc.) is enabled by additionally supplying a user token (UserToken).  When a UserToken is supplied, access is granted based on the user who supplied the UserToken.
 
->**NOTE** When a UserToken is created, various levels of access are granted.  It may be that the specific UserToken was created with read-only access.  But even in these cases, you can still read the member's private data.
+> **NOTE** When a UserToken is created, various levels of access are granted.  It may be that the specific UserToken was created with read-only access.  But even in these cases, you can still read the member's private data.
 
 The following code adds a card to a list then assigns the first member of the board to the card.
 
@@ -66,7 +66,7 @@ There are a total of four calls being made here:
 - Adding a card to the list.
 - Assigning a the member to the card.
 
-##Searching for entities
+## Searching for entities
 
 Trello has the ability to search any board, organization, or card for certain text.  This ability is exposed through the `Search` object.  With this object, you can specify the search query, the entities in which to search, which types of entities to return, and the maximum number of each type of entity to return.
 
@@ -78,7 +78,7 @@ The following code searches a specified board for a maximum of 100 cards which c
     var results = new Search(query, 100, SearchModelType.Cards, new IQueryable[] {board});
     Console.Writeline(results.Cards.Count());
 
->**NOTE:**  All collection objects implement IEnumerable<T>, so the `Count()` method is the `Enumerable.Count()` method defined in System.Linq.
+> **NOTE:**  All collection objects implement IEnumerable<T>, so the `Count()` method is the `Enumerable.Count()` method defined in System.Linq.
 
 While the context list can contain any object, only the first 24 each of boards, organizations, and cards will be included in the search.  This is a limitation from Trello, not this wrapper.  Also, the `SearchModelType` values may be combined using the bit-wise OR operator '`|`'.
 
@@ -100,11 +100,11 @@ You can also build queries using the `SearchFor` class.  This class contains a n
     var results = new Search(query, 100, SearchModelType.Cards, new IQueryable[] {board});
     Console.Writeline(results.Cards.Count());
 
->**NOTE:**  All of the methods available on `SearchFor` are also created as extension methods which allow the chaining above.  The extension methods all start with `And`.
+> **NOTE:**  All of the methods available on `SearchFor` are also created as extension methods which allow the chaining above.  The extension methods all start with `And`.
 
 This query produces the string `"@me comment:trello due:week"`.  See [Trello's blog post](http://help.trello.com/customer/portal/articles/1145462-searching-for-cards-all-boards-) for more information on search parameters.  All of these have been implemented.
 
-##More on authorization
+## More on authorization
 
 The AppKey and UserToken must be supplied by existing users of Trello.  All required information regarding obtaining these values may be found on [Trello's developer documentation pages](http://developers.trello.com/authorize).  In short:
 
@@ -112,7 +112,7 @@ The AppKey and UserToken must be supplied by existing users of Trello.  All requ
 - The AppKey is required and will grant read access to all data which is visible to the user who issued it.
 - The UserToken is optional and will grant access as approved by the user who issued it.
 
->**Note:**  A UserToken is a string, whereas the `Token` object will provide information on a UserToken, including the name of the application that requested it and the member who created it.
+> **Note:**  A UserToken is a string, whereas the `Token` object will provide information on a UserToken, including the name of the application that requested it and the member who created it.
 
 *New functionality as of v1.3.0*
 
@@ -129,7 +129,7 @@ To enable this, simply create a new instance of teh `TrelloAuthorization` class 
 
 This authorization parameter is optional.  The entity will use `TrelloAuthorization.Default` in its absence.
 
-##Error handling
+## Error handling
 
 Manatee.Trello will pass on any errors returned by Trello's API wrapped in a `TrelloInteractionException`.
 

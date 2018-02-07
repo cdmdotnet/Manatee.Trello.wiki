@@ -66,8 +66,8 @@ That's about it for the definition.  Now, the `Board.PowerUps` property will ret
 
 We start by looking at the data that is returned when we call all of the power-up-related properties.
 
->**NOTE** This data assumes that Custom Fields is the only power-up active on the board.  Otherwise, there will be an entry for each plugin.
->**NOTE** To create this data, I had to add the Custom Fields plugin to a board, define a field of each type, and then apply data to a card for each field.
+> **NOTE** This data assumes that Custom Fields is the only power-up active on the board.  Otherwise, there will be an entry for each plugin.
+> **NOTE** To create this data, I had to add the Custom Fields plugin to a board, define a field of each type, and then apply data to a card for each field.
 
 - `Board.PowerUps`
 
@@ -189,7 +189,7 @@ To get the data (in a convenient fashion) we create a couple extension methods: 
 		}
 	}
 
->**NOTE** The `TryGetPowerUp()` method is an extension on the board that caches the power-up per board.  It just helps reduces the number of calls.
+> **NOTE** The `TryGetPowerUp()` method is an extension on the board that caches the power-up per board.  It just helps reduces the number of calls.
 
 Now the client can simply call `card.CustomFields()` to get all of the custom field data.
 
