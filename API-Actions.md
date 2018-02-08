@@ -23,7 +23,7 @@ This property determines which fields will be downloaded when an action is fetch
 
 These correspond to the associated instance properties.  The default is all fields.
 
-At a minimum `Type` should be returned to ensure that [`ToString`](tostring) works properly.
+At a minimum `Type` should be returned to ensure that [`ToString`](#tostring) works properly.
 
 ### `CreationDate`
 
