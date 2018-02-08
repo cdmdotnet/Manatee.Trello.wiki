@@ -15,6 +15,6 @@ In addition to the `TrelloConfiguration` static class, there is also a `TrelloPr
 
 See [Request Processing](Requests) for more information on how requests are processed.
 
-## Default configuration
+# Default configuration
 
 Manatee.Trello will provide fallback implementations for the cache and log.  The cache is a simple, thread-safe, list-based cache, and the log only writes to the Debug window.  These will be used whenever these properties are set to `null`.

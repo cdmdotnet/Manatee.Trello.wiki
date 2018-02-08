@@ -1,4 +1,4 @@
-## Configuration
+# Configuration
 
 Before entities can be created, Manatee.Trello must be configured using the `TrelloConfiguration`, `TrelloAuthorization`, and `TrelloProcessor` classes.  To do this, several components will be required:
 
@@ -18,7 +18,7 @@ The code below gives an example of configuring Manatee.Trello.
     TrelloAuthorization.Default.AppKey = "[your application key]";
     TrelloAuthorization.Default.UserToken = "[your user token]";
 
-## Reading data
+# Reading data
 
 The Trello API requires all users to supply an application key (AppKey) to access any data.  Supplying only an AppKey enables read-only access publicly-visible data.
 
@@ -43,7 +43,7 @@ It should be noted that no API calls have yet been made.  It's not until we actu
 
 > **NOTE:** Some of the objects on Trello (most notably cards) have a `shortLink` ID.  This is visible in the URL when viewing a card in a browser.  These IDs can be passed into the constructors of Manatee.Trello objects.  However a call will be made when accessing the `Id` property on these object.  This call is skipped when accessing the `Id` property for an object which has been instantiated using the full 24-character ID.
 
-## Writing data
+# Writing data
 
 Writing (changing data, adding cards, etc.) is enabled by additionally supplying a user token (UserToken).  When a UserToken is supplied, access is granted based on the user who supplied the UserToken.
 
@@ -66,7 +66,7 @@ There are a total of four calls being made here:
 - Adding a card to the list.
 - Assigning a the member to the card.
 
-## Searching for entities
+# Searching for entities
 
 Trello has the ability to search any board, organization, or card for certain text.  This ability is exposed through the `Search` object.  With this object, you can specify the search query, the entities in which to search, which types of entities to return, and the maximum number of each type of entity to return.
 
@@ -104,7 +104,7 @@ You can also build queries using the `SearchFor` class.  This class contains a n
 
 This query produces the string `"@me comment:trello due:week"`.  See [Trello's blog post](http://help.trello.com/customer/portal/articles/1145462-searching-for-cards-all-boards-) for more information on search parameters.  All of these have been implemented.
 
-## More on authorization
+# More on authorization
 
 The AppKey and UserToken must be supplied by existing users of Trello.  All required information regarding obtaining these values may be found on [Trello's developer documentation pages](http://developers.trello.com/authorize).  In short:
 
@@ -129,7 +129,7 @@ To enable this, simply create a new instance of teh `TrelloAuthorization` class 
 
 This authorization parameter is optional.  The entity will use `TrelloAuthorization.Default` in its absence.
 
-## Error handling
+# Error handling
 
 Manatee.Trello will pass on any errors returned by Trello's API wrapped in a `TrelloInteractionException`.
 

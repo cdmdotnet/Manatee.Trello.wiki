@@ -42,6 +42,6 @@ That's it.  Manatee.Trello will now call your REST provider through the wrappers
 
 >**Note:**  If your REST provider allows using a custom JSON serializer, it is suggested that you code your `IRestClientProvider` implementation to be configurable through the use of the `TrelloServiceConfiguration` class.  I have provded a serializer implementation backed by [Manatee.Json](https://www.nuget.org/packages/Manatee.Trello.ManateeJson/).  See the JSON Serializer section of this wiki for more details on using a custom JSON serializer.
 
-####Error handling
+# Error handling
 
 Manatee.Trello is designed to expect exceptions from the REST provider it is given.  This means that your REST client wrapper implementation (or the client itself) should throw exceptions when receiving invalid data.

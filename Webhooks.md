@@ -2,7 +2,7 @@ As an alternative to simply letting entities expire and refresh when they are re
 
 Manatee.Trello can interpret these Actions and apply any changes to affected entities.  It should be noted that this does not automatically disable the default update mechanism.
 
-## Creating webhooks
+# Creating webhooks
 
 Registering webhooks has been made simple through one of the `Webhook<T>` constructors which takes an object implementing the `ICanWebhook` interface.  Like the constructors for the other objects, the second constructor on the `Webhook<T>` class takes an ID and downloads the data for a webhook that has already been created.
 
@@ -15,7 +15,7 @@ The URI which is passed in must be set up to receive POST messages.  Beyond that
 
 > **NOTE:** Only entities are updated automatically.  Collections (e.g. the Cards property on the List entity) are not affected.
 
-## Working with webhooks
+# Working with webhooks
 
 There are several properties on the webhook object which can be edited in order to modify the behavior of webhooks.
 

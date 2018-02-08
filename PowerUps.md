@@ -9,11 +9,11 @@ Current implementations include:
 
 This section describes the base functionality in Manatee.Trello for implementing power-ups, using the Custom Fields power-up (provided by Manatee.Trello.CustomFields) as an example.
 
-## Data organization
+# Data organization
 
 Trello exposes data in two forms: the power-up definition and the associated data.
 
-### Power-up definitions
+## Power-up definitions
 
 Each board determines the set of active power-ups.  Boards under free accounts can have only a single power-up active at a time, while paid accounts can have multiple.  Definitions are available on the board via the `Board.PowerUps` property.
 
@@ -21,7 +21,7 @@ Unless a specific implementation has been registered (see *Creating your own pow
 
 A power-up definition specifies the power-up global ID (unique across all boards), the name, and a URL to a JSON object containing more meta-data regarding the power-up.
 
-### Power-up data
+## Power-up data
 
 Power-ups can enhance the functionality of boards and cards.  Each of these objects in Manatee.Trello exposes a `PowerUpData` property that can be used to get a collection of data objects (`PowerUpData`) that reveals the enhanced data for that item.  (Trello says that power-ups can enhance organizations, too, but they don't have that exposed.  The `Organization.PowerUpData` property will therefore likely throw an exception.  I have it there for completeness.)
 
@@ -29,13 +29,13 @@ Each data object defines the specific ID for that instance, the ID of the power-
 
 This is as implementation-specific as Manatee.Trello can be.  Making use of this data requires details very specific to a particular power-up.
 
-## Creating your own power-up
+# Creating your own power-up
 
 The Custom Fields power-up has already been implemented.  It will serve as our example.  Note that each implementation will function slightly differently, but this should give you a general idea of how to proceed.
 
 To do this, you'll need to get a hold of the JSON response values directly from the Trello API.
 
-### Implementing the definition
+## Implementing the definition
 
 Every power-up implementation is required to define its unique ID and a constructor that takes an `IJsonPowerUp` object and a `TrelloAuthorization` object.  All power-ups should also register themselves with the `TrelloConfiguration` static class (it makes things easier for the client).  Note that these do not have to be public members.
 
@@ -62,7 +62,7 @@ The `PowerUpBase` abstract class has been provided by Manatee.Trello to get you 
 
 That's about it for the definition.  Now, the `Board.PowerUps` property will return an instance of this class (instead of `UnknownPowerUp`) if the power-up is active.  But just having the power-up definition doesn't really help much, so let's take a look at getting some data.
 
-### Implementing the data
+## Implementing the data
 
 We start by looking at the data that is returned when we call all of the power-up-related properties.
 
