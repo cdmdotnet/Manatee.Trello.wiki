@@ -31,13 +31,13 @@ Gets the date that the action object was created.
 
 ### `Creator`
 
-**Type:** [`Member`](Members)
+**Type:** [`Member`](API-Members)
 
 Gets the member that performed the action.
 
 ### `Data`
 
-**Type:** [`ActionData`](#ActionData)
+**Type:** [`ActionData`](#actiondata)
 
 Gets the data associated with this action.  This object will contain information regarding other objects (boards, lists, cards, etc.) that were affected by this action.
 
@@ -55,7 +55,7 @@ Gets the ID for the action object.
 
 ### `Type`
 
-**Type:** [`ActionType`](#ActionType)
+**Type:** [`ActionType`](#actiontype)
 
 Gets the type of action that was performed.  This property can be used to determine which [`ActionData`](ActionData) properties are pertinent.
 
