@@ -14,6 +14,7 @@
 
 #### API Documentation
 
+- [Configuration](API-Configuration)
 - [Actions](API-Actions)
 - [Boards](API-Boards)
 - [Cards](API-Cards)
