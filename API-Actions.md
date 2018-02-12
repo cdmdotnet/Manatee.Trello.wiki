@@ -6,7 +6,7 @@ Represents an action performed on Trello objects.
 
 ### `Action(string id, TrelloAuthorization auth)`
 
-Creates a new [`Action`](API-Actions.md#action) object.
+Creates a new [`Action`](API-Actions#action) object.
 
 **Parameter:** `id`
 
@@ -14,7 +14,7 @@ The action's ID.
 
 **Parameter:** `auth`
 
-(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration.md#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
@@ -120,7 +120,7 @@ Gets the current list.
 
 #### Remarks
 
-For some action types, this information may be in the [List](API-Actions.md#list-list--get-) properties.
+For some action types, this information may be in the [List](API-Actions#list-list--get-) properties.
 
 ### `List ListBefore { get; }`
 
@@ -128,7 +128,7 @@ Gets the previous list.
 
 #### Remarks
 
-For some action types, this information may be in the [List](API-Actions.md#list-list--get-) properties.
+For some action types, this information may be in the [List](API-Actions#list-list--get-) properties.
 
 ### `Member Member { get; }`
 
@@ -144,7 +144,7 @@ Gets the previous list.
 
 #### Remarks
 
-For some action types, this information may be in the [ListAfter](API-Actions.md#list-listafter--get-) properties.
+For some action types, this information may be in the [ListAfter](API-Actions#list-listafter--get-) properties.
 
 ### `Position OldPosition { get; }`
 
@@ -176,7 +176,7 @@ Gets whether the object was previously archived.
 
 # `ActionType`
 
-Enumerates known types of [`Action`](API-Actions.md#action)s.
+Enumerates known types of [`Action`](API-Actions#action)s.
 
 ## Fields
 
@@ -218,7 +218,7 @@ Indicates a Manatee.Trello.CheckList item was converted to Manatee.Trello.Card.
 
 ### `CopyBoard`
 
-Indicates a [`Board`](API-Boards.md#board) was copied.
+Indicates a [`Board`](API-Boards#board) was copied.
 
 ### `CopyCard`
 
@@ -230,7 +230,7 @@ Indicates a comment was copied from one Manatee.Trello.Card to another.
 
 ### `CreateBoard`
 
-Indicates a [`Board`](API-Boards.md#board) was created.
+Indicates a [`Board`](API-Boards#board) was created.
 
 ### `CreateCard`
 
@@ -254,7 +254,7 @@ Indicates an Manatee.Trello.Attachment.
 
 ### `DeleteBoardInvitation`
 
-Indicates an invitation to a [`Board`](API-Boards.md#board) was rescinded.
+Indicates an invitation to a [`Board`](API-Boards#board) was rescinded.
 
 ### `DeleteCard`
 
@@ -334,7 +334,7 @@ Indicates a Manatee.Trello.Member was removed from a Manatee.Trello.Card.
 
 ### `UnconfirmedBoardInvitation`
 
-Indicates an invitation to a [`Board`](API-Boards.md#board) was created.
+Indicates an invitation to a [`Board`](API-Boards#board) was created.
 
 ### `UnconfirmedOrganizationInvitation`
 
@@ -350,7 +350,7 @@ This value is not supported by Trello's API.
 
 ### `UpdateBoard`
 
-Indicates a [`Board`](API-Boards.md#board) was updated.
+Indicates a [`Board`](API-Boards#board) was updated.
 
 ### `UpdateCard`
 

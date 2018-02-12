@@ -6,7 +6,7 @@ Represents a board.
 
 ### `Board(string id, TrelloAuthorization auth)`
 
-Creates a new instance of the [`Board`](API-Boards.md#board) object.
+Creates a new instance of the [`Board`](API-Boards#board) object.
 
 **Parameter:** `id`
 
@@ -14,7 +14,7 @@ The board's ID.
 
 **Parameter:** `auth`
 
-(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration.md#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
