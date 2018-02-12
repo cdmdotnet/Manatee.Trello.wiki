@@ -14,8 +14,7 @@ The action's ID.
 
 **Parameter:** `auth`
 
-(Optional) Custom authorization parameters. When not provided,
-            Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration.md#-static-trelloauthorization-default-get-) will be used.
 
 ## Properties
 
@@ -57,8 +56,7 @@ Deletes the card.
 
 #### Remarks
 
-This permanently deletes the card from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+This permanently deletes the card from Trello's server, however, this object will remain in memory and all properties will remain accessible.
 
 ### `string ToString()`
 
@@ -122,8 +120,7 @@ Gets the current list.
 
 #### Remarks
 
-For some action types, this information may be in the [`List List { get; }`](API-Actions.md#-list-list-get-)
-            or [`List OldList { get; }`](API-Actions.md#-list-oldlist-get-) properties.
+For some action types, this information may be in the [List](API-Actions.md#-list-list-get-) properties.
 
 ### `List ListBefore { get; }`
 
@@ -131,8 +128,7 @@ Gets the previous list.
 
 #### Remarks
 
-For some action types, this information may be in the [`List List { get; }`](API-Actions.md#-list-list-get-)
-            or [`List OldList { get; }`](API-Actions.md#-list-oldlist-get-) properties.
+For some action types, this information may be in the [List](API-Actions.md#-list-list-get-) properties.
 
 ### `Member Member { get; }`
 
@@ -148,8 +144,7 @@ Gets the previous list.
 
 #### Remarks
 
-For some action types, this information may be in the [`List ListAfter { get; }`](API-Actions.md#-list-listafter-get-)
-            or [`List ListBefore { get; }`](API-Actions.md#-list-listbefore-get-) properties.
+For some action types, this information may be in the [ListAfter](API-Actions.md#-list-listafter-get-) properties.
 
 ### `Position OldPosition { get; }`
 
@@ -171,13 +166,13 @@ Gets an associated power-up.
 
 Gets assocated text.
 
-### `bool? WasArchived { get; }`
-
-Gets whether the object was previously archived.
-
 ### `string Value { get; }`
 
 Gets a custom value associate with the action if any.
+
+### `bool? WasArchived { get; }`
+
+Gets whether the object was previously archived.
 
 # `ActionType`
 
@@ -185,17 +180,9 @@ Enumerates known types of [`Action`](API-Actions.md#-action-)s.
 
 ## Fields
 
-### `Unknown`
-
-Not recognized.  May have been created since the current version of this API.
-
-#### Remarks
-
-This value is not supported by Trello's API.
-
 ### `AddAttachmentToCard`
 
-Indicates an Manatee.Trello.Attachment was added to a Manatee.Trello.Card.
+Indicates an Manatee.Trello.Attachment.
 
 ### `AddChecklistToCard`
 
@@ -203,7 +190,7 @@ Indicates a Manatee.Trello.CheckList was added to a Manatee.Trello.Card.
 
 ### `AddMemberToBoard`
 
-Indicates a Manatee.Trello.Member was added to a Manatee.Trello.Board.
+Indicates a Manatee.Trello.Member.
 
 ### `AddMemberToCard`
 
@@ -211,11 +198,15 @@ Indicates a Manatee.Trello.Member was added to a Manatee.Trello.Card.
 
 ### `AddMemberToOrganization`
 
-Indicates a Manatee.Trello.Member was added to an Manatee.Trello.Organization.
+Indicates a Manatee.Trello.Member.
 
 ### `AddToOrganizationBoard`
 
-Indicates a Manatee.Trello.Organization was added to a Manatee.Trello.Board.
+Indicates a Manatee.Trello.Organization.
+
+### `All`
+
+Indicates all action types
 
 ### `CommentCard`
 
@@ -227,7 +218,7 @@ Indicates a Manatee.Trello.CheckList item was converted to Manatee.Trello.Card.
 
 ### `CopyBoard`
 
-Indicates a Manatee.Trello.Board was copied.
+Indicates a [`Board`](API-Boards.md#-board-) was copied.
 
 ### `CopyCard`
 
@@ -239,7 +230,7 @@ Indicates a comment was copied from one Manatee.Trello.Card to another.
 
 ### `CreateBoard`
 
-Indicates a Manatee.Trello.Board was created.
+Indicates a [`Board`](API-Boards.md#-board-) was created.
 
 ### `CreateCard`
 
@@ -253,13 +244,17 @@ Indicates a Manatee.Trello.List was created.
 
 Indicates an Manatee.Trello.Organization was created.
 
+### `DefaultForCardActions`
+
+Indictes the default set of values returned by Manatee.Trello.Card.Actions.
+
 ### `DeleteAttachmentFromCard`
 
-Indicates an Manatee.Trello.Attachment was deleted from a Manatee.Trello.Card.
+Indicates an Manatee.Trello.Attachment.
 
 ### `DeleteBoardInvitation`
 
-Indicates an invitation to a Manatee.Trello.Board was rescinded.
+Indicates an invitation to a [`Board`](API-Boards.md#-board-) was rescinded.
 
 ### `DeleteCard`
 
@@ -269,6 +264,10 @@ Indicates a Manatee.Trello.Card was deleted.
 
 Indicates an invitation to an Manatee.Trello.Organization was rescinded.
 
+### `DisablePlugin`
+
+Indicates a plugin was disabled.
+
 ### `DisablePowerUp`
 
 Indicates a power-up was disabled.
@@ -277,25 +276,29 @@ Indicates a power-up was disabled.
 
 Indicates a Manatee.Trello.Card was created via email.
 
+### `EnablePlugin`
+
+Indicates a plugin was enabled.
+
 ### `EnablePowerUp`
 
 Indicates a power-up was enabled.
 
 ### `MakeAdminOfBoard`
 
-Indicates a Manatee.Trello.Member was made an admin of a Manatee.Trello.Board.
+Indicates a Manatee.Trello.Member.
 
 ### `MakeNormalMemberOfBoard`
 
-Indicates a Manatee.Trello.Member was made a normal Manatee.Trello.Member of a Manatee.Trello.Board.
+Indicates a Manatee.Trello.Member.
 
 ### `MakeNormalMemberOfOrganization`
 
-Indicates a Manatee.Trello.Member was made a normal Manatee.Trello.Member of an Manatee.Trello.Organization.
+Indicates a Manatee.Trello.Member.
 
 ### `MakeObserverOfBoard`
 
-Indicates a Manatee.Trello.Member was made an observer of a Manatee.Trello.Board.
+Indicates a Manatee.Trello.Member.
 
 ### `MemberJoinedTrello`
 
@@ -303,19 +306,19 @@ Indicates a Manatee.Trello.Member joined Trello.
 
 ### `MoveCardFromBoard`
 
-Indicates a Manatee.Trello.Card was moved from one Manatee.Trello.Board to another.
+Indicates a Manatee.Trello.Card to another.
 
 ### `MoveCardToBoard`
 
-Indicates a Manatee.Trello.Card was moved from one Manatee.Trello.Board to another.
+Indicates a Manatee.Trello.Card to another.
 
 ### `MoveListFromBoard`
 
-Indicates a Manatee.Trello.List was moved from one Manatee.Trello.Board to another.
+Indicates a Manatee.Trello.List to another.
 
 ### `MoveListToBoard`
 
-Indicates a Manatee.Trello.List was moved from one Manatee.Trello.Board to another.
+Indicates a Manatee.Trello.List to another.
 
 ### `RemoveChecklistFromCard`
 
@@ -323,7 +326,7 @@ Indicates a Manatee.Trello.CheckList was removed from a Manatee.Trello.Card.
 
 ### `RemoveFromOrganizationBoard`
 
-Indicates an Manatee.Trello.Organization was removed from a Manatee.Trello.Board.
+Indicates an Manatee.Trello.Organization.
 
 ### `RemoveMemberFromCard`
 
@@ -331,15 +334,23 @@ Indicates a Manatee.Trello.Member was removed from a Manatee.Trello.Card.
 
 ### `UnconfirmedBoardInvitation`
 
-Indicates an invitation to a Manatee.Trello.Board was created.
+Indicates an invitation to a [`Board`](API-Boards.md#-board-) was created.
 
 ### `UnconfirmedOrganizationInvitation`
 
 Indicates an invitation to an Manatee.Trello.Organization was created.
 
+### `Unknown`
+
+Not recognized. May have been created since the current version of this API.
+
+#### Remarks
+
+This value is not supported by Trello's API.
+
 ### `UpdateBoard`
 
-Indicates a Manatee.Trello.Board was updated.
+Indicates a [`Board`](API-Boards.md#-board-) was updated.
 
 ### `UpdateCard`
 
@@ -355,7 +366,7 @@ Indicates a Manatee.Trello.Card description was updated.
 
 ### `UpdateCardIdList`
 
-Indicates a Manatee.Trello.Card was moved to a new Manatee.Trello.List.
+Indicates a Manatee.Trello.Card.
 
 ### `UpdateCardName`
 
@@ -371,15 +382,15 @@ Indicates a Manatee.Trello.CheckList was updated.
 
 ### `UpdateList`
 
-Indicates a Manatee.Trello.Member updated a Manatee.Trello.List.
+Indicates a Manatee.Trello.Member.
 
 ### `UpdateListClosed`
 
-Indicates a Manatee.Trello.Member archived a Manatee.Trello.List.
+Indicates a Manatee.Trello.Member.
 
 ### `UpdateListName`
 
-Indicates a Manatee.Trello.Member updated the name of a Manatee.Trello.List.
+Indicates a Manatee.Trello.Member.
 
 ### `UpdateMember`
 
@@ -388,20 +399,4 @@ Indicates a Manatee.Trello.Member was updated.
 ### `UpdateOrganization`
 
 Indicates an Manatee.Trello.Organization was updated.
-
-### `EnablePlugin`
-
-Indicates a plugin was enabled.
-
-### `DisablePlugin`
-
-Indicates a plugin was disabled.
-
-### `DefaultForCardActions`
-
-Indictes the default set of values returned by Manatee.Trello.Card.Actions.
-
-### `All`
-
-Indicates all action types
 

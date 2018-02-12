@@ -14,8 +14,7 @@ The board's ID.
 
 **Parameter:** `auth`
 
-(Optional) Custom authorization parameters. When not provided,
-            Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration.md#-static-trelloauthorization-default-get-) will be used.
 
 ## Properties
 
@@ -83,19 +82,19 @@ Gets or sets the organization to which this board belongs.
 
 Setting null makes the board's first admin the owner.
 
-### `ReadOnlyPowerUpCollection PowerUps { get; }`
+### `BoardPersonalPreferences PersonalPreferences { get; }`
 
-Gets metadata about any active power-ups.
+Gets the set of preferences for the board.
 
 ### `ReadOnlyPowerUpDataCollection PowerUpData { get; }`
 
 Gets specific data regarding power-ups.
 
+### `ReadOnlyPowerUpCollection PowerUps { get; }`
+
+Gets metadata about any active power-ups.
+
 ### `BoardPreferences Preferences { get; }`
-
-Gets the set of preferences for the board.
-
-### `BoardPersonalPreferences PersonalPreferences { get; }`
 
 Gets the set of preferences for the board.
 
@@ -117,8 +116,7 @@ Deletes the card.
 
 #### Remarks
 
-This permanently deletes the card from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+This permanently deletes the card from Trello's server, however, this object will remain in memory and all properties will remain accessible.
 
 ### `void Refresh()`
 
@@ -148,41 +146,41 @@ Represents a background image for a board.
 
 ## Properties
 
-### `BoardBackground Blue { get; }`
+### `static BoardBackground Blue { get; }`
 
 The standard blue board background.
 
-### `BoardBackground Orange { get; }`
-
-The standard orange board background.
-
-### `BoardBackground Green { get; }`
+### `static BoardBackground Green { get; }`
 
 The standard green board background.
 
-### `BoardBackground Red { get; }`
+### `static BoardBackground Grey { get; }`
 
-The standard red board background.
+The standard grey board background.
 
-### `BoardBackground Purple { get; }`
-
-The standard purple board background.
-
-### `BoardBackground Pink { get; }`
-
-The standard pink board background.
-
-### `BoardBackground Lime { get; }`
+### `static BoardBackground Lime { get; }`
 
 The standard bright green board background.
 
-### `BoardBackground Sky { get; }`
+### `static BoardBackground Orange { get; }`
+
+The standard orange board background.
+
+### `static BoardBackground Pink { get; }`
+
+The standard pink board background.
+
+### `static BoardBackground Purple { get; }`
+
+The standard purple board background.
+
+### `static BoardBackground Red { get; }`
+
+The standard red board background.
+
+### `static BoardBackground Sky { get; }`
 
 The standard light blue board background.
-
-### `BoardBackground Grey { get; }`
-
-The standard grey board background.
 
 ### `WebColor Color { get; }`
 
@@ -252,13 +250,13 @@ Enumerates known board membership types.
 
 ## Fields
 
-### `Unknown`
-
-Not recognized.  May have been created since the current version of this API.
-
 ### `Admin`
 
 Indicates the member is an admin of the board.
+
+### `Ghost`
+
+Indicates the member has been invited, but has not yet joined Trello.
 
 ### `Normal`
 
@@ -268,9 +266,9 @@ Indicates the member is a normal member of the board.
 
 Indicates the member is may only view the board.
 
-### `Ghost`
+### `Unknown`
 
-Indicates the member has been invited, but has not yet joined Trello.
+Not recognized. May have been created since the current version of this API.
 
 # `BoardPreferences`
 
@@ -278,44 +276,41 @@ Represents the preferences for a board.
 
 ## Properties
 
-### `BoardPermissionLevel? PermissionLevel { get; set; }`
-
-Gets or sets the general visibility of the board.
-
-### `BoardVotingPermission? Voting { get; set; }`
-
-Gets or sets whether voting is enabled and which members are allowed
-            to vote.
-
-### `BoardCommentPermission? Commenting { get; set; }`
-
-Gets or sets whether commenting is enabled and which members are
-            allowed to add comments.
-
-### `BoardInvitationPermission? Invitations { get; set; }`
-
-Gets or sets which members may invite others to the board.
-
 ### `bool? AllowSelfJoin { get; set; }`
 
-Gets or sets whether any Trello member may join the board themselves
-            or if an invitation must be sent.
+Gets or sets whether any Trello member may join the board themselves or if an invitation must be sent.
 
-### `bool? ShowCardCovers { get; set; }`
+### `BoardBackground Background { get; set; }`
 
-Gets or sets whether card covers are shown.
-
-### `bool? IsCalendarFeedEnabled { get; set; }`
-
-Gets or sets whether the calendar feed is enabled.
+Gets or sets the background of the board.
 
 ### `CardAgingStyle? CardAgingStyle { get; set; }`
 
 Gets or sets the card aging style for the Card Aging power up.
 
-### `BoardBackground Background { get; set; }`
+### `BoardCommentPermission? Commenting { get; set; }`
 
-Gets or sets the background of the board.
+Gets or sets whether commenting is enabled and which members are allowed to add comments.
+
+### `BoardInvitationPermission? Invitations { get; set; }`
+
+Gets or sets which members may invite others to the board.
+
+### `bool? IsCalendarFeedEnabled { get; set; }`
+
+Gets or sets whether the calendar feed is enabled.
+
+### `BoardPermissionLevel? PermissionLevel { get; set; }`
+
+Gets or sets the general visibility of the board.
+
+### `bool? ShowCardCovers { get; set; }`
+
+Gets or sets whether card covers are shown.
+
+### `BoardVotingPermission? Voting { get; set; }`
+
+Gets or sets whether voting is enabled and which members are allowed to vote.
 
 # `BoardPersonalPreferences`
 
@@ -325,13 +320,11 @@ Represents the user-specific preferences for a board.
 
 ### `List EmailList { get; set; }`
 
-Gets or sets the Manatee.Trello.List which will be used to post new cards
-            submitted by email.
+Gets or sets the Manatee.Trello.List which will be used to post new cards submitted by email.
 
 ### `Position EmailPosition { get; set; }`
 
-Gets or sets the Manatee.Trello.Position within a Manatee.Trello.List which
-            will be used to post new cards submitted by email.
+Gets or sets the Manatee.Trello.Position within a Manatee.Trello.List which will be used to post new cards submitted by email.
 
 ### `bool? ShowListGuide { get; set; }`
 

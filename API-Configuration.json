@@ -1,0 +1,16 @@
+{
+    "sections":[
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.TrelloConfiguration"            
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.TrelloProcessor"            
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.TrelloAuthorization"            
+        }
+    ]
+}
