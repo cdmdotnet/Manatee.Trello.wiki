@@ -1,0 +1,40 @@
+{
+    "sections": [
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.Board"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardLabelCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.ListCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardBackground"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardMembershipCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardMembership"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardMembershipType"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardPreferences"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardPersonalPreferences"
+        }
+    ]
+}
