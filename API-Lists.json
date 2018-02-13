@@ -1,0 +1,16 @@
+{
+	"sections":[
+		{
+			"assembly":"Manatee.Trello",
+			"type":"Manatee.Trello.List"
+		},
+		{
+			"assembly":"Manatee.Trello",
+			"type":"Manatee.Trello.ReadOnlyListCollection"
+		},
+		{
+			"assembly":"Manatee.Trello",
+			"type":"Manatee.Trello.ListCollection"
+		}
+	]
+}

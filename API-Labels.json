@@ -1,0 +1,16 @@
+{
+    "sections":[
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.Label"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardLabelCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.CardLabelCollection"
+        }
+    ]
+}

@@ -6,19 +6,11 @@
         },
         {
             "assembly": "Manatee.Trello",
-            "type": "Manatee.Trello.BoardLabelCollection"
+            "type": "Manatee.Trello.ReadOnlyBoardCollection"
         },
         {
             "assembly": "Manatee.Trello",
-            "type": "Manatee.Trello.ListCollection"
-        },
-        {
-            "assembly": "Manatee.Trello",
-            "type": "Manatee.Trello.BoardBackground"
-        },
-        {
-            "assembly": "Manatee.Trello",
-            "type": "Manatee.Trello.BoardMembershipCollection"
+            "type": "Manatee.Trello.BoardCollection"
         },
         {
             "assembly": "Manatee.Trello",
@@ -30,11 +22,27 @@
         },
         {
             "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardMembershipCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.BoardPreferences"
         },
         {
             "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.BoardPersonalPreferences"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardBackground"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.ReadOnlyBoardBackgroundScalesCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.WebColor"
         }
     ]
 }

@@ -1,0 +1,32 @@
+{
+    "sections":[
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.PowerUpBase"
+        },
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.UnknownPowerUp"
+        },
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.ReadOnlyPowerUpCollection"
+        },
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.PowerUpData"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.ReadOnlyPowerUpDataCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.OrganizationMembershipCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.OrganizationPreferences"
+        }
+    ]
+}

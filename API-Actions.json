@@ -11,6 +11,14 @@
         {
             "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.ActionType"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type":"Manatee.Trello.ReadOnlyActionCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.CommentCollection"
         }
     ]
 }

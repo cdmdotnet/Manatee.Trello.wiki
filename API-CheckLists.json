@@ -1,0 +1,20 @@
+{
+    "sections":[
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.CheckList"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.CheckListCollection"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.CheckItem"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.CheckItemCollection"
+        }
+    ]
+}

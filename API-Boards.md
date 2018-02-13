@@ -18,11 +18,11 @@ The board's ID.
 
 ## Properties
 
-### Manatee.Trello.ReadOnlyActionCollection Actions { get; }
+### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
 Gets the collection of actions performed on and within this board.
 
-### Manatee.Trello.ReadOnlyCardCollection Cards { get; }
+### [ReadOnlyCardCollection](API-Cards#readonlycardcollection) Cards { get; }
 
 Gets the collection of cards contained within this board.
 
@@ -50,11 +50,11 @@ Gets or sets whether this board is closed.
 
 Gets or sets whether the current member is subscribed to this board.
 
-### [BoardLabelCollection](API-Boards#boardlabelcollection) Labels { get; }
+### [BoardLabelCollection](API-Labels#boardlabelcollection) Labels { get; }
 
 Gets the collection of labels for this board.
 
-### [ListCollection](API-Boards#listcollection) Lists { get; }
+### [ListCollection](API-Lists#listcollection) Lists { get; }
 
 Gets the collection of lists on this board.
 
@@ -62,7 +62,7 @@ Gets the collection of lists on this board.
 
 This property only exposes unarchived lists.
 
-### Manatee.Trello.ReadOnlyMemberCollection Members { get; }
+### [ReadOnlyMemberCollection](API-Members#readonlymembercollection) Members { get; }
 
 Gets the collection of members on this board.
 
@@ -74,7 +74,7 @@ Gets the collection of members and their privileges on this board.
 
 Gets or sets the board's name.
 
-### Manatee.Trello.Organization Organization { get; set; }
+### [Organization](API-Organizations#organization) Organization { get; set; }
 
 Gets or sets the organization to which this board belongs.
 
@@ -86,11 +86,11 @@ Setting null makes the board's first admin the owner.
 
 Gets the set of preferences for the board.
 
-### Manatee.Trello.ReadOnlyPowerUpDataCollection PowerUpData { get; }
+### [ReadOnlyPowerUpDataCollection](API-Power-Ups#readonlypowerupdatacollection) PowerUpData { get; }
 
 Gets specific data regarding power-ups.
 
-### Manatee.Trello.ReadOnlyPowerUpCollection PowerUps { get; }
+### [ReadOnlyPowerUpCollection](API-Power-Ups#readonlypowerupcollection) PowerUps { get; }
 
 Gets metadata about any active power-ups.
 
@@ -132,79 +132,13 @@ Returns a string that represents the current object.
 
 2
 
-# BoardLabelCollection
+# ReadOnlyBoardCollection
 
-A collection of labels for boards.
+A read-only collectin of boards.
 
-# ListCollection
+# BoardCollection
 
-A collection of lists.
-
-# BoardBackground
-
-Represents a background image for a board.
-
-## Properties
-
-### static [BoardBackground](API-Boards#boardbackground) Blue { get; }
-
-The standard blue board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Green { get; }
-
-The standard green board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Grey { get; }
-
-The standard grey board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Lime { get; }
-
-The standard bright green board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Orange { get; }
-
-The standard orange board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Pink { get; }
-
-The standard pink board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Purple { get; }
-
-The standard purple board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Red { get; }
-
-The standard red board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Sky { get; }
-
-The standard light blue board background.
-
-### Manatee.Trello.WebColor Color { get; }
-
-Gets the color of a stock solid-color background.
-
-### string Id { get; }
-
-Gets the background's ID.
-
-### string Image { get; }
-
-Gets the image of a background.
-
-### bool? IsTiled { get; }
-
-Gets whether the image is tiled when displayed.
-
-### Manatee.Trello.ReadOnlyBoardBackgroundScalesCollection ScaledImages { get; }
-
-Gets a collections of scaled background images.
-
-# BoardMembershipCollection
-
-A collection of board memberships.
+A collection of boards.
 
 # BoardMembership
 
@@ -224,11 +158,11 @@ Gets the membership definition's ID.
 
 Gets whether the member has accepted the invitation to join Trello.
 
-### Manatee.Trello.Member Member { get; }
+### [Member](API-Members#member) Member { get; }
 
 Gets the member.
 
-### BoardMembershipType? MemberType { get; set; }
+### [BoardMembershipType](API-Boards#boardmembershiptype)? MemberType { get; set; }
 
 Gets the membership's permission level.
 
@@ -250,25 +184,29 @@ Enumerates known board membership types.
 
 ## Fields
 
-### static [BoardMembershipType](API-Boards#boardmembershiptype) Admin
+### static Admin
 
 Indicates the member is an admin of the board.
 
-### static [BoardMembershipType](API-Boards#boardmembershiptype) Ghost
+### static Ghost
 
 Indicates the member has been invited, but has not yet joined Trello.
 
-### static [BoardMembershipType](API-Boards#boardmembershiptype) Normal
+### static Normal
 
 Indicates the member is a normal member of the board.
 
-### static [BoardMembershipType](API-Boards#boardmembershiptype) Observer
+### static Observer
 
 Indicates the member is may only view the board.
 
-### static [BoardMembershipType](API-Boards#boardmembershiptype) Unknown
+### static Unknown
 
 Not recognized. May have been created since the current version of this API.
+
+# BoardMembershipCollection
+
+A collection of board memberships.
 
 # BoardPreferences
 
@@ -318,13 +256,13 @@ Represents the user-specific preferences for a board.
 
 ## Properties
 
-### Manatee.Trello.List EmailList { get; set; }
+### [List](API-Lists#list) EmailList { get; set; }
 
-Gets or sets the Manatee.Trello.List which will be used to post new cards submitted by email.
+Gets or sets the [List](API-Lists#list) which will be used to post new cards submitted by email.
 
-### Manatee.Trello.Position EmailPosition { get; set; }
+### [Position](API-Common-Types#position) EmailPosition { get; set; }
 
-Gets or sets the Manatee.Trello.Position within a Manatee.Trello.List which will be used to post new cards submitted by email.
+Gets or sets the [Position](API-Common-Types#position) within a [List](API-Lists#list) which will be used to post new cards submitted by email.
 
 ### bool? ShowListGuide { get; set; }
 
@@ -361,4 +299,126 @@ Gets or sets whether to show the board members in the side bar.
 #### Remarks
 
 It appears that this may be deprecated by Trello.
+
+# BoardBackground
+
+Represents a background image for a board.
+
+## Properties
+
+### static [BoardBackground](API-Boards#boardbackground) Blue { get; }
+
+The standard blue board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Green { get; }
+
+The standard green board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Grey { get; }
+
+The standard grey board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Lime { get; }
+
+The standard bright green board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Orange { get; }
+
+The standard orange board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Pink { get; }
+
+The standard pink board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Purple { get; }
+
+The standard purple board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Red { get; }
+
+The standard red board background.
+
+### static [BoardBackground](API-Boards#boardbackground) Sky { get; }
+
+The standard light blue board background.
+
+### [WebColor](API-Boards#webcolor) Color { get; }
+
+Gets the color of a stock solid-color background.
+
+### string Id { get; }
+
+Gets the background's ID.
+
+### string Image { get; }
+
+Gets the image of a background.
+
+### bool? IsTiled { get; }
+
+Gets whether the image is tiled when displayed.
+
+### [ReadOnlyBoardBackgroundScalesCollection](API-Boards#readonlyboardbackgroundscalescollection) ScaledImages { get; }
+
+Gets a collections of scaled background images.
+
+# ReadOnlyBoardBackgroundScalesCollection
+
+A read-only collection of scaled versions of board backgrounds.
+
+# WebColor
+
+Defines a color in the RGB space.
+
+## Constructors
+
+### WebColor(ushort red, ushort green, ushort blue)
+
+Creates a new instance of the [WebColor](API-Boards#webcolor) class.
+
+**Parameter:** red
+
+The red component.
+
+**Parameter:** green
+
+The green component.
+
+**Parameter:** blue
+
+The blue component.
+
+### WebColor(string serialized)
+
+Creates a new isntance of the [WebColor](API-Boards#webcolor) class.
+
+**Parameter:** serialized
+
+A string representation of RGB values in the format "#RRGGBB".
+
+## Properties
+
+### ushort Blue { get; }
+
+Gets the blue component.
+
+### ushort Green { get; }
+
+Gets the green component.
+
+### ushort Red { get; }
+
+Gets the red component.
+
+## Methods
+
+### string ToString()
+
+Returns a string that represents the current object.
+
+**Returns:** A string that represents the current object.
+
+#### Filterpriority
+
+2
 

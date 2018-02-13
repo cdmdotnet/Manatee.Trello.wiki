@@ -1,0 +1,12 @@
+{
+    "sections":[
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.Token"
+        },
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.TokenPermission"
+        }
+    ]
+}

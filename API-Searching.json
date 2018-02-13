@@ -1,0 +1,12 @@
+{
+    "sections":[
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.Search"
+        },
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.SearchFor"
+        }
+    ]
+}
