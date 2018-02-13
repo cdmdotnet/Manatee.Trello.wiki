@@ -222,7 +222,7 @@ Gets or sets whether any Trello member may join the board themselves or if an in
 
 Gets or sets the background of the board.
 
-### CardAgingStyle? CardAgingStyle { get; set; }
+### [CardAgingStyle](API-Boards#cardagingstyle)? CardAgingStyle { get; set; }
 
 Gets or sets the card aging style for the Card Aging power up.
 
@@ -249,6 +249,24 @@ Gets or sets whether card covers are shown.
 ### BoardVotingPermission? Voting { get; set; }
 
 Gets or sets whether voting is enabled and which members are allowed to vote.
+
+# CardAgingStyle
+
+Enumerates the various styles of aging for the Card Aging power up.
+
+## Fields
+
+### static Pirate
+
+Indicates that cards will age using a treasure map effect.
+
+### static Regular
+
+Indicates that cards will age by fading.
+
+### static Unknown
+
+Not recognized. May have been created since the current version of this API.
 
 # BoardPersonalPreferences
 
