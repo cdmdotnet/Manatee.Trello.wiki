@@ -184,23 +184,23 @@ Enumerates known board membership types.
 
 ## Fields
 
-### static Admin
+### Admin
 
 Indicates the member is an admin of the board.
 
-### static Ghost
+### Ghost
 
 Indicates the member has been invited, but has not yet joined Trello.
 
-### static Normal
+### Normal
 
 Indicates the member is a normal member of the board.
 
-### static Observer
+### Observer
 
 Indicates the member is may only view the board.
 
-### static Unknown
+### Unknown
 
 Not recognized. May have been created since the current version of this API.
 
@@ -256,15 +256,15 @@ Enumerates the various styles of aging for the Card Aging power up.
 
 ## Fields
 
-### static Pirate
+### Pirate
 
 Indicates that cards will age using a treasure map effect.
 
-### static Regular
+### Regular
 
 Indicates that cards will age by fading.
 
-### static Unknown
+### Unknown
 
 Not recognized. May have been created since the current version of this API.
 
@@ -274,27 +274,27 @@ Enumerates known board commenting permission levels.
 
 ## Fields
 
-### static Disabled
+### Disabled
 
 Indicates that no members may comment on cards.
 
-### static Members
+### Members
 
 Indicates that only members of the board may comment on cards.
 
-### static Observers
+### Observers
 
 Indicates that observers may make comments on cards.
 
-### static Org
+### Org
 
 Indicates that only members of the organization to which the board belongs may comment on cards.
 
-### static Public
+### Public
 
 Indicates that any Trello member may comment on cards.
 
-### static Unknown
+### Unknown
 
 Not recognized. May have been created since the current version of this API.
 
@@ -304,15 +304,15 @@ Enumerates known board invitation permission levels.
 
 ## Fields
 
-### static Admins
+### Admins
 
 Indicates that only admins of the board may extend an invitation to joni the board.
 
-### static Members
+### Members
 
 Indicates that any member of the board may extend an invitation to join the board.
 
-### static Unknown
+### Unknown
 
 Not recognized. May have been created since the current version of this API.
 
@@ -322,19 +322,19 @@ Enumerates known values for board permission levels
 
 ## Fields
 
-### static Org
+### Org
 
 Indicates that the board may be viewed by any member of the organization to which the board belongs.
 
-### static Private
+### Private
 
 Indicates that the board can only be viewed by its members.
 
-### static Public
+### Public
 
 Indicates that anyone (even non-Trello users) may view the board.
 
-### static Unknown
+### Unknown
 
 Not recognized. May have been created since the current version of this API.
 
@@ -344,23 +344,23 @@ Enumerates known voting permission levels for a board
 
 ## Fields
 
-### static Disabled
+### Disabled
 
 Indicates that no members may vote on cards.
 
-### static Members
+### Members
 
 Indicates that only members of the board may vote on cards.
 
-### static Org
+### Org
 
 Indicates that only members of the organization to which the board belongs may vote on cards.
 
-### static Public
+### Public
 
 Indicates that any Trello member may vote on cards.
 
-### static Unknown
+### Unknown
 
 Not recognized. May have been created since the current version of this API.
 
