@@ -250,23 +250,23 @@ Enumerates known board membership types.
 
 ## Fields
 
-### static BoardMembershipType Admin
+### static [BoardMembershipType](API-Boards#boardmembershiptype) Admin
 
 Indicates the member is an admin of the board.
 
-### static BoardMembershipType Ghost
+### static [BoardMembershipType](API-Boards#boardmembershiptype) Ghost
 
 Indicates the member has been invited, but has not yet joined Trello.
 
-### static BoardMembershipType Normal
+### static [BoardMembershipType](API-Boards#boardmembershiptype) Normal
 
 Indicates the member is a normal member of the board.
 
-### static BoardMembershipType Observer
+### static [BoardMembershipType](API-Boards#boardmembershiptype) Observer
 
 Indicates the member is may only view the board.
 
-### static BoardMembershipType Unknown
+### static [BoardMembershipType](API-Boards#boardmembershiptype) Unknown
 
 Not recognized. May have been created since the current version of this API.
 
