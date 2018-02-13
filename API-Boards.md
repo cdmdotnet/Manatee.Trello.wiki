@@ -1,28 +1,28 @@
-# `Board`
+# Board
 
 Represents a board.
 
 ## Constructors
 
-### `Board(string id, TrelloAuthorization auth)`
+### Board(string id, TrelloAuthorization auth)
 
-Creates a new instance of the [`Board`](API-Boards#board) object.
+Creates a new instance of the [Board](API-Boards.md#) object.
 
-**Parameter:** `id`
+**Parameter:** id
 
 The board's ID.
 
-**Parameter:** `auth`
+**Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration.md#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
-### `ReadOnlyActionCollection Actions { get; }`
+### ReadOnlyActionCollection Actions { get; }
 
 Gets the collection of actions performed on and within this board.
 
-### `ReadOnlyCardCollection Cards { get; }`
+### ReadOnlyCardCollection Cards { get; }
 
 Gets the collection of cards contained within this board.
 
@@ -30,31 +30,31 @@ Gets the collection of cards contained within this board.
 
 This property only exposes unarchived cards.
 
-### `DateTime CreationDate { get; }`
+### DateTime CreationDate { get; }
 
 Gets the creation date of the board.
 
-### `string Description { get; set; }`
+### string Description { get; set; }
 
 Gets or sets the board's description.
 
-### `string Id { get; }`
+### string Id { get; }
 
 Gets the board's ID.
 
-### `bool? IsClosed { get; set; }`
+### bool? IsClosed { get; set; }
 
 Gets or sets whether this board is closed.
 
-### `bool? IsSubscribed { get; set; }`
+### bool? IsSubscribed { get; set; }
 
 Gets or sets whether the current member is subscribed to this board.
 
-### `BoardLabelCollection Labels { get; }`
+### BoardLabelCollection Labels { get; }
 
 Gets the collection of labels for this board.
 
-### `ListCollection Lists { get; }`
+### ListCollection Lists { get; }
 
 Gets the collection of lists on this board.
 
@@ -62,19 +62,19 @@ Gets the collection of lists on this board.
 
 This property only exposes unarchived lists.
 
-### `ReadOnlyMemberCollection Members { get; }`
+### ReadOnlyMemberCollection Members { get; }
 
 Gets the collection of members on this board.
 
-### `BoardMembershipCollection Memberships { get; }`
+### BoardMembershipCollection Memberships { get; }
 
 Gets the collection of members and their privileges on this board.
 
-### `string Name { get; set; }`
+### string Name { get; set; }
 
 Gets or sets the board's name.
 
-### `Organization Organization { get; set; }`
+### Organization Organization { get; set; }
 
 Gets or sets the organization to which this board belongs.
 
@@ -82,35 +82,35 @@ Gets or sets the organization to which this board belongs.
 
 Setting null makes the board's first admin the owner.
 
-### `BoardPersonalPreferences PersonalPreferences { get; }`
+### BoardPersonalPreferences PersonalPreferences { get; }
 
 Gets the set of preferences for the board.
 
-### `ReadOnlyPowerUpDataCollection PowerUpData { get; }`
+### ReadOnlyPowerUpDataCollection PowerUpData { get; }
 
 Gets specific data regarding power-ups.
 
-### `ReadOnlyPowerUpCollection PowerUps { get; }`
+### ReadOnlyPowerUpCollection PowerUps { get; }
 
 Gets metadata about any active power-ups.
 
-### `BoardPreferences Preferences { get; }`
+### BoardPreferences Preferences { get; }
 
 Gets the set of preferences for the board.
 
-### `string Url { get; }`
+### string Url { get; }
 
 Gets the board's URI.
 
 ## Events
 
-### `event Action<Board, IEnumerable<string>> Updated`
+### Action<Board, IEnumerable<string>> Updated
 
 Raised when data on the board is updated.
 
 ## Methods
 
-### `void Delete()`
+### void Delete()
 
 Deletes the card.
 
@@ -118,11 +118,11 @@ Deletes the card.
 
 This permanently deletes the card from Trello's server, however, this object will remain in memory and all properties will remain accessible.
 
-### `void Refresh()`
+### void Refresh()
 
 Marks the board to be refreshed the next time data is accessed.
 
-### `string ToString()`
+### string ToString()
 
 Returns a string that represents the current object.
 
@@ -132,201 +132,201 @@ Returns a string that represents the current object.
 
 2
 
-# `BoardLabelCollection`
+# BoardLabelCollection
 
 A collection of labels for boards.
 
-# `ListCollection`
+# ListCollection
 
 A collection of lists.
 
-# `BoardBackground`
+# BoardBackground
 
 Represents a background image for a board.
 
 ## Properties
 
-### `static BoardBackground Blue { get; }`
+### static BoardBackground Blue { get; }
 
 The standard blue board background.
 
-### `static BoardBackground Green { get; }`
+### static BoardBackground Green { get; }
 
 The standard green board background.
 
-### `static BoardBackground Grey { get; }`
+### static BoardBackground Grey { get; }
 
 The standard grey board background.
 
-### `static BoardBackground Lime { get; }`
+### static BoardBackground Lime { get; }
 
 The standard bright green board background.
 
-### `static BoardBackground Orange { get; }`
+### static BoardBackground Orange { get; }
 
 The standard orange board background.
 
-### `static BoardBackground Pink { get; }`
+### static BoardBackground Pink { get; }
 
 The standard pink board background.
 
-### `static BoardBackground Purple { get; }`
+### static BoardBackground Purple { get; }
 
 The standard purple board background.
 
-### `static BoardBackground Red { get; }`
+### static BoardBackground Red { get; }
 
 The standard red board background.
 
-### `static BoardBackground Sky { get; }`
+### static BoardBackground Sky { get; }
 
 The standard light blue board background.
 
-### `WebColor Color { get; }`
+### WebColor Color { get; }
 
 Gets the color of a stock solid-color background.
 
-### `string Id { get; }`
+### string Id { get; }
 
 Gets the background's ID.
 
-### `string Image { get; }`
+### string Image { get; }
 
 Gets the image of a background.
 
-### `bool? IsTiled { get; }`
+### bool? IsTiled { get; }
 
 Gets whether the image is tiled when displayed.
 
-### `ReadOnlyBoardBackgroundScalesCollection ScaledImages { get; }`
+### ReadOnlyBoardBackgroundScalesCollection ScaledImages { get; }
 
 Gets a collections of scaled background images.
 
-# `BoardMembershipCollection`
+# BoardMembershipCollection
 
 A collection of board memberships.
 
-# `BoardMembership`
+# BoardMembership
 
 Represents the permission level a member has on a board.
 
 ## Properties
 
-### `DateTime CreationDate { get; }`
+### DateTime CreationDate { get; }
 
 Gets the creation date of the membership.
 
-### `string Id { get; }`
+### string Id { get; }
 
 Gets the membership definition's ID.
 
-### `bool? IsDeactivated { get; }`
+### bool? IsDeactivated { get; }
 
 Gets whether the member has accepted the invitation to join Trello.
 
-### `Member Member { get; }`
+### Member Member { get; }
 
 Gets the member.
 
-### `BoardMembershipType? MemberType { get; set; }`
+### BoardMembershipType? MemberType { get; set; }
 
 Gets the membership's permission level.
 
 ## Events
 
-### `event Action<BoardMembership, IEnumerable<string>> Updated`
+### Action<BoardMembership, IEnumerable<string>> Updated
 
 Raised when data on the membership is updated.
 
 ## Methods
 
-### `void Refresh()`
+### void Refresh()
 
 Marks the board membership to be refreshed the next time data is accessed.
 
-# `BoardMembershipType`
+# BoardMembershipType
 
 Enumerates known board membership types.
 
 ## Fields
 
-### `Admin`
+### static BoardMembershipType Admin
 
 Indicates the member is an admin of the board.
 
-### `Ghost`
+### static BoardMembershipType Ghost
 
 Indicates the member has been invited, but has not yet joined Trello.
 
-### `Normal`
+### static BoardMembershipType Normal
 
 Indicates the member is a normal member of the board.
 
-### `Observer`
+### static BoardMembershipType Observer
 
 Indicates the member is may only view the board.
 
-### `Unknown`
+### static BoardMembershipType Unknown
 
 Not recognized. May have been created since the current version of this API.
 
-# `BoardPreferences`
+# BoardPreferences
 
 Represents the preferences for a board.
 
 ## Properties
 
-### `bool? AllowSelfJoin { get; set; }`
+### bool? AllowSelfJoin { get; set; }
 
 Gets or sets whether any Trello member may join the board themselves or if an invitation must be sent.
 
-### `BoardBackground Background { get; set; }`
+### BoardBackground Background { get; set; }
 
 Gets or sets the background of the board.
 
-### `CardAgingStyle? CardAgingStyle { get; set; }`
+### CardAgingStyle? CardAgingStyle { get; set; }
 
 Gets or sets the card aging style for the Card Aging power up.
 
-### `BoardCommentPermission? Commenting { get; set; }`
+### BoardCommentPermission? Commenting { get; set; }
 
 Gets or sets whether commenting is enabled and which members are allowed to add comments.
 
-### `BoardInvitationPermission? Invitations { get; set; }`
+### BoardInvitationPermission? Invitations { get; set; }
 
 Gets or sets which members may invite others to the board.
 
-### `bool? IsCalendarFeedEnabled { get; set; }`
+### bool? IsCalendarFeedEnabled { get; set; }
 
 Gets or sets whether the calendar feed is enabled.
 
-### `BoardPermissionLevel? PermissionLevel { get; set; }`
+### BoardPermissionLevel? PermissionLevel { get; set; }
 
 Gets or sets the general visibility of the board.
 
-### `bool? ShowCardCovers { get; set; }`
+### bool? ShowCardCovers { get; set; }
 
 Gets or sets whether card covers are shown.
 
-### `BoardVotingPermission? Voting { get; set; }`
+### BoardVotingPermission? Voting { get; set; }
 
 Gets or sets whether voting is enabled and which members are allowed to vote.
 
-# `BoardPersonalPreferences`
+# BoardPersonalPreferences
 
 Represents the user-specific preferences for a board.
 
 ## Properties
 
-### `List EmailList { get; set; }`
+### List EmailList { get; set; }
 
 Gets or sets the Manatee.Trello.List which will be used to post new cards submitted by email.
 
-### `Position EmailPosition { get; set; }`
+### Position EmailPosition { get; set; }
 
 Gets or sets the Manatee.Trello.Position within a Manatee.Trello.List which will be used to post new cards submitted by email.
 
-### `bool? ShowListGuide { get; set; }`
+### bool? ShowListGuide { get; set; }
 
 Gets or sets whether to show the list guide.
 
@@ -334,11 +334,11 @@ Gets or sets whether to show the list guide.
 
 It appears that this may be deprecated by Trello.
 
-### `bool? ShowSidebar { get; set; }`
+### bool? ShowSidebar { get; set; }
 
 Gets or sets whether to show the side bar.
 
-### `bool? ShowSidebarActivity { get; set; }`
+### bool? ShowSidebarActivity { get; set; }
 
 Gets or sets whether to show the activity list in the side bar.
 
@@ -346,7 +346,7 @@ Gets or sets whether to show the activity list in the side bar.
 
 It appears that this may be deprecated by Trello.
 
-### `bool? ShowSidebarBoardActions { get; set; }`
+### bool? ShowSidebarBoardActions { get; set; }
 
 Gets or sets whether to show the board action list in the side bar.
 
@@ -354,7 +354,7 @@ Gets or sets whether to show the board action list in the side bar.
 
 It appears that this may be deprecated by Trello.
 
-### `bool? ShowSidebarMembers { get; set; }`
+### bool? ShowSidebarMembers { get; set; }
 
 Gets or sets whether to show the board members in the side bar.
 
