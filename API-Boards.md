@@ -226,11 +226,11 @@ Gets or sets the background of the board.
 
 Gets or sets the card aging style for the Card Aging power up.
 
-### BoardCommentPermission? Commenting { get; set; }
+### [BoardCommentPermission](API-Boards#boardcommentpermission)? Commenting { get; set; }
 
 Gets or sets whether commenting is enabled and which members are allowed to add comments.
 
-### BoardInvitationPermission? Invitations { get; set; }
+### [BoardInvitationPermission](API-Boards#boardinvitationpermission)? Invitations { get; set; }
 
 Gets or sets which members may invite others to the board.
 
@@ -238,7 +238,7 @@ Gets or sets which members may invite others to the board.
 
 Gets or sets whether the calendar feed is enabled.
 
-### BoardPermissionLevel? PermissionLevel { get; set; }
+### [BoardPermissionLevel](API-Boards#boardpermissionlevel)? PermissionLevel { get; set; }
 
 Gets or sets the general visibility of the board.
 
@@ -246,7 +246,7 @@ Gets or sets the general visibility of the board.
 
 Gets or sets whether card covers are shown.
 
-### BoardVotingPermission? Voting { get; set; }
+### [BoardVotingPermission](API-Boards#boardvotingpermission)? Voting { get; set; }
 
 Gets or sets whether voting is enabled and which members are allowed to vote.
 
@@ -263,6 +263,102 @@ Indicates that cards will age using a treasure map effect.
 ### static Regular
 
 Indicates that cards will age by fading.
+
+### static Unknown
+
+Not recognized. May have been created since the current version of this API.
+
+# BoardCommentPermission
+
+Enumerates known board commenting permission levels.
+
+## Fields
+
+### static Disabled
+
+Indicates that no members may comment on cards.
+
+### static Members
+
+Indicates that only members of the board may comment on cards.
+
+### static Observers
+
+Indicates that observers may make comments on cards.
+
+### static Org
+
+Indicates that only members of the organization to which the board belongs may comment on cards.
+
+### static Public
+
+Indicates that any Trello member may comment on cards.
+
+### static Unknown
+
+Not recognized. May have been created since the current version of this API.
+
+# BoardInvitationPermission
+
+Enumerates known board invitation permission levels.
+
+## Fields
+
+### static Admins
+
+Indicates that only admins of the board may extend an invitation to joni the board.
+
+### static Members
+
+Indicates that any member of the board may extend an invitation to join the board.
+
+### static Unknown
+
+Not recognized. May have been created since the current version of this API.
+
+# BoardPermissionLevel
+
+Enumerates known values for board permission levels
+
+## Fields
+
+### static Org
+
+Indicates that the board may be viewed by any member of the organization to which the board belongs.
+
+### static Private
+
+Indicates that the board can only be viewed by its members.
+
+### static Public
+
+Indicates that anyone (even non-Trello users) may view the board.
+
+### static Unknown
+
+Not recognized. May have been created since the current version of this API.
+
+# BoardVotingPermission
+
+Enumerates known voting permission levels for a board
+
+## Fields
+
+### static Disabled
+
+Indicates that no members may vote on cards.
+
+### static Members
+
+Indicates that only members of the board may vote on cards.
+
+### static Org
+
+Indicates that only members of the organization to which the board belongs may vote on cards.
+
+### static Public
+
+Indicates that any Trello member may vote on cards.
 
 ### static Unknown
 

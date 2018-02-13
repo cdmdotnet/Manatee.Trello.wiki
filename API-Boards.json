@@ -34,6 +34,22 @@
         },
         {
             "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardCommentPermission"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardInvitationPermission"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardPermissionLevel"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.BoardVotingPermission"
+        },
+        {
+            "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.BoardPersonalPreferences"
         },
         {
