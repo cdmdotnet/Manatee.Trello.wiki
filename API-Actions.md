@@ -1,402 +1,446 @@
-# `Action`
+# Action
 
 Represents an action performed on Trello objects.
 
+**Assembly:** Manatee.Trello.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- Action
+
 ## Constructors
 
-### `Action(string id, TrelloAuthorization auth)`
+### Action(string id, TrelloAuthorization auth)
 
-Creates a new [`Action`](API-Actions#action) object.
+Creates a new [Action](API-Actions#action) object.
 
-**Parameter:** `id`
+**Parameter:** id
 
-The action's ID.
+The action&#39;s ID.
 
-**Parameter:** `auth`
+**Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided,
+[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
-### `DateTime CreationDate { get; }`
+### DateTime CreationDate { get; }
 
 Gets the creation date of the action.
 
-### `Member Creator { get; }`
+### [Member](API-Members#member) Creator { get; }
 
 Gets the member who performed the action.
 
-### `ActionData Data { get; }`
+### [ActionData](API-Actions#actiondata) Data { get; }
 
 Gets any data associated with the action.
 
-### `DateTime? Date { get; }`
+### DateTime? Date { get; }
 
 Gets the date and time at which the action was performed.
 
-### `string Id { get; }`
+### string Id { get; }
 
-Gets the action's ID.
+Gets the action&#39;s ID.
 
-### `ActionType? Type { get; }`
+### [ActionType](API-Actions#actiontype)? Type { get; }
 
 Gets the type of action.
 
 ## Events
 
-### `event Action<Action, IEnumerable<string>> Updated`
+### Action&lt;Action, IEnumerable&lt;string&gt;&gt; Updated
 
 Raised when data on the action is updated.
 
-## Methods
-
-### `void Delete()`
-
-Deletes the card.
-
-#### Remarks
-
-This permanently deletes the card from Trello's server, however, this object will remain in memory and all properties will remain accessible.
-
-### `string ToString()`
-
-Returns a string that represents the current object.
-
-**Returns:** A string that represents the current object.
-
-#### Filterpriority
-
-2
-
-# `ActionData`
+# ActionData
 
 Exposes any data associated with an action.
 
+**Assembly:** Manatee.Trello.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- ActionData
+
 ## Properties
 
-### `Attachment Attachment { get; }`
+### [Attachment](API-Attachments#attachment) Attachment { get; }
 
 Gets an assocated attachment.
 
-### `Board Board { get; }`
+### [Board](API-Boards#board) Board { get; }
 
 Gets an assocated board.
 
-### `Board BoardSource { get; }`
+### [Board](API-Boards#board) BoardSource { get; }
 
 Gets an assocated board.
 
-### `Board BoardTarget { get; }`
+### [Board](API-Boards#board) BoardTarget { get; }
 
 Gets an assocated board.
 
-### `Card Card { get; }`
+### [Card](API-Cards#card) Card { get; }
 
 Gets an assocated card.
 
-### `Card CardSource { get; }`
+### [Card](API-Cards#card) CardSource { get; }
 
 Gets an assocated card.
 
-### `CheckItem CheckItem { get; }`
+### [CheckItem](API-Cards#checkitem) CheckItem { get; }
 
 Gets an assocated checklist item.
 
-### `CheckList CheckList { get; }`
+### [CheckList](API-Cards#checklist) CheckList { get; }
 
 Gets an assocated checklist.
 
-### `DateTime? LastEdited { get; }`
+### DateTime? LastEdited { get; }
 
 Gets the date/time a comment was last edited.
 
-### `List List { get; }`
+### [List](API-Lists#list) List { get; }
 
 Gets an assocated list.
 
-### `List ListAfter { get; }`
+### [List](API-Lists#list) ListAfter { get; }
 
 Gets the current list.
 
 #### Remarks
 
-For some action types, this information may be in the [List](API-Actions#list-list--get-) properties.
+For some action types, this information may be in the [List](API-Actions#list-list--get-)
+or [OldList](API-Actions#list-oldlist--get-) properties.
 
-### `List ListBefore { get; }`
+### [List](API-Lists#list) ListBefore { get; }
 
 Gets the previous list.
 
 #### Remarks
 
-For some action types, this information may be in the [List](API-Actions#list-list--get-) properties.
+For some action types, this information may be in the [List](API-Actions#list-list--get-)
+or [OldList](API-Actions#list-oldlist--get-) properties.
 
-### `Member Member { get; }`
+### [Member](API-Members#member) Member { get; }
 
 Gets an assocated member.
 
-### `string OldDescription { get; }`
+### string OldDescription { get; }
 
 Gets the previous description.
 
-### `List OldList { get; }`
+### [List](API-Lists#list) OldList { get; }
 
 Gets the previous list.
 
 #### Remarks
 
-For some action types, this information may be in the [ListAfter](API-Actions#list-listafter--get-) properties.
+For some action types, this information may be in the [ListAfter](API-Actions#list-listafter--get-)
+or [ListBefore](API-Actions#list-listbefore--get-) properties.
 
-### `Position OldPosition { get; }`
+### [Position](API-Common-Types#position) OldPosition { get; }
 
 Gets the previous position.
 
-### `string OldText { get; }`
+### string OldText { get; }
 
 Gets the previous text value.
 
-### `Organization Organization { get; }`
+### [Organization](API-Organizations#organization) Organization { get; }
 
 Gets an associated organization.
 
-### `PowerUpBase PowerUp { get; }`
+### [PowerUpBase](API-Power-Ups#powerupbase) PowerUp { get; }
 
 Gets an associated power-up.
 
-### `string Text { get; set; }`
+### string Text { get; set; }
 
 Gets assocated text.
 
-### `string Value { get; }`
+### string Value { get; }
 
 Gets a custom value associate with the action if any.
 
-### `bool? WasArchived { get; }`
+### bool? WasArchived { get; }
 
 Gets whether the object was previously archived.
 
-# `ActionType`
+# ActionType
 
-Enumerates known types of [`Action`](API-Actions#action)s.
+Enumerates known types of [Action](API-Actions#action)s.
+
+**Assembly:** Manatee.Trello.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- ValueType
+- Enum
+- ActionType
 
 ## Fields
 
-### `AddAttachmentToCard`
+### AddAttachmentToCard
 
-Indicates an Manatee.Trello.Attachment.
+Indicates an [Attachment](API-Attachments#attachment) was added to a [Card](API-Cards#card).
 
-### `AddChecklistToCard`
+### AddChecklistToCard
 
-Indicates a Manatee.Trello.CheckList was added to a Manatee.Trello.Card.
+Indicates a [CheckList](API-Cards#checklist) was added to a [Card](API-Cards#card).
 
-### `AddMemberToBoard`
+### AddMemberToBoard
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) was added to a [Board](API-Boards#board).
 
-### `AddMemberToCard`
+### AddMemberToCard
 
-Indicates a Manatee.Trello.Member was added to a Manatee.Trello.Card.
+Indicates a [Member](API-Members#member) was added to a [Card](API-Cards#card).
 
-### `AddMemberToOrganization`
+### AddMemberToOrganization
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) was added to an [Organization](API-Organizations#organization).
 
-### `AddToOrganizationBoard`
+### AddToOrganizationBoard
 
-Indicates a Manatee.Trello.Organization.
+Indicates a [Organization](API-Organizations#organization) was added to a [Board](API-Boards#board).
 
-### `All`
+### All
 
 Indicates all action types
 
-### `CommentCard`
+### CommentCard
 
-Indicates a comment was added to a Manatee.Trello.Card.
+Indicates a comment was added to a [Card](API-Cards#card).
 
-### `ConvertToCardFromCheckItem`
+### ConvertToCardFromCheckItem
 
-Indicates a Manatee.Trello.CheckList item was converted to Manatee.Trello.Card.
+Indicates a [CheckList](API-Cards#checklist) item was converted to [Card](API-Cards#card).
 
-### `CopyBoard`
+### CopyBoard
 
-Indicates a [`Board`](API-Boards#board) was copied.
+Indicates a [Board](API-Boards#board) was copied.
 
-### `CopyCard`
+### CopyCard
 
-Indicates a Manatee.Trello.Card was copied.
+Indicates a [Card](API-Cards#card) was copied.
 
-### `CopyCommentCard`
+### CopyCommentCard
 
-Indicates a comment was copied from one Manatee.Trello.Card to another.
+Indicates a comment was copied from one [Card](API-Cards#card) to another.
 
-### `CreateBoard`
+### CreateBoard
 
-Indicates a [`Board`](API-Boards#board) was created.
+Indicates a [Board](API-Boards#board) was created.
 
-### `CreateCard`
+### CreateCard
 
-Indicates a Manatee.Trello.Card was created.
+Indicates a [Card](API-Cards#card) was created.
 
-### `CreateList`
+### CreateList
 
-Indicates a Manatee.Trello.List was created.
+Indicates a [List](API-Lists#list) was created.
 
-### `CreateOrganization`
+### CreateOrganization
 
-Indicates an Manatee.Trello.Organization was created.
+Indicates an [Organization](API-Organizations#organization) was created.
 
-### `DefaultForCardActions`
+### DefaultForCardActions
 
-Indictes the default set of values returned by Manatee.Trello.Card.Actions.
+Indictes the default set of values returned by [Actions](API-Cards#readonlyactioncollection-actions--get-).
 
-### `DeleteAttachmentFromCard`
+### DeleteAttachmentFromCard
 
-Indicates an Manatee.Trello.Attachment.
+Indicates an [Attachment](API-Attachments#attachment) was deleted from a [Card](API-Cards#card).
 
-### `DeleteBoardInvitation`
+### DeleteBoardInvitation
 
-Indicates an invitation to a [`Board`](API-Boards#board) was rescinded.
+Indicates an invitation to a [Board](API-Boards#board) was rescinded.
 
-### `DeleteCard`
+### DeleteCard
 
-Indicates a Manatee.Trello.Card was deleted.
+Indicates a [Card](API-Cards#card) was deleted.
 
-### `DeleteOrganizationInvitation`
+### DeleteOrganizationInvitation
 
-Indicates an invitation to an Manatee.Trello.Organization was rescinded.
+Indicates an invitation to an [Organization](API-Organizations#organization) was rescinded.
 
-### `DisablePlugin`
+### DisablePlugin
 
 Indicates a plugin was disabled.
 
-### `DisablePowerUp`
+### DisablePowerUp
 
 Indicates a power-up was disabled.
 
-### `EmailCard`
+### EmailCard
 
-Indicates a Manatee.Trello.Card was created via email.
+Indicates a [Card](API-Cards#card) was created via email.
 
-### `EnablePlugin`
+### EnablePlugin
 
 Indicates a plugin was enabled.
 
-### `EnablePowerUp`
+### EnablePowerUp
 
 Indicates a power-up was enabled.
 
-### `MakeAdminOfBoard`
+### MakeAdminOfBoard
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) was made an admin of a [Board](API-Boards#board).
 
-### `MakeNormalMemberOfBoard`
+### MakeNormalMemberOfBoard
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) was made a normal [Member](API-Members#member) of a [Board](API-Boards#board).
 
-### `MakeNormalMemberOfOrganization`
+### MakeNormalMemberOfOrganization
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) was made a normal [Member](API-Members#member) of an [Organization](API-Organizations#organization).
 
-### `MakeObserverOfBoard`
+### MakeObserverOfBoard
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) was made an observer of a [Board](API-Boards#board).
 
-### `MemberJoinedTrello`
+### MemberJoinedTrello
 
-Indicates a Manatee.Trello.Member joined Trello.
+Indicates a [Member](API-Members#member) joined Trello.
 
-### `MoveCardFromBoard`
+### MoveCardFromBoard
 
-Indicates a Manatee.Trello.Card to another.
+Indicates a [Card](API-Cards#card) was moved from one [Board](API-Boards#board) to another.
 
-### `MoveCardToBoard`
+### MoveCardToBoard
 
-Indicates a Manatee.Trello.Card to another.
+Indicates a [Card](API-Cards#card) was moved from one [Board](API-Boards#board) to another.
 
-### `MoveListFromBoard`
+### MoveListFromBoard
 
-Indicates a Manatee.Trello.List to another.
+Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) to another.
 
-### `MoveListToBoard`
+### MoveListToBoard
 
-Indicates a Manatee.Trello.List to another.
+Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) to another.
 
-### `RemoveChecklistFromCard`
+### RemoveChecklistFromCard
 
-Indicates a Manatee.Trello.CheckList was removed from a Manatee.Trello.Card.
+Indicates a [CheckList](API-Cards#checklist) was removed from a [Card](API-Cards#card).
 
-### `RemoveFromOrganizationBoard`
+### RemoveFromOrganizationBoard
 
-Indicates an Manatee.Trello.Organization.
+Indicates an [Organization](API-Organizations#organization) was removed from a [Board](API-Boards#board).
 
-### `RemoveMemberFromCard`
+### RemoveMemberFromCard
 
-Indicates a Manatee.Trello.Member was removed from a Manatee.Trello.Card.
+Indicates a [Member](API-Members#member) was removed from a [Card](API-Cards#card).
 
-### `UnconfirmedBoardInvitation`
+### UnconfirmedBoardInvitation
 
-Indicates an invitation to a [`Board`](API-Boards#board) was created.
+Indicates an invitation to a [Board](API-Boards#board) was created.
 
-### `UnconfirmedOrganizationInvitation`
+### UnconfirmedOrganizationInvitation
 
-Indicates an invitation to an Manatee.Trello.Organization was created.
+Indicates an invitation to an [Organization](API-Organizations#organization) was created.
 
-### `Unknown`
+### Unknown
 
 Not recognized. May have been created since the current version of this API.
 
 #### Remarks
 
-This value is not supported by Trello's API.
+This value is not supported by Trello&#39;s API.
 
-### `UpdateBoard`
+### UpdateBoard
 
-Indicates a [`Board`](API-Boards#board) was updated.
+Indicates a [Board](API-Boards#board) was updated.
 
-### `UpdateCard`
+### UpdateCard
 
-Indicates a Manatee.Trello.Card was updated.
+Indicates a [Card](API-Cards#card) was updated.
 
-### `UpdateCardClosed`
+### UpdateCardClosed
 
-Indicates a Manatee.Trello.Card was archived or unarchived.
+Indicates a [Card](API-Cards#card) was archived or unarchived.
 
-### `UpdateCardDesc`
+### UpdateCardDesc
 
-Indicates a Manatee.Trello.Card description was updated.
+Indicates a [Card](API-Cards#card) description was updated.
 
-### `UpdateCardIdList`
+### UpdateCardIdList
 
-Indicates a Manatee.Trello.Card.
+Indicates a [Card](API-Cards#card) was moved to a new [List](API-Lists#list).
 
-### `UpdateCardName`
+### UpdateCardName
 
-Indicates a Manatee.Trello.Card name was updated.
+Indicates a [Card](API-Cards#card) name was updated.
 
-### `UpdateCheckItemStateOnCard`
+### UpdateCheckItemStateOnCard
 
-Indicates a Manatee.Trello.CheckItem was checked or unchecked.
+Indicates a [CheckItem](API-Cards#checkitem) was checked or unchecked.
 
-### `UpdateChecklist`
+### UpdateChecklist
 
-Indicates a Manatee.Trello.CheckList was updated.
+Indicates a [CheckList](API-Cards#checklist) was updated.
 
-### `UpdateList`
+### UpdateList
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) updated a [List](API-Lists#list).
 
-### `UpdateListClosed`
+### UpdateListClosed
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) archived a [List](API-Lists#list).
 
-### `UpdateListName`
+### UpdateListName
 
-Indicates a Manatee.Trello.Member.
+Indicates a [Member](API-Members#member) updated the name of a [List](API-Lists#list).
 
-### `UpdateMember`
+### UpdateMember
 
-Indicates a Manatee.Trello.Member was updated.
+Indicates a [Member](API-Members#member) was updated.
 
-### `UpdateOrganization`
+### UpdateOrganization
 
-Indicates an Manatee.Trello.Organization was updated.
+Indicates an [Organization](API-Organizations#organization) was updated.
+
+# ReadOnlyActionCollection
+
+A read-only collection of actions.
+
+**Assembly:** Manatee.Trello.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- ReadOnlyCollection&lt;Action&gt;
+- ReadOnlyActionCollection
+
+# CommentCollection
+
+A collection of comment actions.
+
+**Assembly:** Manatee.Trello.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- ReadOnlyCollection&lt;Action&gt;
+- ReadOnlyActionCollection
+- CommentCollection
+
+## Methods
+
+### [Action](API-Actions#action) Add(string text)
+
+Posts a new comment to a card.
+
+**Parameter:** text
+
+The content of the comment.
+
+**Returns:** The [Action](API-Actions#action) associated with the comment.
 

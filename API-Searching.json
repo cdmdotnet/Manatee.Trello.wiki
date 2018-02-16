@@ -7,6 +7,10 @@
         {
             "assembly":"Manatee.Trello",
             "type":"Manatee.Trello.SearchFor"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.SearchModelType"
         }
     ]
 }

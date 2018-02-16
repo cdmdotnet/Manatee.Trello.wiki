@@ -1,0 +1,12 @@
+{
+    "sections":[
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.Exceptions.TrelloInteractionException"
+        },
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.Exceptions.ValidationException`1"
+        }
+    ]
+}

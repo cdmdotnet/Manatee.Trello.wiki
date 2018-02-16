@@ -23,6 +23,14 @@
         {
             "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.OrganizationPreferences"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.OrganizationBoardVisibility"
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.OrganizationPermissionLevel"
         }
     ]
 }

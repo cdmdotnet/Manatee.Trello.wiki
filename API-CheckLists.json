@@ -14,6 +14,10 @@
         },
         {
             "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.CheckItemState"
+        },
+        {
+            "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.CheckItemCollection"
         }
     ]

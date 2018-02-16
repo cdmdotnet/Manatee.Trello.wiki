@@ -9,6 +9,14 @@
             "type":"Manatee.Trello.Me"
         },
         {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.AvatarSource"            
+        },
+        {
+            "assembly": "Manatee.Trello",
+            "type": "Manatee.Trello.MemberStatus"            
+        },
+        {
             "assembly":"Manatee.Trello",
             "type":"Manatee.Trello.ReadOnlyMemberCollection"
         },
