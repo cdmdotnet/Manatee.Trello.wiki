@@ -24,7 +24,7 @@ Provides an easy mechanism to build search queries.
 
 ### static [SearchFor](API-Searching#searchfor) CreatedWithinDays(int days)
 
-Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past  days.
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past *days* days.
 
 **Parameter:** days
 
@@ -34,7 +34,7 @@ The number of days.
 
 ### static [SearchFor](API-Searching#searchfor) DueWithinDays(int days)
 
-Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the next  hours.
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the next *days* hours.
 
 **Parameter:** days
 
@@ -44,7 +44,7 @@ The number of days.
 
 ### static [SearchFor](API-Searching#searchfor) EditedWithinDays(int days)
 
-Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past  days.
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past *days* days.
 
 **Parameter:** days
 

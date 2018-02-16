@@ -59,7 +59,7 @@ The check list.
 
 #### Param
 
- is less than 0 or greater than or equal to the number of elements in the collection.
+*index* is less than 0 or greater than or equal to the number of elements in the collection.
 
 ## Events
 
@@ -214,7 +214,7 @@ The check list item.
 
 #### Param
 
- is less than 0 or greater than or equal to the number of elements in the collection.
+*index* is less than 0 or greater than or equal to the number of elements in the collection.
 
 ## Events
 

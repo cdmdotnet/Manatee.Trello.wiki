@@ -108,11 +108,11 @@ The rotation. Default is 0.
 
 #### Param
 
-Thrown when  is null, empty, or whitespace.
+Thrown when *name* is null, empty, or whitespace.
 
 #### Param
 
-Thrown when  is less than 0 or greater than 359.
+Thrown when *rotation* is less than 0 or greater than 359.
 
 # MemberStickerCollection
 

@@ -27,7 +27,7 @@
 - [Organizations (Teams)](API-Organizations)
 - [Power-ups](API-Power-Ups)
 - [Searching](API-Searching)
-- [Searching](API-Stickers)
+- [Stickers](API-Stickers)
 - [Tokens](API-Tokens)
 - [Webhooks](API-Webhooks)
 - [Exceptions](API-Exceptions)

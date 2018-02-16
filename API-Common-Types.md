@@ -144,9 +144,9 @@ An object to compare with this object.
 
 **Returns:** A value that indicates the relative order of the objects being compared. The return value has the following meanings:
 
-Value Meaning Less than zero This object is less than the  parameter.
-Zero This object is equal to .
-Greater than zero This object is greater than .
+Value Meaning Less than zero This object is less than the *other* parameter.
+Zero This object is equal to *other*.
+Greater than zero This object is greater than *other*.
 
 ### int CompareTo(Object obj)
 
@@ -158,13 +158,13 @@ An object to compare with this instance.
 
 **Returns:** A value that indicates the relative order of the objects being compared. The return value has these meanings:
 
-Value Meaning Less than zero This instance precedes  in the sort order.
-Zero This instance occurs in the same position in the sort order as .
-Greater than zero This instance follows  in the sort order.
+Value Meaning Less than zero This instance precedes *obj* in the sort order.
+Zero This instance occurs in the same position in the sort order as *obj*.
+Greater than zero This instance follows *obj* in the sort order.
 
 #### Param
 
- is not the same type as this instance.
+*obj* is not the same type as this instance.
 
 ### bool Equals(Position other)
 
