@@ -11,10 +11,6 @@
         {
             "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.TrelloAuthorization"            
-        },
-        {
-            "assembly": "Manatee.Trello",
-            "type": "Manatee.Trello.Token"            
         }
     ]
 }

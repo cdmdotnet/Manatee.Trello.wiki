@@ -30,4 +30,7 @@
 - [Searching](API-Stickers)
 - [Tokens](API-Tokens)
 - [Webhooks](API-Webhooks)
+- [Exceptions](API-Exceptions)
 - [Other Common Types](API-Common-Types)
+- [Implementing a JSON Provider](API-Json)
+- [Implementing a REST Provider](API-Rest)
