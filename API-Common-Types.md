@@ -162,7 +162,7 @@ Value Meaning Less than zero This instance precedes *obj* in the sort order.
 Zero This instance occurs in the same position in the sort order as *obj*.
 Greater than zero This instance follows *obj* in the sort order.
 
-#### Param
+**Exception:** System.ArgumentException
 
 *obj* is not the same type as this instance.
 

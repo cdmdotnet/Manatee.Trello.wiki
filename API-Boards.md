@@ -49,13 +49,13 @@ Retrieves the list at the specified index.
 
 The index.
 
+**Exception:** System.ArgumentOutOfRangeException
+
+*index* is less than 0 or greater than or equal to the number of elements in the collection.
+
 #### Returns
 
 The list.
-
-#### Param
-
-*index* is less than 0 or greater than or equal to the number of elements in the collection.
 
 ## Events
 
