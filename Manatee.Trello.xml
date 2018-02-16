@@ -6,12 +6,12 @@
     <members>
         <member name="T:Manatee.Trello.Action">
             <summary>
-            Represents an action performed on Trello objects.
+            Documents all of the activities in Trello.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Action.CreationDate">
             <summary>
-            Gets the creation date of the action.
+            Gets the creation date.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Action.Creator">
@@ -21,7 +21,7 @@
         </member>
         <member name="P:Manatee.Trello.Action.Data">
             <summary>
-            Gets any data associated with the action.
+            Gets any associated data.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Action.Date">
@@ -41,34 +41,31 @@
         </member>
         <member name="E:Manatee.Trello.Action.Updated">
             <summary>
-            Raised when data on the action is updated.
+            Raised when any data on the <see cref="T:Manatee.Trello.Action"/> instance is updated.
             </summary>
         </member>
         <member name="M:Manatee.Trello.Action.#ctor(System.String,Manatee.Trello.TrelloAuthorization)">
             <summary>
-            Creates a new <see cref="T:Manatee.Trello.Action"/> object.
+            Creates a new <see cref="T:Manatee.Trello.Action"/> instance.
             </summary>
             <param name="id">The action's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
         </member>
         <member name="M:Manatee.Trello.Action.Delete">
             <summary>
-            Deletes the card.
+            Permanently deletes the action from Trello.
             </summary>
             <remarks>
-            This permanently deletes the card from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Action.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns a string that represents the action.  The content will vary based on the value of <see cref="P:Manatee.Trello.Action.Type"/>.
             </summary>
             <returns>
-            A string that represents the current object.
+            A string that represents the action.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyActionCollection">
             <summary>
@@ -82,7 +79,7 @@
         </member>
         <member name="T:Manatee.Trello.CommentCollection">
             <summary>
-            A collection of comment actions.
+            A collection of <see cref="T:Manatee.Trello.Action"/>s of types <see cref="F:Manatee.Trello.ActionType.CommentCard"/> and <see cref="F:Manatee.Trello.ActionType.CopyCommentCard"/>.
             </summary>
         </member>
         <member name="M:Manatee.Trello.CommentCollection.Add(System.String)">
@@ -101,41 +98,97 @@
             <summary>
             Gets an assocated attachment.
             </summary>
+            <associated-action-types>
+            - AddAttachmentToCard
+            - DeleteAttachmentFromCard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.Board">
             <summary>
             Gets an assocated board.
             </summary>
+            <associated-action-types>
+            - AddMemberToBoard
+            - AddToOrganizationBoard
+            - CreateBoard
+            - DeleteBoardInvitation
+            - MakeAdminOfBoard
+            - MakeNormalMemberOfBoard
+            - MakeObserverOfBoard
+            - RemoveFromOrganizationBoard
+            - UnconfirmedBoardInvitation
+            - UpdateBoard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.BoardSource">
             <summary>
             Gets an assocated board.
             </summary>
+            <associated-action-types>
+            - CopyBoard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.BoardTarget">
             <summary>
             Gets an assocated board.
             </summary>
+            <associated-action-types>
+            - CopyBoardx
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.Card">
             <summary>
             Gets an assocated card.
             </summary>
+            <associated-action-types>
+            - AddAttachmentToCard
+            - AddChecklistToCard
+            - AddMemberToCard
+            - CommentCard
+            - ConvertToCardFromCheckItem
+            - CopyCommentCard
+            - CreateCard
+            - DeleteAttachmentFromCard
+            - DeleteCard
+            - EmailCard
+            - MoveCardFromBoard
+            - MoveCardToBoard
+            - RemoveChecklistFromCard
+            - RemoveMemberFromCard
+            - UpdateCard
+            - UpdateCardClosed
+            - UpdateCardDesc
+            - UpdateCardIdList
+            - UpdateCardName
+            - UpdateCheckItemStateOnCard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.CardSource">
             <summary>
             Gets an assocated card.
             </summary>
+            <associated-action-types>
+            - CopyCard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.CheckItem">
             <summary>
             Gets an assocated checklist item.
             </summary>
+            <associated-action-types>
+            - ConvertToCardFromCheckItem
+            - UpdateCheckItemStateOnCard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.CheckList">
             <summary>
             Gets an assocated checklist.
             </summary>
+            <associated-action-types>
+            - AddChecklistToCard
+            - RemoveChecklistFromCard
+            - UpdateChecklist
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.LastEdited">
             <summary>
@@ -146,73 +199,122 @@
             <summary>
             Gets an assocated list.
             </summary>
+            <associated-action-types>
+            - CreateList
+            - MoveListFromBoard
+            - MoveListToBoard
+            - UpdateList
+            - UpdateListClosed
+            - UpdateListName
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.ListAfter">
             <summary>
             Gets the current list.
             </summary>
-            <remarks>
-            For some action types, this information may be in the <see cref="P:Manatee.Trello.ActionData.List"/>
-            or <see cref="P:Manatee.Trello.ActionData.OldList"/> properties.
-            </remarks>
+            <associated-action-types>
+            - UpdateCardIdList
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.ListBefore">
             <summary>
             Gets the previous list.
             </summary>
-            <remarks>
-            For some action types, this information may be in the <see cref="P:Manatee.Trello.ActionData.List"/>
-            or <see cref="P:Manatee.Trello.ActionData.OldList"/> properties.
-            </remarks>
+            <associated-action-types>
+            - UpdateCardIdList
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.Member">
             <summary>
             Gets an assocated member.
             </summary>
+            <associated-action-types>
+            - AddMemberToBoard
+            - AddMemberToCard
+            - AddMemberToOrganization
+            - MakeNormalMemberOfBoard
+            - MakeNormalMemberOfOrganization
+            - MemberJoinedTrello
+            - RemoveMemberFromCard
+            - UpdateMember
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.OldDescription">
             <summary>
             Gets the previous description.
             </summary>
+            <associated-action-types>
+            - UpdateCard
+            - UpdateCardDesc
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.OldList">
             <summary>
             Gets the previous list.
             </summary>
-            <remarks>
-            For some action types, this information may be in the <see cref="P:Manatee.Trello.ActionData.ListAfter"/>
-            or <see cref="P:Manatee.Trello.ActionData.ListBefore"/> properties.
-            </remarks>
+            <associated-action-types>
+            - UpdateCard
+            - UpdateCardIdList
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.OldPosition">
             <summary>
             Gets the previous position.
             </summary>
+            <associated-action-types>
+            - UpdateCard
+            - UpdateList
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.OldText">
             <summary>
             Gets the previous text value. 
             </summary>
+            <associated-action-types>
+            - UpdateCard
+            - CommentCard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.Organization">
             <summary>
             Gets an associated organization.
             </summary>
+            <associated-action-types>
+            - AddMemberToOrganization
+            - AddToOrganizationBoard
+            - CreateOrganization
+            - DeleteOrganizationInvitation
+            - MakeNormalMemberOfOrganization
+            - RemoveFromOrganizationBoard
+            - UnconfirmedOrganizationInvitation
+            - UpdateOrganization
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.PowerUp">
             <summary>
             Gets an associated power-up.
             </summary>
+            <associated-action-types>
+            - DisablePowerUp
+            - EnablePowerUp
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.Text">
             <summary>
             Gets assocated text.
             </summary>
+            <associated-action-types>
+            - CommentCard
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.WasArchived">
             <summary>
             Gets whether the object was previously archived.
             </summary>
+            <associated-action-types>
+            - UpdateCardClosed
+            - UpdateListClosed
+            </associated-action-types>
         </member>
         <member name="P:Manatee.Trello.ActionData.Value">
             <summary>
@@ -281,20 +383,19 @@
         </member>
         <member name="M:Manatee.Trello.Attachment.Delete">
             <summary>
-            Deletes the attachment.
+            Permanently deletes the attachment from Trello.
             </summary>
             <remarks>
-            This cannot be undone.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Attachment.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.Attachment.Name"/>.
             </summary>
             <returns>
-            A string that represents the current object.
+            A string that represents the attachment.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyAttachmentCollection">
             <summary>
@@ -404,12 +505,12 @@
         </member>
         <member name="P:Manatee.Trello.Board.Actions">
             <summary>
-            Gets the collection of actions performed on and within this board.
+            Gets the collection of actions performed on and within the board.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Board.Cards">
             <summary>
-            Gets the collection of cards contained within this board.
+            Gets the collection of cards contained within the board.
             </summary>
             <remarks>
             This property only exposes unarchived cards.
@@ -432,22 +533,22 @@
         </member>
         <member name="P:Manatee.Trello.Board.IsClosed">
             <summary>
-            Gets or sets whether this board is closed.
+            Gets or sets whether the board is closed.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Board.IsSubscribed">
             <summary>
-            Gets or sets whether the current member is subscribed to this board.
+            Gets or sets whether the current member is subscribed to the board.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Board.Labels">
             <summary>
-            Gets the collection of labels for this board.
+            Gets the collection of labels for the board.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Board.Lists">
             <summary>
-            Gets the collection of lists on this board.
+            Gets the collection of lists on the board.
             </summary>
             <remarks>
             This property only exposes unarchived lists.
@@ -455,12 +556,12 @@
         </member>
         <member name="P:Manatee.Trello.Board.Members">
             <summary>
-            Gets the collection of members on this board.
+            Gets the collection of members on the board.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Board.Memberships">
             <summary>
-            Gets the collection of members and their privileges on this board.
+            Gets the collection of members and their privileges on the board.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Board.Name">
@@ -470,7 +571,7 @@
         </member>
         <member name="P:Manatee.Trello.Board.Organization">
             <summary>
-            Gets or sets the organization to which this board belongs.
+            Gets or sets the organization to which the board belongs.
             </summary>
             <remarks>
             Setting null makes the board's first admin the owner.
@@ -531,8 +632,7 @@
             Creates a new instance of the <see cref="T:Manatee.Trello.Board"/> object.
             </summary>
             <param name="id">The board's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
         </member>
         <member name="M:Manatee.Trello.Board.ApplyAction(Manatee.Trello.Action)">
             <summary>
@@ -542,11 +642,10 @@
         </member>
         <member name="M:Manatee.Trello.Board.Delete">
             <summary>
-            Deletes the card.
+            Permanently deletes the board from Trello.
             </summary>
             <remarks>
-            This permanently deletes the card from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Board.Refresh">
@@ -556,12 +655,11 @@
         </member>
         <member name="M:Manatee.Trello.Board.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.Board.Name"/>.
             </summary>
             <returns>
-            A string that represents the current object.
+            A string that represents the attachment.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.BoardBackground">
             <summary>
@@ -650,7 +748,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching board, or null if none found.</returns>
             <remarks>
-            Matches on Board.Id and Board.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.Board.Id"/> and <see cref="P:Manatee.Trello.Board.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyBoardCollection.Update">
@@ -668,12 +766,12 @@
             Creates a new board.
             </summary>
             <param name="name">The name of the board to create.</param>
-            <param name="source">A board to use as a template.</param>
+            <param name="source">(Optional) A board to use as a template.</param>
             <returns>The <see cref="T:Manatee.Trello.Board"/> generated by Trello.</returns>
         </member>
         <member name="T:Manatee.Trello.BoardMembership">
             <summary>
-            Represents the permission level a member has on a board.
+            Associates a <see cref="P:Manatee.Trello.BoardMembership.Member"/> to a <see cref="T:Manatee.Trello.Board"/> and indicates any permissions the member has on the board.
             </summary>
         </member>
         <member name="P:Manatee.Trello.BoardMembership.CreationDate">
@@ -723,9 +821,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching membership, or null if none found.</returns>
             <remarks>
-            Matches on BoardMembership.Id, BoardMembership.Member.Id,
-            BoardMembership.Member.Name, and BoardMembership.Usernamee.
-            Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.BoardMembership.Id"/>, BoardMembership.<see cref="P:Manatee.Trello.Member.Id"/>, BoardMembership.<see cref="P:Manatee.Trello.Member.FullName"/>, and BoardMembership.<see cref="P:Manatee.Trello.Member.UserName"/>. Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyBoardMembershipCollection.Update">
@@ -758,14 +854,12 @@
         </member>
         <member name="P:Manatee.Trello.BoardPersonalPreferences.EmailList">
             <summary>
-            Gets or sets the <see cref="T:Manatee.Trello.List"/> which will be used to post new cards
-            submitted by email.
+            Gets or sets the <see cref="T:Manatee.Trello.List"/> which will be used to post new cards submitted by email.
             </summary>
         </member>
         <member name="P:Manatee.Trello.BoardPersonalPreferences.EmailPosition">
             <summary>
-            Gets or sets the <see cref="T:Manatee.Trello.Position"/> within a <see cref="T:Manatee.Trello.List"/> which
-            will be used to post new cards submitted by email.
+            Gets or sets the <see cref="T:Manatee.Trello.Position"/> within a <see cref="T:Manatee.Trello.List"/> which will be used to post new cards submitted by email.
             </summary>
         </member>
         <member name="P:Manatee.Trello.BoardPersonalPreferences.ShowListGuide">
@@ -817,14 +911,12 @@
         </member>
         <member name="P:Manatee.Trello.BoardPreferences.Voting">
             <summary>
-            Gets or sets whether voting is enabled and which members are allowed
-            to vote. 
+            Gets or sets whether voting is enabled and which members are allowed to vote. 
             </summary>
         </member>
         <member name="P:Manatee.Trello.BoardPreferences.Commenting">
             <summary>
-            Gets or sets whether commenting is enabled and which members are
-            allowed to add comments.
+            Gets or sets whether commenting is enabled and which members are allowed to add comments.
             </summary>
         </member>
         <member name="P:Manatee.Trello.BoardPreferences.Invitations">
@@ -834,8 +926,7 @@
         </member>
         <member name="P:Manatee.Trello.BoardPreferences.AllowSelfJoin">
             <summary>
-            Gets or sets whether any Trello member may join the board themselves
-            or if an invitation must be sent.
+            Gets or sets whether any Trello member may join the board themselves or if an invitation is required.
             </summary>
         </member>
         <member name="P:Manatee.Trello.BoardPreferences.ShowCardCovers">
@@ -876,7 +967,7 @@
         </member>
         <member name="P:Manatee.Trello.Card.Badges">
             <summary>
-            Gets the badges summarizing the content of the card.
+            Gets the badges summarizing the card's content.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Card.Board">
@@ -961,7 +1052,7 @@
         </member>
         <member name="P:Manatee.Trello.Card.PowerUpData">
             <summary>
-            Gets specific data regarding power-ups.
+            Gets card-specific power-up data.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Card.ShortId">
@@ -1002,7 +1093,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching check list, or null if none found.</returns>
             <remarks>
-            Matches on CheckList.Id and CheckList.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.CheckList.Id"/> and <see cref="P:Manatee.Trello.CheckList.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="P:Manatee.Trello.Card.Item(System.Int32)">
@@ -1025,8 +1116,7 @@
             Creates a new instance of the <see cref="T:Manatee.Trello.Card"/> object.
             </summary>
             <param name="id">The card's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
             <remarks>
             The supplied ID can be either the full or short ID.
             </remarks>
@@ -1039,11 +1129,10 @@
         </member>
         <member name="M:Manatee.Trello.Card.Delete">
             <summary>
-            Deletes the card.
+            Permanently deletes the card from Trello.
             </summary>
             <remarks>
-            This permanently deletes the card from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Card.Refresh">
@@ -1053,12 +1142,11 @@
         </member>
         <member name="M:Manatee.Trello.Card.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.Card.Name"/>, or <see cref="P:Manatee.Trello.Card.ShortId"/> if the card has been deleted.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyCardCollection">
             <summary>
@@ -1072,7 +1160,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching card, or null if none found.</returns>
             <remarks>
-            Matches on Card.Id and Card.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.Card.Id"/> and <see cref="P:Manatee.Trello.Card.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyCardCollection.Update">
@@ -1158,8 +1246,7 @@
             Deletes the checklist item.
             </summary>
             <remarks>
-            This permanently deletes the checklist item from Trello's server, however, this
-            object will remain in memory and all properties will remain accessible.
+            This permanently deletes the checklist item from Trello's server, however, this object will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.CheckItem.Refresh">
@@ -1169,12 +1256,11 @@
         </member>
         <member name="M:Manatee.Trello.CheckItem.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.CheckItem.Name"/>.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyCheckItemCollection">
             <summary>
@@ -1188,7 +1274,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching check list item, or null if none found.</returns>
             <remarks>
-            Matches on CheckItem.Id and CheckItem.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.CheckItem.Id"/> and <see cref="P:Manatee.Trello.CheckItem.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyCheckItemCollection.Update">
@@ -1255,7 +1341,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching check list item, or null if none found.</returns>
             <remarks>
-            Matches on CheckItem.Id and CheckItem.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.CheckItem.Id"/> and <see cref="P:Manatee.Trello.CheckItem.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="P:Manatee.Trello.CheckList.Item(System.Int32)">
@@ -1278,31 +1364,28 @@
             Creates a new instance of the <see cref="T:Manatee.Trello.CheckList"/> object.
             </summary>
             <param name="id">The check list's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
         </member>
         <member name="M:Manatee.Trello.CheckList.Delete">
             <summary>
-            Deletes the checklist.
+            Permanently deletes the check list from Trello.
             </summary>
             <remarks>
-            This permanently deletes the checklist from Trello's server, however, this object
-            will remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.CheckList.Refresh">
             <summary>
-            Marks the checklist to be refreshed the next time data is accessed.
+            Marks the check list to be refreshed the next time data is accessed.
             </summary>
         </member>
         <member name="M:Manatee.Trello.CheckList.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.CheckList.Name"/>.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyCheckListCollection">
             <summary>
@@ -1316,7 +1399,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching check list, or null if none found.</returns>
             <remarks>
-            Matches on CheckList.Id and CheckList.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.CheckList.Id"/> and <see cref="P:Manatee.Trello.CheckList.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyCheckListCollection.Update">
@@ -1389,8 +1472,7 @@
         </member>
         <member name="T:Manatee.Trello.Contracts.ILog">
             <summary>
-            Defines methods required to log information, events, and errors generated
-            throughout Manatee.Trello.
+            Defines methods required to log information, events, and errors generated throughout Manatee.Trello.
             </summary>
         </member>
         <member name="M:Manatee.Trello.Contracts.ILog.Debug(System.String,System.Object[])">
@@ -1414,13 +1496,12 @@
             <param name="e">The exception that will be or was thrown.</param>
             <param name="shouldThrow">true if the exception should be thrown; false otherwise.</param>
             <remarks>
-            Manatee.Trello relies on the logger to throw any exceptions.  Not implmenting this functionality
-            may result in undesired behavior.
+            Manatee.Trello relies on the logger to throw any exceptions.  Not implmenting this functionality may result in undesired behavior.
             </remarks>
         </member>
         <member name="T:Manatee.Trello.Contracts.IQueryable">
             <summary>
-            Defines properties which are required to perform a search within an object.
+            Provides a marker to identify searchable types.
             </summary>
         </member>
         <member name="T:Manatee.Trello.ActionType">
@@ -1471,7 +1552,7 @@
         </member>
         <member name="F:Manatee.Trello.ActionType.ConvertToCardFromCheckItem">
             <summary>
-            Indicates a <see cref="T:Manatee.Trello.CheckList"/> item was converted to <see cref="T:Manatee.Trello.Card"/>.
+            Indicates a <see cref="T:Manatee.Trello.CheckItem"/> item was converted to <see cref="T:Manatee.Trello.Card"/>.
             </summary>
         </member>
         <member name="F:Manatee.Trello.ActionType.CopyBoard">
@@ -1656,17 +1737,17 @@
         </member>
         <member name="F:Manatee.Trello.ActionType.UpdateList">
             <summary>
-            Indicates a <see cref="T:Manatee.Trello.Member"/> updated a <see cref="T:Manatee.Trello.List"/>.
+            Indicates a<see cref="T:Manatee.Trello.List"/> was updated.
             </summary>
         </member>
         <member name="F:Manatee.Trello.ActionType.UpdateListClosed">
             <summary>
-            Indicates a <see cref="T:Manatee.Trello.Member"/> archived a <see cref="T:Manatee.Trello.List"/>.
+            Indicates a <see cref="T:Manatee.Trello.List"/> was archived.
             </summary>
         </member>
         <member name="F:Manatee.Trello.ActionType.UpdateListName">
             <summary>
-            Indicates a <see cref="T:Manatee.Trello.Member"/> updated the name of a <see cref="T:Manatee.Trello.List"/>.
+            Indicates the name of a <see cref="T:Manatee.Trello.List"/> was updated.
             </summary>
         </member>
         <member name="F:Manatee.Trello.ActionType.UpdateMember">
@@ -2082,29 +2163,6 @@
             Per @doug at Trello regarding <see cref="F:Manatee.Trello.MemberFilter.Admins"/> == <see cref="F:Manatee.Trello.MemberFilter.Owners"/>: "Turns out owners was once used by the iOS app and we only have it there for backwards compatibility. They are the same."
             </remarks>
         </member>
-        <member name="T:Manatee.Trello.MemberPreferenceSummaryPeriod">
-            <summary>
-            Enumerates the accepted values for the MinutesBetweenSummaries property on the
-            MemberPreferences object.
-            </summary>
-        </member>
-        <member name="F:Manatee.Trello.MemberPreferenceSummaryPeriod.Disabled">
-            <summary>
-            Indicates that summary emails are disabled.
-            </summary>
-        </member>
-        <member name="F:Manatee.Trello.MemberPreferenceSummaryPeriod.OneMinute">
-            <summary>
-            Indicates that summary emails should be sent every minute, when notifications
-            are present.
-            </summary>
-        </member>
-        <member name="F:Manatee.Trello.MemberPreferenceSummaryPeriod.OneHour">
-            <summary>
-            Indicates that summary emails should be sent every hour, when notifications
-            are present.
-            </summary>
-        </member>
         <member name="T:Manatee.Trello.MembershipFilter">
             <summary>
             Enumerates the filter options for membership collections.
@@ -2448,6 +2506,7 @@
             <summary>
             Creates a new instance of the TrelloInteractionException class.
             </summary>
+            <param name="message">A custom message.</param>
             <param name="innerException">The exception which occurred during the call.</param>
         </member>
         <member name="T:Manatee.Trello.Exceptions.ValidationException`1">
@@ -2464,8 +2523,8 @@
             <summary>
             Creates a new instance of the <see cref="T:Manatee.Trello.Exceptions.ValidationException`1"/> object.
             </summary>
-            <param name="value"></param>
-            <param name="errors"></param>
+            <param name="value">The value that was passed.</param>
+            <param name="errors">The reasons the value did not pass validation.</param>
         </member>
         <member name="T:Manatee.Trello.BoardExtensions">
             <summary>
@@ -2492,8 +2551,7 @@
             <typeparam name="T">The type of object to get.</typeparam>
             <param name="cache">The ICache implementation.</param>
             <param name="id">The ID of the object.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
             <returns>The object requested.</returns>
         </member>
         <member name="T:Manatee.Trello.CollectionExtensions">
@@ -2523,7 +2581,7 @@
         </member>
         <member name="M:Manatee.Trello.CollectionExtensions.Filter(Manatee.Trello.ReadOnlyActionCollection,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
             <summary>
-            
+            Filters a <see cref="T:Manatee.Trello.ReadOnlyActionCollection"/> for a given date range.
             </summary>
             <param name="actions">The <see cref="T:Manatee.Trello.ReadOnlyActionCollection"/></param>
             <param name="start">The desired start date.</param>
@@ -2906,8 +2964,11 @@
         </member>
         <member name="T:Manatee.Trello.ImagePreview">
             <summary>
-            Represents a preview for an attachment on a card.
+            Represents a preview for an image.
             </summary>
+            <remarks>
+            Used for card <see cref="T:Manatee.Trello.Attachment"/>s, <see cref="T:Manatee.Trello.BoardBackground"/>s, and <see cref="T:Manatee.Trello.Sticker"/>s.
+            </remarks>
         </member>
         <member name="P:Manatee.Trello.ImagePreview.CreationDate">
             <summary>
@@ -2951,13 +3012,12 @@
         </member>
         <member name="P:Manatee.Trello.IPowerUp.Public">
             <summary>
-            Gets whether the power-up is public (Really, I don't know what this is.  Trello's not talking.)
+            Gets whether the power-up is public. (Really, I don't know what this is, and Trello's not talking.)
             </summary>
         </member>
         <member name="T:Manatee.Trello.Json.IDeserializer">
             <summary>
-            Defines methods required by the IRestClient to deserialize a response
-            from JSON to an object.
+            Defines methods required by the IRestClient to deserialize a response from JSON to an object.
             </summary>
         </member>
         <member name="M:Manatee.Trello.Json.IDeserializer.Deserialize``1(Manatee.Trello.Rest.IRestResponse{``0})">
@@ -3861,56 +3921,6 @@
             Gets or sets the search query.
             </summary>
         </member>
-        <member name="T:Manatee.Trello.Json.IJsonMemberSession">
-            <summary>
-            Defines the JSON structure for the MemberSession object.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.IsCurrent">
-            <summary>
-            Gets or sets whether this session is active.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.IsRecent">
-            <summary>
-            Gets or sets whether this session has been accessed recently.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.Id">
-            <summary>
-            Gets or sets the ID for this session.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.DateCreated">
-            <summary>
-            Gets or sets the date this session was created.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.DateExpires">
-            <summary>
-            Gets or sets the date this session expires.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.DateLastUsed">
-            <summary>
-            Gets or sets the date this session was last used.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.IpAddress">
-            <summary>
-            Gets or sets the IP address associated with this session.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.Type">
-            <summary>
-            Gets or sets the type of session.
-            </summary>
-        </member>
-        <member name="P:Manatee.Trello.Json.IJsonMemberSession.UserAgent">
-            <summary>
-            Gets or sets the user agent associated with this session.
-            </summary>
-        </member>
         <member name="T:Manatee.Trello.Json.IJsonNotification">
             <summary>
             Defines the JSON structure for the Notification object.
@@ -4261,8 +4271,7 @@
         </member>
         <member name="P:Manatee.Trello.Json.IJsonSearch.Context">
             <summary>
-            Gets or sets a collection of boards, cards, and organizations within
-            which the search should run.
+            Gets or sets a collection of boards, cards, and organizations within which the search should run.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Json.IJsonSearch.Types">
@@ -4429,8 +4438,7 @@
         </member>
         <member name="T:Manatee.Trello.Json.JsonSerializeAttribute">
             <summary>
-            Declares that the JSON property should be serialized and whether it
-            is optional or required.
+            Declares that the JSON property should be serialized and whether it is optional or required.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Json.JsonSerializeAttribute.IsRequired">
@@ -4450,7 +4458,7 @@
         </member>
         <member name="P:Manatee.Trello.Label.Board">
             <summary>
-            Gets the <see cref="P:Manatee.Trello.Label.Board"/> on which the label is defined.
+            Gets the board on which the label is defined.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Label.Color">
@@ -4480,11 +4488,10 @@
         </member>
         <member name="M:Manatee.Trello.Label.Delete">
             <summary>
-            Deletes the label.  All usages of the label will also be removed.
+            Permanently deletes the label and all of its usages from Trello.
             </summary>
             <remarks>
-            This permanently deletes the label from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.  Any cards that have the label assigned will update as normal.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Label.Refresh">
@@ -4494,12 +4501,11 @@
         </member>
         <member name="M:Manatee.Trello.Label.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.Label.Name"/> and <see cref="P:Manatee.Trello.Label.Color"/>.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.CardLabelCollection">
             <summary>
@@ -4508,7 +4514,7 @@
         </member>
         <member name="M:Manatee.Trello.CardLabelCollection.Add(Manatee.Trello.Label)">
             <summary>
-            Adds a label to the collection.
+            Adds an existing label to the card.
             </summary>
             <param name="label">The label to add.</param>
         </member>
@@ -4530,7 +4536,7 @@
         </member>
         <member name="M:Manatee.Trello.BoardLabelCollection.Add(System.String,System.Nullable{Manatee.Trello.LabelColor})">
             <summary>
-            Adds a label to the collection.
+            Creates a new label on the board.
             </summary>
             <param name="name">The name of the label.</param>
             <param name="color">The color of the label to add.</param>
@@ -4598,7 +4604,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching card, or null if none found.</returns>
             <remarks>
-            Matches on Card.Id and Card.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.Card.Id"/> and <see cref="P:Manatee.Trello.Card.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="P:Manatee.Trello.List.Item(System.Int32)">
@@ -4621,8 +4627,7 @@
             Creates a new instance of the <see cref="T:Manatee.Trello.List"/> object.
             </summary>
             <param name="id">The list's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
         </member>
         <member name="M:Manatee.Trello.List.ApplyAction(Manatee.Trello.Action)">
             <summary>
@@ -4656,7 +4661,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching list, or null if none found.</returns>
             <remarks>
-            Matches on List.Id and List.Name.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.List.Id"/> and <see cref="P:Manatee.Trello.List.Name"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyListCollection.Update">
@@ -4738,7 +4743,7 @@
         </member>
         <member name="P:Manatee.Trello.Member.Me">
             <summary>
-            Returns the <see cref="T:Manatee.Trello.Member"/> associated with the current User Token.
+            Returns the <see cref="T:Manatee.Trello.Member"/> associated with the default <see cref="P:Manatee.Trello.TrelloAuthorization.UserToken"/>.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Member.Actions">
@@ -4793,8 +4798,7 @@
         </member>
         <member name="P:Manatee.Trello.Member.Mention">
             <summary>
-            Gets a string which can be used in comments or descriptions to mention another
-            user.  The user will receive notification that they've been mentioned.
+            Gets a string which can be used in comments or descriptions to mention another user.  The user will receive notification that they've been mentioned.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Member.Organizations">
@@ -4832,8 +4836,7 @@
             Creates a new instance of the <see cref="T:Manatee.Trello.Member"/> object.
             </summary>
             <param name="id">The member's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
             <remarks>
             The supplied ID can be either the full ID or the username.
             </remarks>
@@ -4851,12 +4854,11 @@
         </member>
         <member name="M:Manatee.Trello.Member.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.Member.FullName"/>.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyMemberCollection">
             <summary>
@@ -4870,7 +4872,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching member, or null if none found.</returns>
             <remarks>
-            Matches on Member.Id, Member.FullName, and Member.Username.  Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.Member.Id"/>, <see cref="P:Manatee.Trello.Member.FullName"/>, and <see cref="P:Manatee.Trello.Member.UserName"/>.  Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyMemberCollection.Update">
@@ -4969,12 +4971,12 @@
         </member>
         <member name="P:Manatee.Trello.Notification.Data">
             <summary>
-            Gets any data associated with the notification.
+            Gets any data associated.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Notification.Date">
             <summary>
-            Gets the date and teim at which the notification was issued.
+            Gets the date and time at which the notification was issued.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Notification.Id">
@@ -5007,16 +5009,15 @@
         </member>
         <member name="M:Manatee.Trello.Notification.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns a string that represents the notification.  The content will vary based on the value of <see cref="P:Manatee.Trello.Notification.Type"/>.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyNotificationCollection">
             <summary>
-            A read-only collection of actions.
+            A read-only collection of notifications.
             </summary>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyNotificationCollection.Update">
@@ -5033,11 +5034,21 @@
             <summary>
             Gets an assocated attachment.
             </summary>
+            <associated-notification-types>
+            - AddedAttachmentToCard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.Board">
             <summary>
             Gets an assocated board.
             </summary>
+            <associated-notification-types>
+            - AddedToBoard
+            - AddAdminToBoard
+            - CloseBoard
+            - RemovedFromBoard
+            - MakeAdminOfBoard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.BoardSource">
             <summary>
@@ -5053,6 +5064,19 @@
             <summary>
             Gets an assocated card.
             </summary>
+            <associated-notification-types>
+            - AddedAttachmentToCard
+            - AddedToCard
+            - AddedMemberToCard
+            - ChangeCard
+            - CommentCard
+            - CreatedCard
+            - RemovedFromCard
+            - RemovedMemberFromCard
+            - MentionedOnCard
+            - UpdateCheckItemStateOnCard
+            - CardDueSoon
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.CardSource">
             <summary>
@@ -5063,6 +5087,9 @@
             <summary>
             Gets an assocated checklist item.
             </summary>
+            <associated-notification-types>
+            - UpdateCheckItemStateOnCard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.CheckList">
             <summary>
@@ -5079,8 +5106,7 @@
             Gets the current list.
             </summary>
             <remarks>
-            For some action types, this information may be in the <see cref="P:Manatee.Trello.NotificationData.List"/>
-            or <see cref="P:Manatee.Trello.NotificationData.OldList"/> properties.
+            For some action types, this information may be in the <see cref="P:Manatee.Trello.NotificationData.List"/> or <see cref="P:Manatee.Trello.NotificationData.OldList"/> properties.
             </remarks>
         </member>
         <member name="P:Manatee.Trello.NotificationData.ListBefore">
@@ -5088,53 +5114,78 @@
             Gets the previous list.
             </summary>
             <remarks>
-            For some action types, this information may be in the <see cref="P:Manatee.Trello.NotificationData.List"/>
-            or <see cref="P:Manatee.Trello.NotificationData.OldList"/> properties.
+            For some action types, this information may be in the <see cref="P:Manatee.Trello.NotificationData.List"/> or <see cref="P:Manatee.Trello.NotificationData.OldList"/> properties.
             </remarks>
         </member>
         <member name="P:Manatee.Trello.NotificationData.Member">
             <summary>
             Gets an assocated member.
             </summary>
+            <associated-notification-types>
+            - AddedMemberToCard
+            - RemovedMemberFromCard
+            - MentionedOnCard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.OldDescription">
             <summary>
             Gets the previous description.
             </summary>
+            <associated-notification-types>
+            - ChangeCard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.OldList">
             <summary>
             Gets the previous list.
             </summary>
             <remarks>
-            For some action types, this information may be in the <see cref="P:Manatee.Trello.NotificationData.ListAfter"/>
-            or <see cref="P:Manatee.Trello.NotificationData.ListBefore"/> properties.
+            For some action types, this information may be in the <see cref="P:Manatee.Trello.NotificationData.ListAfter"/> or <see cref="P:Manatee.Trello.NotificationData.ListBefore"/> properties.
             </remarks>
         </member>
         <member name="P:Manatee.Trello.NotificationData.OldPosition">
             <summary>
             Gets the previous position.
             </summary>
+            <associated-notification-types>
+            - ChangeCard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.OldText">
             <summary>
             Gets the previous text value. 
             </summary>
+            <associated-notification-types>
+            - CommentCard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.Organization">
             <summary>
             Gets an assocated organization.
             </summary>
+            <associated-notification-types>
+            - AddedToOrganization
+            - AddAdminToOrganization
+            - RemovedFromOrganization
+            - MakeAdminOfOrganization
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.Text">
             <summary>
             Gets assocated text.
             </summary>
+            <associated-notification-types>
+            - CommentCard
+            </associated-notification-types>
         </member>
         <member name="P:Manatee.Trello.NotificationData.WasArchived">
             <summary>
             Gets whether the object was previously archived.
             </summary>
+            <associated-notification-types>
+            - ChangeCard
+            - CloseBoard
+            </associated-notification-types>
         </member>
         <member name="T:Manatee.Trello.Organization">
             <summary>
@@ -5221,8 +5272,7 @@
             Creates a new instance of the <see cref="T:Manatee.Trello.Organization"/> object.
             </summary>
             <param name="id">The organization's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
             <remarks>
             The supplied ID can be either the full ID or the organization's name.
             </remarks>
@@ -5235,11 +5285,10 @@
         </member>
         <member name="M:Manatee.Trello.Organization.Delete">
             <summary>
-            Deletes the organization.
+            Permanently deletes the organization from Trello.
             </summary>
             <remarks>
-            This permanently deletes the organization from Trello's server, however, this
-            object will remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Organization.Refresh">
@@ -5249,12 +5298,11 @@
         </member>
         <member name="M:Manatee.Trello.Organization.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.Organization.DisplayName"/>.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyOrganizationCollection">
             <summary>
@@ -5291,7 +5339,7 @@
         </member>
         <member name="T:Manatee.Trello.OrganizationMembership">
             <summary>
-            Represents the permission level a member has on an organization.
+            Associates a <see cref="P:Manatee.Trello.OrganizationMembership.Member"/> to an <see cref="T:Manatee.Trello.Organization"/> and indicates any permissions the member has in the organization.
             </summary>
         </member>
         <member name="P:Manatee.Trello.OrganizationMembership.CreationDate">
@@ -5341,9 +5389,7 @@
             <param name="key">The key to match.</param>
             <returns>The matching list, or null if none found.</returns>
             <remarks>
-            Matches on OrganizationMembership.Id, OrganizationMembership.Member.Id,
-            OrganizationMembership.Member.FullName, and OrganizationMembership.Member.Username.
-            Comparison is case-sensitive.
+            Matches on <see cref="P:Manatee.Trello.OrganizationMembership.Id"/>, OrganizationMembership.<see cref="P:Manatee.Trello.Member.Id"/>, OrganizationMembership.<see cref="P:Manatee.Trello.Member.FullName"/>, and OrganizationMembership.<see cref="!:Member.Username"/>. Comparison is case-sensitive.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyOrganizationMembershipCollection.Update">
@@ -5412,8 +5458,7 @@
         </member>
         <member name="T:Manatee.Trello.Position">
             <summary>
-            Represents the position of a checklist in a card, a card in a list,
-            or list in a board
+            Represents the position of a checklist in a card, a card in a list, or list in a board
             </summary>
         </member>
         <member name="P:Manatee.Trello.Position.Top">
@@ -5460,8 +5505,8 @@
             Compares the current object with another object of the same type.
             </summary>
             <returns>
-            A value that indicates the relative order of the objects being compared. The return
-            value has the following meanings:
+            A value that indicates the relative order of the objects being compared. The return value has the following meanings:
+            
                 Value Meaning Less than zero This object is less than the <paramref name="other"/> parameter.
                 Zero This object is equal to <paramref name="other"/>.
                 Greater than zero This object is greater than <paramref name="other"/>. 
@@ -5470,13 +5515,11 @@
         </member>
         <member name="M:Manatee.Trello.Position.CompareTo(System.Object)">
             <summary>
-            Compares the current instance with another object of the same type and returns an integer that
-            indicates whether the current instance precedes, follows, or occurs in the same position in the
-            sort order as the other object.
+            Compares the current instance with another object of the same type and returns an integer that indicates whether the current instance precedes, follows, or occurs in the same position in the sort order as the other object.
             </summary>
             <returns>
-            A value that indicates the relative order of the objects being compared. The return
-            value has these meanings:
+            A value that indicates the relative order of the objects being compared. The return value has these meanings:
+            
                 Value Meaning Less than zero This instance precedes <paramref name="obj"/> in the sort order.
                 Zero This instance occurs in the same position in the sort order as <paramref name="obj"/>.
                 Greater than zero This instance follows <paramref name="obj"/> in the sort order. 
@@ -5485,7 +5528,6 @@
             <exception cref="T:System.ArgumentException">
             <paramref name="obj"/> is not the same type as this instance.
             </exception>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="M:Manatee.Trello.Position.ToString">
             <summary>
@@ -5494,7 +5536,6 @@
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="M:Manatee.Trello.Position.op_Implicit(System.Double)~Manatee.Trello.Position">
             <summary>
@@ -5595,7 +5636,6 @@
             <returns>
             A hash code for the current <see cref="T:System.Object"/>.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.PowerUpBase">
             <summary>
@@ -5628,14 +5668,16 @@
             </summary>
         </member>
         <member name="M:Manatee.Trello.PowerUpBase.ToString">
-            <summary>Returns a string that represents the current object.</summary>
+            <summary>Returns the <see cref="P:Manatee.Trello.PowerUpBase.Name"/></summary>
             <returns>A string that represents the current object.</returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.ReadOnlyPowerUpCollection">
             <summary>
             A read-only collection of power-ups.
             </summary>
+            <remarks>
+            If a power-up hasn't been registered, it will be instantiated using <see cref="T:Manatee.Trello.UnknownPowerUp"/>.
+            </remarks>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyPowerUpCollection.Update">
             <summary>
@@ -5644,7 +5686,7 @@
         </member>
         <member name="T:Manatee.Trello.PowerUpData">
             <summary>
-            Represents the data associated with a plugin.
+            Represents the data associated with a power-up.
             </summary>
         </member>
         <member name="P:Manatee.Trello.PowerUpData.Id">
@@ -5654,7 +5696,7 @@
         </member>
         <member name="P:Manatee.Trello.PowerUpData.PluginId">
             <summary>
-            Gets the ID for the plugin with which this data is associated.
+            Gets the ID for the power-up with which this data is associated.
             </summary>
         </member>
         <member name="P:Manatee.Trello.PowerUpData.Value">
@@ -5664,7 +5706,7 @@
         </member>
         <member name="T:Manatee.Trello.ReadOnlyPowerUpDataCollection">
             <summary>
-            A read-only collection of actions.
+            A read-only collection of power-up data.
             </summary>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyPowerUpDataCollection.Update">
@@ -5721,7 +5763,6 @@
             <returns>
             An <see cref="T:System.Collections.IEnumerator"/> object that can be used to iterate through the collection.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="M:Manatee.Trello.ReadOnlyCollection`1.Update">
             <summary>
@@ -5810,8 +5851,7 @@
         </member>
         <member name="M:Manatee.Trello.Rest.IRestRequestProvider.Create(System.String,System.Collections.Generic.IDictionary{System.String,System.Object})">
             <summary>
-            Creates a general request using a collection of objects and an additional parameter to
-            generate the resource string and an object to supply additional parameters.
+            Creates a general request using a collection of objects and an additional parameter to generate the resource string and an object to supply additional parameters.
             </summary>
             <param name="endpoint">The method endpoint the request calls.</param>
             <param name="parameters">A list of paramaters to include in the request.</param>
@@ -6241,11 +6281,10 @@
         </member>
         <member name="M:Manatee.Trello.Sticker.Delete">
             <summary>
-            Deletes the card.
+            Permanently deletes the sticker from Trello.  To remove a sticker from a card, use <see cref="!:CardStickerCollection.Remove"/>
             </summary>
             <remarks>
-            This permanently deletes the card from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Sticker.Refresh">
@@ -6368,19 +6407,17 @@
             Creates a new instance of the <see cref="T:Manatee.Trello.Token"/> object.
             </summary>
             <param name="id">The token's ID.</param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
             <remarks>
             The supplied ID can be either the full ID or the token itself.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Token.Delete">
             <summary>
-            Deletes the token.
+            Permanently deletes the token from Trello.
             </summary>
             <remarks>
-            This permanently deletes the token from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Token.Refresh">
@@ -6390,12 +6427,11 @@
         </member>
         <member name="M:Manatee.Trello.Token.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns the <see cref="P:Manatee.Trello.Token.AppName"/>.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.TokenPermission">
             <summary>
@@ -6414,7 +6450,7 @@
         </member>
         <member name="T:Manatee.Trello.TrelloAuthorization">
             <summary>
-            Contains authorization tokens needed to connect to trello.com.
+            Contains authorization tokens needed to connect to Trello's API.
             </summary>
         </member>
         <member name="P:Manatee.Trello.TrelloAuthorization.Default">
@@ -6501,16 +6537,19 @@
             </summary>
         </member>
         <member name="P:Manatee.Trello.TrelloConfiguration.RetryPredicate">
-            <summary>
-            Specifies a predicate to execute to determine if a retry should be attempted.
-            </summary>
-            <remarks>
-            Arguments are:
-            <see cref="T:Manatee.Trello.Rest.IRestResponse"/> - The response object from the REST provider.  Will need to be cast to the appropriate type.
-            <see cref="T:System.Int32"/> - The number of retries attempted.
-            Return value:
-            <see cref="T:System.Boolean"/> - True if the call should be retried; false otherwise.
-            </remarks>
+             <summary>
+             Specifies a predicate to execute to determine if a retry should be attempted.  The default simply uses <see cref="P:Manatee.Trello.TrelloConfiguration.MaxRetryCount"/> and <see cref="P:Manatee.Trello.TrelloConfiguration.DelayBetweenRetries"/>.
+             </summary>
+             <remarks>
+             Parameters:
+             
+             - <see cref="T:Manatee.Trello.Rest.IRestResponse"/> - The response object from the REST provider.  Will need to be cast to the appropriate type.
+             - <see cref="T:System.Int32"/> - The number of retries attempted.
+            
+             Return value:
+            
+             - <see cref="T:System.Boolean"/> - True if the call should be retried; false otherwise.
+             </remarks>
         </member>
         <member name="M:Manatee.Trello.TrelloConfiguration.RegisterPowerUp(System.String,System.Func{Manatee.Trello.Json.IJsonPowerUp,Manatee.Trello.TrelloAuthorization,Manatee.Trello.IPowerUp})">
             <summary>
@@ -6580,12 +6619,11 @@
         </member>
         <member name="M:Manatee.Trello.WebColor.ToString">
             <summary>
-            Returns a string that represents the current object.
+            Returns an HTML-compatible color code.
             </summary>
             <returns>
             A string that represents the current object.
             </returns>
-            <filterpriority>2</filterpriority>
         </member>
         <member name="T:Manatee.Trello.Webhook">
             <summary>
@@ -6622,7 +6660,7 @@
         </member>
         <member name="P:Manatee.Trello.Webhook`1.Id">
             <summary>
-            Gets the webhook's ID>
+            Gets the webhook's ID.
             </summary>
         </member>
         <member name="P:Manatee.Trello.Webhook`1.IsActive">
@@ -6647,24 +6685,21 @@
             <param name="target"></param>
             <param name="description"></param>
             <param name="callBackUrl"></param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
         </member>
         <member name="M:Manatee.Trello.Webhook`1.#ctor(System.String,Manatee.Trello.TrelloAuthorization)">
             <summary>
             Creates a new instance of the <see cref="T:Manatee.Trello.Webhook`1"/> object for a webhook which has already been registered with Trello.
             </summary>
-            <param name="id"></param>
-            <param name="auth">(Optional) Custom authorization parameters. When not provided,
-            <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
+            <param name="id">The id.</param>
+            <param name="auth">(Optional) Custom authorization parameters. When not provided, <see cref="P:Manatee.Trello.TrelloAuthorization.Default"/> will be used.</param>
         </member>
         <member name="M:Manatee.Trello.Webhook`1.Delete">
             <summary>
-            Deletes the webhook.
+            Permanently deletes the webhook from Trello.
             </summary>
             <remarks>
-            This permanently deletes the card from Trello's server, however, this object will
-            remain in memory and all properties will remain accessible.
+            This instance will remain in memory and all properties will remain accessible.
             </remarks>
         </member>
         <member name="M:Manatee.Trello.Webhook`1.Refresh">

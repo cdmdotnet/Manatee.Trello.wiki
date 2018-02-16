@@ -26,6 +26,8 @@ Creates a new instance of the TrelloInteractionException class.
 
 **Parameter:** message
 
+A custom message.
+
 **Parameter:** innerException
 
 The exception which occurred during the call.
@@ -35,6 +37,8 @@ The exception which occurred during the call.
 Creates a new instance of the TrelloInteractionException class.
 
 **Parameter:** message
+
+A custom message.
 
 **Parameter:** innerException
 

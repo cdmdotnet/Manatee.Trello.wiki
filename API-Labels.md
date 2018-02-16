@@ -13,7 +13,7 @@ A label.
 
 ### [Board](API-Boards#board) Board { get; }
 
-Gets the [Board](API-Labels#board-board--get-) on which the label is defined.
+Gets the board on which the label is defined.
 
 ### LabelColor? Color { get; set; }
 
@@ -63,7 +63,7 @@ A collection of labels for cards.
 
 ### void Add(Label label)
 
-Adds a label to the collection.
+Adds an existing label to the card.
 
 **Parameter:** label
 

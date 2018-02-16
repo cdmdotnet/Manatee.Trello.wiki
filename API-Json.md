@@ -22,8 +22,7 @@ The object to serialize.
 
 # IDeserializer
 
-Defines methods required by the IRestClient to deserialize a response
-from JSON to an object.
+Defines methods required by the IRestClient to deserialize a response from JSON to an object.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -68,8 +67,7 @@ Declares that the JSON property should be deserialized.
 
 # JsonSerializeAttribute
 
-Declares that the JSON property should be serialized and whether it
-is optional or required.
+Declares that the JSON property should be serialized and whether it is optional or required.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -1344,8 +1342,7 @@ Lists the IDs of cards which match the query.
 
 ### List&lt;IJsonCacheable&gt; Context { get; set; }
 
-Gets or sets a collection of boards, cards, and organizations within
-which the search should run.
+Gets or sets a collection of boards, cards, and organizations within which the search should run.
 
 ### int? Limit { get; set; }
 

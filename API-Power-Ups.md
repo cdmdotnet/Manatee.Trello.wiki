@@ -51,9 +51,13 @@ A read-only collection of power-ups.
 - ReadOnlyCollection&lt;IPowerUp&gt;
 - ReadOnlyPowerUpCollection
 
+#### Remarks
+
+If a power-up hasn&#39;t been registered, it will be instantiated using [UnknownPowerUp](API-Power-Ups#unknownpowerup).
+
 # PowerUpData
 
-Represents the data associated with a plugin.
+Represents the data associated with a power-up.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -70,7 +74,7 @@ Gets the ID associated with this particular data instance.
 
 ### string PluginId { get; }
 
-Gets the ID for the plugin with which this data is associated.
+Gets the ID for the power-up with which this data is associated.
 
 ### string Value { get; }
 
@@ -78,7 +82,7 @@ Gets the data as a string. This data will be JSON-encoded.
 
 # ReadOnlyPowerUpDataCollection
 
-A read-only collection of actions.
+A read-only collection of power-up data.
 
 **Assembly:** Manatee.Trello.dll
 

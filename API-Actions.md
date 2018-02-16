@@ -1,6 +1,6 @@
 # Action
 
-Represents an action performed on Trello objects.
+Documents all of the activities in Trello.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -13,7 +13,7 @@ Represents an action performed on Trello objects.
 
 ### Action(string id, TrelloAuthorization auth)
 
-Creates a new [Action](API-Actions#action) object.
+Creates a new [Action](API-Actions#action) instance.
 
 **Parameter:** id
 
@@ -21,14 +21,13 @@ The action&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided,
-[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
 ### DateTime CreationDate { get; }
 
-Gets the creation date of the action.
+Gets the creation date.
 
 ### [Member](API-Members#member) Creator { get; }
 
@@ -36,7 +35,7 @@ Gets the member who performed the action.
 
 ### [ActionData](API-Actions#actiondata) Data { get; }
 
-Gets any data associated with the action.
+Gets any associated data.
 
 ### DateTime? Date { get; }
 
@@ -54,7 +53,7 @@ Gets the type of action.
 
 ### Action&lt;Action, IEnumerable&lt;string&gt;&gt; Updated
 
-Raised when data on the action is updated.
+Raised when any data on the [Action](API-Actions#action) instance is updated.
 
 # ActionData
 
@@ -73,33 +72,97 @@ Exposes any data associated with an action.
 
 Gets an assocated attachment.
 
+#### Associated Action Types
+
+- AddAttachmentToCard
+- DeleteAttachmentFromCard
+
 ### [Board](API-Boards#board) Board { get; }
 
 Gets an assocated board.
+
+#### Associated Action Types
+
+- AddMemberToBoard
+- AddToOrganizationBoard
+- CreateBoard
+- DeleteBoardInvitation
+- MakeAdminOfBoard
+- MakeNormalMemberOfBoard
+- MakeObserverOfBoard
+- RemoveFromOrganizationBoard
+- UnconfirmedBoardInvitation
+- UpdateBoard
 
 ### [Board](API-Boards#board) BoardSource { get; }
 
 Gets an assocated board.
 
+#### Associated Action Types
+
+- CopyBoard
+
 ### [Board](API-Boards#board) BoardTarget { get; }
 
 Gets an assocated board.
+
+#### Associated Action Types
+
+- CopyBoardx
 
 ### [Card](API-Cards#card) Card { get; }
 
 Gets an assocated card.
 
+#### Associated Action Types
+
+- AddAttachmentToCard
+- AddChecklistToCard
+- AddMemberToCard
+- CommentCard
+- ConvertToCardFromCheckItem
+- CopyCommentCard
+- CreateCard
+- DeleteAttachmentFromCard
+- DeleteCard
+- EmailCard
+- MoveCardFromBoard
+- MoveCardToBoard
+- RemoveChecklistFromCard
+- RemoveMemberFromCard
+- UpdateCard
+- UpdateCardClosed
+- UpdateCardDesc
+- UpdateCardIdList
+- UpdateCardName
+- UpdateCheckItemStateOnCard
+
 ### [Card](API-Cards#card) CardSource { get; }
 
 Gets an assocated card.
+
+#### Associated Action Types
+
+- CopyCard
 
 ### [CheckItem](API-Cards#checkitem) CheckItem { get; }
 
 Gets an assocated checklist item.
 
+#### Associated Action Types
+
+- ConvertToCardFromCheckItem
+- UpdateCheckItemStateOnCard
+
 ### [CheckList](API-Cards#checklist) CheckList { get; }
 
 Gets an assocated checklist.
+
+#### Associated Action Types
+
+- AddChecklistToCard
+- RemoveChecklistFromCard
+- UpdateChecklist
 
 ### DateTime? LastEdited { get; }
 
@@ -109,60 +172,113 @@ Gets the date/time a comment was last edited.
 
 Gets an assocated list.
 
+#### Associated Action Types
+
+- CreateList
+- MoveListFromBoard
+- MoveListToBoard
+- UpdateList
+- UpdateListClosed
+- UpdateListName
+
 ### [List](API-Lists#list) ListAfter { get; }
 
 Gets the current list.
 
-#### Remarks
+#### Associated Action Types
 
-For some action types, this information may be in the [List](API-Actions#list-list--get-)
-or [OldList](API-Actions#list-oldlist--get-) properties.
+- UpdateCardIdList
 
 ### [List](API-Lists#list) ListBefore { get; }
 
 Gets the previous list.
 
-#### Remarks
+#### Associated Action Types
 
-For some action types, this information may be in the [List](API-Actions#list-list--get-)
-or [OldList](API-Actions#list-oldlist--get-) properties.
+- UpdateCardIdList
 
 ### [Member](API-Members#member) Member { get; }
 
 Gets an assocated member.
 
+#### Associated Action Types
+
+- AddMemberToBoard
+- AddMemberToCard
+- AddMemberToOrganization
+- MakeNormalMemberOfBoard
+- MakeNormalMemberOfOrganization
+- MemberJoinedTrello
+- RemoveMemberFromCard
+- UpdateMember
+
 ### string OldDescription { get; }
 
 Gets the previous description.
+
+#### Associated Action Types
+
+- UpdateCard
+- UpdateCardDesc
 
 ### [List](API-Lists#list) OldList { get; }
 
 Gets the previous list.
 
-#### Remarks
+#### Associated Action Types
 
-For some action types, this information may be in the [ListAfter](API-Actions#list-listafter--get-)
-or [ListBefore](API-Actions#list-listbefore--get-) properties.
+- UpdateCard
+- UpdateCardIdList
 
 ### [Position](API-Common-Types#position) OldPosition { get; }
 
 Gets the previous position.
 
+#### Associated Action Types
+
+- UpdateCard
+- UpdateList
+
 ### string OldText { get; }
 
 Gets the previous text value.
+
+#### Associated Action Types
+
+- UpdateCard
+- CommentCard
 
 ### [Organization](API-Organizations#organization) Organization { get; }
 
 Gets an associated organization.
 
+#### Associated Action Types
+
+- AddMemberToOrganization
+- AddToOrganizationBoard
+- CreateOrganization
+- DeleteOrganizationInvitation
+- MakeNormalMemberOfOrganization
+- RemoveFromOrganizationBoard
+- UnconfirmedOrganizationInvitation
+- UpdateOrganization
+
 ### [PowerUpBase](API-Power-Ups#powerupbase) PowerUp { get; }
 
 Gets an associated power-up.
 
+#### Associated Action Types
+
+- DisablePowerUp
+- EnablePowerUp
+
 ### string Text { get; set; }
 
 Gets assocated text.
+
+#### Associated Action Types
+
+- CommentCard
 
 ### string Value { get; }
 
@@ -171,6 +287,11 @@ Gets a custom value associate with the action if any.
 ### bool? WasArchived { get; }
 
 Gets whether the object was previously archived.
+
+#### Associated Action Types
+
+- UpdateCardClosed
+- UpdateListClosed
 
 # ActionType
 
@@ -221,7 +342,7 @@ Indicates a comment was added to a [Card](API-Cards#card).
 
 ### ConvertToCardFromCheckItem
 
-Indicates a [CheckList](API-Cards#checklist) item was converted to [Card](API-Cards#card).
+Indicates a [CheckItem](API-Cards#checkitem) item was converted to [Card](API-Cards#card).
 
 ### CopyBoard
 
@@ -389,15 +510,15 @@ Indicates a [CheckList](API-Cards#checklist) was updated.
 
 ### UpdateList
 
-Indicates a [Member](API-Members#member) updated a [List](API-Lists#list).
+Indicates a[List](API-Lists#list) was updated.
 
 ### UpdateListClosed
 
-Indicates a [Member](API-Members#member) archived a [List](API-Lists#list).
+Indicates a [List](API-Lists#list) was archived.
 
 ### UpdateListName
 
-Indicates a [Member](API-Members#member) updated the name of a [List](API-Lists#list).
+Indicates the name of a [List](API-Lists#list) was updated.
 
 ### UpdateMember
 
@@ -421,7 +542,7 @@ A read-only collection of actions.
 
 # CommentCollection
 
-A collection of comment actions.
+A collection of [Action](API-Actions#action)s of types [ActionType.CommentCard](API-Actions#commentcard) and [ActionType.CopyCommentCard](API-Actions#copycommentcard).
 
 **Assembly:** Manatee.Trello.dll
 

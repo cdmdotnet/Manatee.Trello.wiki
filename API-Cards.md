@@ -21,8 +21,7 @@ The card&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided,
-[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 #### Remarks
 
@@ -44,7 +43,7 @@ Gets the collection of attachments contained in the card.
 
 ### [Badges](API-Cards#badges) Badges { get; }
 
-Gets the badges summarizing the content of the card.
+Gets the badges summarizing the card&#39;s content.
 
 ### [Board](API-Boards#board) Board { get; }
 
@@ -112,7 +111,7 @@ Gets or sets the card&#39;s position.
 
 ### [ReadOnlyPowerUpDataCollection](API-Power-Ups#readonlypowerupdatacollection) PowerUpData { get; }
 
-Gets specific data regarding power-ups.
+Gets card-specific power-up data.
 
 ### int? ShortId { get; }
 
@@ -289,8 +288,7 @@ The check list&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided,
-[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 

@@ -21,8 +21,7 @@ The member&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided,
-[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 #### Remarks
 
@@ -32,7 +31,7 @@ The supplied ID can be either the full ID or the username.
 
 ### static [Me](API-Members#me) Me { get; }
 
-Returns the [Member](API-Members#member) associated with the current User Token.
+Returns the [Member](API-Members#member) associated with the default [UserToken](API-Configuration#string-usertoken--get-set-).
 
 ### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
@@ -76,8 +75,7 @@ Gets whether the member has actually join or has merely been invited (ghost).
 
 ### string Mention { get; }
 
-Gets a string which can be used in comments or descriptions to mention another
-user. The user will receive notification that they&#39;ve been mentioned.
+Gets a string which can be used in comments or descriptions to mention another user. The user will receive notification that they&#39;ve been mentioned.
 
 ### [ReadOnlyOrganizationCollection](API-Organizations#readonlyorganizationcollection) Organizations { get; }
 

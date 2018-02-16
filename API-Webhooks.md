@@ -47,12 +47,11 @@ Creates a new instance of the [Webhook`1](API-Webhooks#webhook1) object for a we
 
 **Parameter:** id
 
-
+The id.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided,
-[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
@@ -70,7 +69,7 @@ Gets or sets a description for the webhook.
 
 ### string Id { get; }
 
-Gets the webhook&#39;s ID&gt;
+Gets the webhook&#39;s ID.
 
 ### bool? IsActive { get; set; }
 

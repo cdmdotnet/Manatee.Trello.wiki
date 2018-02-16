@@ -1,6 +1,6 @@
 # ImagePreview
 
-Represents a preview for an attachment on a card.
+Represents a preview for an image.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -8,6 +8,10 @@ Represents a preview for an attachment on a card.
 
 - Object
 - ImagePreview
+
+#### Remarks
+
+Used for card [Attachment](API-Attachments#attachment)s, [BoardBackground](API-Boards#boardbackground)s, and [Sticker](API-Stickers#sticker)s.
 
 ## Properties
 
@@ -37,8 +41,7 @@ Gets the preview&#39;s width in pixels.
 
 # Position
 
-Represents the position of a checklist in a card, a card in a list,
-or list in a board
+Represents the position of a checklist in a card, a card in a list, or list in a board
 
 **Assembly:** Manatee.Trello.dll
 
@@ -187,24 +190,22 @@ Compares the current object with another object of the same type.
 
 An object to compare with this object.
 
-**Returns:** A value that indicates the relative order of the objects being compared. The return
-value has the following meanings:
+**Returns:** A value that indicates the relative order of the objects being compared. The return value has the following meanings:
+
 Value Meaning Less than zero This object is less than the  parameter.
 Zero This object is equal to .
 Greater than zero This object is greater than .
 
 ### int CompareTo(Object obj)
 
-Compares the current instance with another object of the same type and returns an integer that
-indicates whether the current instance precedes, follows, or occurs in the same position in the
-sort order as the other object.
+Compares the current instance with another object of the same type and returns an integer that indicates whether the current instance precedes, follows, or occurs in the same position in the sort order as the other object.
 
 **Parameter:** obj
 
 An object to compare with this instance.
 
-**Returns:** A value that indicates the relative order of the objects being compared. The return
-value has these meanings:
+**Returns:** A value that indicates the relative order of the objects being compared. The return value has these meanings:
+
 Value Meaning Less than zero This instance precedes  in the sort order.
 Zero This instance occurs in the same position in the sort order as .
 Greater than zero This instance follows  in the sort order.
@@ -212,10 +213,6 @@ Greater than zero This instance follows  in the sort order.
 #### Param
 
  is not the same type as this instance.
-
-#### Filterpriority
-
-2
 
 ### bool Equals(Position other)
 

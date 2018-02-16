@@ -53,15 +53,18 @@ Specifies the REST client provider.
 
 ### static Func&lt;IRestResponse, int, bool&gt; RetryPredicate { get; set; }
 
-Specifies a predicate to execute to determine if a retry should be attempted.
+Specifies a predicate to execute to determine if a retry should be attempted. The default simply uses [TrelloConfiguration.MaxRetryCount](API-Configuration#static-int-maxretrycount--get-set-) and [TrelloConfiguration.DelayBetweenRetries](API-Configuration#static-timespan-delaybetweenretries--get-set-).
 
 #### Remarks
 
-Arguments are:
-[IRestResponse](API-Rest#irestresponse) - The response object from the REST provider. Will need to be cast to the appropriate type.
-System.Int32 - The number of retries attempted.
+Parameters:
+
+- [IRestResponse](API-Rest#irestresponse) - The response object from the REST provider. Will need to be cast to the appropriate type.
+- System.Int32 - The number of retries attempted.
+
 Return value:
-System.Boolean - True if the call should be retried; false otherwise.
+
+- System.Boolean - True if the call should be retried; false otherwise.
 
 ### static IList&lt;HttpStatusCode&gt; RetryStatusCodes { get; }
 
@@ -94,7 +97,7 @@ Specifies the number of concurrent calls to the Trello API that the processor ca
 
 # TrelloAuthorization
 
-Contains authorization tokens needed to connect to trello.com.
+Contains authorization tokens needed to connect to Trello&#39;s API.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -140,8 +143,7 @@ The token&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided,
-[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 #### Remarks
 
