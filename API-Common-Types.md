@@ -13,32 +13,6 @@ Represents a preview for an image.
 
 Used for card [Attachment](API-Attachments#attachment)s, [BoardBackground](API-Boards#boardbackground)s, and [Sticker](API-Stickers#sticker)s.
 
-## Properties
-
-### DateTime CreationDate { get; }
-
-Gets the creation date of the image preview.
-
-### int? Height { get; }
-
-Gets the preview&#39;s height in pixels.
-
-### string Id { get; }
-
-Gets the preview&#39;s ID.
-
-### bool? IsScaled { get; set; }
-
-Gets whether the attachment was scaled to generate the preview.
-
-### string Url { get; }
-
-Gets the URI where the preview data is stored.
-
-### int? Width { get; }
-
-Gets the preview&#39;s width in pixels.
-
 # Position
 
 Represents the position of a checklist in a card, a card in a list, or list in a board
@@ -59,28 +33,6 @@ Creates a new instance of the [Position](API-Common-Types#position) class.
 **Parameter:** value
 
 A positive integer.
-
-## Properties
-
-### static [Position](API-Common-Types#position) Bottom { get; }
-
-Represents the bottom position.
-
-### static [Position](API-Common-Types#position) Top { get; }
-
-Represents the top position.
-
-### static [Position](API-Common-Types#position) Unknown { get; }
-
-Represents an invalid position.
-
-### bool IsValid { get; }
-
-Gets whether the position is valid.
-
-### double Value { get; }
-
-Gets the internal numeric position value.
 
 ## Methods
 

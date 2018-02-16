@@ -59,44 +59,6 @@ Represents the stock ThumbsUp sticker.
 
 Represents the stock Warning sticker.
 
-## Properties
-
-### string Id { get; }
-
-Gets the checklist&#39;s ID.
-
-### string ImageUrl { get; }
-
-Gets the URL for the sticker&#39;s image.
-
-### double? Left { get; set; }
-
-Gets or sets the position of the left edge.
-
-### string Name { get; }
-
-Gets the name of the sticker.
-
-### [ReadOnlyStickerPreviewCollection](API-Stickers#readonlystickerpreviewcollection) Previews { get; }
-
-Gets the collection of previews.
-
-### int? Rotation { get; set; }
-
-Gets or sets the rotation.
-
-#### Remarks
-
-Rotation is clockwise and in degrees.
-
-### double? Top { get; set; }
-
-Gets or sets the position of the top edge.
-
-### int? ZIndex { get; set; }
-
-Gets or sets the z-index.
-
 ## Events
 
 ### Action&lt;Sticker, IEnumerable&lt;string&gt;&gt; Updated

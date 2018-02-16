@@ -9,32 +9,6 @@ Performs a search.
 - Object
 - Search
 
-## Properties
-
-### IEnumerable&lt;Action&gt; Actions { get; }
-
-Gets the collection of actions returned by the search.
-
-### IEnumerable&lt;Board&gt; Boards { get; }
-
-Gets the collection of boards returned by the search.
-
-### IEnumerable&lt;Card&gt; Cards { get; }
-
-Gets the collection of cards returned by the search.
-
-### IEnumerable&lt;Member&gt; Members { get; }
-
-Gets the collection of members returned by the search.
-
-### IEnumerable&lt;Organization&gt; Organizations { get; }
-
-Gets the collection of organizations returned by the search.
-
-### string Query { get; }
-
-Gets the query.
-
 # SearchFor
 
 Provides an easy mechanism to build search queries.

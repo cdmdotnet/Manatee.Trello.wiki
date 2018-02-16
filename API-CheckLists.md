@@ -21,37 +21,41 @@ The check list&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
 
 ## Properties
 
-### [Board](API-Boards#board) Board { get; }
+### [CheckItem](API-Cards#checkitem) this[string key] { get; }
 
-Gets the board on which the checklist belongs.
+Retrieves a check list item which matches the supplied key.
 
-### [Card](API-Cards#card) Card { get; set; }
+**Parameter:** key
 
-Gets or sets the card on which the checklist belongs.
+The key to match.
 
-### [CheckItemCollection](API-Cards#checkitemcollection) CheckItems { get; }
+#### Returns
 
-Gets the collection of items in the checklist.
+The matching check list item, or null if none found.
 
-### DateTime CreationDate { get; }
+#### Remarks
 
-Gets the creation date of the checklist.
+Matches on Manatee.Trello.CheckItem.Id and Manatee.Trello.CheckItem.Name. Comparison is case-sensitive.
 
-### string Id { get; }
+### [CheckItem](API-Cards#checkitem) this[int index] { get; }
 
-Gets the checklist&#39;s ID.
+Retrieves the check list item at the specified index.
 
-### string Name { get; set; }
+**Parameter:** index
 
-Gets the checklist&#39;s name.
+The index.
 
-### [Position](API-Common-Types#position) Position { get; set; }
+#### Returns
 
-Gets the checklist&#39;s position.
+The check list item.
+
+#### Param
+
+ is less than 0 or greater than or equal to the number of elements in the collection.
 
 ## Events
 
@@ -98,32 +102,6 @@ Represents a checklist item.
 
 - Object
 - CheckItem
-
-## Properties
-
-### [CheckList](API-Cards#checklist) CheckList { get; set; }
-
-Gets or sets the checklist to which the item belongs.
-
-### DateTime CreationDate { get; }
-
-Gets the creation date of the checklist item.
-
-### string Id { get; }
-
-Gets or sets the checklist item&#39;s ID.
-
-### string Name { get; set; }
-
-Gets or sets the checklist item&#39;s name.
-
-### [Position](API-Common-Types#position) Position { get; set; }
-
-Gets or sets the checklist item&#39;s position.
-
-### [CheckItemState](API-CheckLists#checkitemstate)? State { get; set; }
-
-Gets or sets the checklist item&#39;s state.
 
 ## Events
 
