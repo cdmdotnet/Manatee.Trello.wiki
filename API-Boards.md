@@ -21,93 +21,41 @@ The board&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
 
 ## Properties
 
-### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
+### [List](API-Lists#list) this[string key] { get; }
 
-Gets the collection of actions performed on and within the board.
+Retrieves a list which matches the supplied key.
 
-### [ReadOnlyCardCollection](API-Cards#readonlycardcollection) Cards { get; }
+**Parameter:** key
 
-Gets the collection of cards contained within the board.
+The key to match.
 
-#### Remarks
+#### Returns
 
-This property only exposes unarchived cards.
-
-### DateTime CreationDate { get; }
-
-Gets the creation date of the board.
-
-### string Description { get; set; }
-
-Gets or sets the board&#39;s description.
-
-### string Id { get; }
-
-Gets the board&#39;s ID.
-
-### bool? IsClosed { get; set; }
-
-Gets or sets whether the board is closed.
-
-### bool? IsSubscribed { get; set; }
-
-Gets or sets whether the current member is subscribed to the board.
-
-### [BoardLabelCollection](API-Labels#boardlabelcollection) Labels { get; }
-
-Gets the collection of labels for the board.
-
-### [ListCollection](API-Lists#listcollection) Lists { get; }
-
-Gets the collection of lists on the board.
+The matching list, or null if none found.
 
 #### Remarks
 
-This property only exposes unarchived lists.
+Matches on List.Id and List.Name. Comparison is case-sensitive.
 
-### [ReadOnlyMemberCollection](API-Members#readonlymembercollection) Members { get; }
+### [List](API-Lists#list) this[int index] { get; }
 
-Gets the collection of members on the board.
+Retrieves the list at the specified index.
 
-### [BoardMembershipCollection](API-Boards#boardmembershipcollection) Memberships { get; }
+**Parameter:** index
 
-Gets the collection of members and their privileges on the board.
+The index.
 
-### string Name { get; set; }
+**Exception:** System.ArgumentOutOfRangeException
 
-Gets or sets the board&#39;s name.
+*index* is less than 0 or greater than or equal to the number of elements in the collection.
 
-### [Organization](API-Organizations#organization) Organization { get; set; }
+#### Returns
 
-Gets or sets the organization to which the board belongs.
-
-#### Remarks
-
-Setting null makes the board&#39;s first admin the owner.
-
-### [BoardPersonalPreferences](API-Boards#boardpersonalpreferences) PersonalPreferences { get; }
-
-Gets the set of preferences for the board.
-
-### [ReadOnlyPowerUpDataCollection](API-Power-Ups#readonlypowerupdatacollection) PowerUpData { get; }
-
-Gets specific data regarding power-ups.
-
-### [ReadOnlyPowerUpCollection](API-Power-Ups#readonlypowerupcollection) PowerUps { get; }
-
-Gets metadata about any active power-ups.
-
-### [BoardPreferences](API-Boards#boardpreferences) Preferences { get; }
-
-Gets the set of preferences for the board.
-
-### string Url { get; }
-
-Gets the board&#39;s URI.
+The list.
 
 ## Events
 
@@ -136,6 +84,24 @@ A read-only collectin of boards.
 - Object
 - ReadOnlyCollection&lt;Board&gt;
 - ReadOnlyBoardCollection
+
+## Properties
+
+### [Board](API-Boards#board) this[string key] { get; }
+
+Retrieves a board which matches the supplied key.
+
+**Parameter:** key
+
+The key to match.
+
+#### Returns
+
+The matching board, or null if none found.
+
+#### Remarks
+
+Matches on Manatee.Trello.Board.Id and Manatee.Trello.Board.Name. Comparison is case-sensitive.
 
 # BoardCollection
 
@@ -168,7 +134,7 @@ The name of the board to create.
 
 # BoardMembership
 
-Associates a [Member](API-Boards#member-member--get-) to a [Board](API-Boards#board) and indicates any permissions the member has on the board.
+Associates a Manatee.Trello.BoardMembership.Member to a [Board](API-Boards#board) and indicates any permissions the member has on the board.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -176,28 +142,6 @@ Associates a [Member](API-Boards#member-member--get-) to a [Board](API-Boards#bo
 
 - Object
 - BoardMembership
-
-## Properties
-
-### DateTime CreationDate { get; }
-
-Gets the creation date of the membership.
-
-### string Id { get; }
-
-Gets the membership definition&#39;s ID.
-
-### bool? IsDeactivated { get; }
-
-Gets whether the member has accepted the invitation to join Trello.
-
-### [Member](API-Members#member) Member { get; }
-
-Gets the member.
-
-### [BoardMembershipType](API-Boards#boardmembershiptype)? MemberType { get; set; }
-
-Gets the membership&#39;s permission level.
 
 ## Events
 
@@ -220,13 +164,13 @@ Enumerates known board membership types.
 
 ## Fields
 
+### Unknown
+
+Not recognized. May have been created since the current version of this API.
+
 ### Admin
 
 Indicates the member is an admin of the board.
-
-### Ghost
-
-Indicates the member has been invited, but has not yet joined Trello.
 
 ### Normal
 
@@ -236,9 +180,9 @@ Indicates the member is a normal member of the board.
 
 Indicates the member is may only view the board.
 
-### Unknown
+### Ghost
 
-Not recognized. May have been created since the current version of this API.
+Indicates the member has been invited, but has not yet joined Trello.
 
 # BoardMembershipCollection
 
@@ -286,44 +230,6 @@ Represents the preferences for a board.
 - Object
 - BoardPreferences
 
-## Properties
-
-### bool? AllowSelfJoin { get; set; }
-
-Gets or sets whether any Trello member may join the board themselves or if an invitation is required.
-
-### [BoardBackground](API-Boards#boardbackground) Background { get; set; }
-
-Gets or sets the background of the board.
-
-### [CardAgingStyle](API-Boards#cardagingstyle)? CardAgingStyle { get; set; }
-
-Gets or sets the card aging style for the Card Aging power up.
-
-### [BoardCommentPermission](API-Boards#boardcommentpermission)? Commenting { get; set; }
-
-Gets or sets whether commenting is enabled and which members are allowed to add comments.
-
-### [BoardInvitationPermission](API-Boards#boardinvitationpermission)? Invitations { get; set; }
-
-Gets or sets which members may invite others to the board.
-
-### bool? IsCalendarFeedEnabled { get; set; }
-
-Gets or sets whether the calendar feed is enabled.
-
-### [BoardPermissionLevel](API-Boards#boardpermissionlevel)? PermissionLevel { get; set; }
-
-Gets or sets the general visibility of the board.
-
-### bool? ShowCardCovers { get; set; }
-
-Gets or sets whether card covers are shown.
-
-### [BoardVotingPermission](API-Boards#boardvotingpermission)? Voting { get; set; }
-
-Gets or sets whether voting is enabled and which members are allowed to vote.
-
 # CardAgingStyle
 
 Enumerates the various styles of aging for the Card Aging power up.
@@ -339,17 +245,17 @@ Enumerates the various styles of aging for the Card Aging power up.
 
 ## Fields
 
-### Pirate
+### Unknown
 
-Indicates that cards will age using a treasure map effect.
+Not recognized. May have been created since the current version of this API.
 
 ### Regular
 
 Indicates that cards will age by fading.
 
-### Unknown
+### Pirate
 
-Not recognized. May have been created since the current version of this API.
+Indicates that cards will age using a treasure map effect.
 
 # BoardCommentPermission
 
@@ -366,9 +272,9 @@ Enumerates known board commenting permission levels.
 
 ## Fields
 
-### Disabled
+### Unknown
 
-Indicates that no members may comment on cards.
+Not recognized. May have been created since the current version of this API.
 
 ### Members
 
@@ -386,9 +292,9 @@ Indicates that only members of the organization to which the board belongs may c
 
 Indicates that any Trello member may comment on cards.
 
-### Unknown
+### Disabled
 
-Not recognized. May have been created since the current version of this API.
+Indicates that no members may comment on cards.
 
 # BoardInvitationPermission
 
@@ -405,17 +311,17 @@ Enumerates known board invitation permission levels.
 
 ## Fields
 
-### Admins
+### Unknown
 
-Indicates that only admins of the board may extend an invitation to joni the board.
+Not recognized. May have been created since the current version of this API.
 
 ### Members
 
 Indicates that any member of the board may extend an invitation to join the board.
 
-### Unknown
+### Admins
 
-Not recognized. May have been created since the current version of this API.
+Indicates that only admins of the board may extend an invitation to joni the board.
 
 # BoardPermissionLevel
 
@@ -432,21 +338,21 @@ Enumerates known values for board permission levels
 
 ## Fields
 
-### Org
+### Unknown
 
-Indicates that the board may be viewed by any member of the organization to which the board belongs.
+Not recognized. May have been created since the current version of this API.
 
 ### Private
 
 Indicates that the board can only be viewed by its members.
 
+### Org
+
+Indicates that the board may be viewed by any member of the organization to which the board belongs.
+
 ### Public
 
 Indicates that anyone (even non-Trello users) may view the board.
-
-### Unknown
-
-Not recognized. May have been created since the current version of this API.
 
 # BoardVotingPermission
 
@@ -463,9 +369,9 @@ Enumerates known voting permission levels for a board
 
 ## Fields
 
-### Disabled
+### Unknown
 
-Indicates that no members may vote on cards.
+Not recognized. May have been created since the current version of this API.
 
 ### Members
 
@@ -479,9 +385,9 @@ Indicates that only members of the organization to which the board belongs may v
 
 Indicates that any Trello member may vote on cards.
 
-### Unknown
+### Disabled
 
-Not recognized. May have been created since the current version of this API.
+Indicates that no members may vote on cards.
 
 # BoardPersonalPreferences
 
@@ -494,52 +400,6 @@ Represents the user-specific preferences for a board.
 - Object
 - BoardPersonalPreferences
 
-## Properties
-
-### [List](API-Lists#list) EmailList { get; set; }
-
-Gets or sets the [List](API-Lists#list) which will be used to post new cards submitted by email.
-
-### [Position](API-Common-Types#position) EmailPosition { get; set; }
-
-Gets or sets the [Position](API-Common-Types#position) within a [List](API-Lists#list) which will be used to post new cards submitted by email.
-
-### bool? ShowListGuide { get; set; }
-
-Gets or sets whether to show the list guide.
-
-#### Remarks
-
-It appears that this may be deprecated by Trello.
-
-### bool? ShowSidebar { get; set; }
-
-Gets or sets whether to show the side bar.
-
-### bool? ShowSidebarActivity { get; set; }
-
-Gets or sets whether to show the activity list in the side bar.
-
-#### Remarks
-
-It appears that this may be deprecated by Trello.
-
-### bool? ShowSidebarBoardActions { get; set; }
-
-Gets or sets whether to show the board action list in the side bar.
-
-#### Remarks
-
-It appears that this may be deprecated by Trello.
-
-### bool? ShowSidebarMembers { get; set; }
-
-Gets or sets whether to show the board members in the side bar.
-
-#### Remarks
-
-It appears that this may be deprecated by Trello.
-
 # BoardBackground
 
 Represents a background image for a board.
@@ -550,64 +410,6 @@ Represents a background image for a board.
 
 - Object
 - BoardBackground
-
-## Properties
-
-### static [BoardBackground](API-Boards#boardbackground) Blue { get; }
-
-The standard blue board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Green { get; }
-
-The standard green board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Grey { get; }
-
-The standard grey board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Lime { get; }
-
-The standard bright green board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Orange { get; }
-
-The standard orange board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Pink { get; }
-
-The standard pink board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Purple { get; }
-
-The standard purple board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Red { get; }
-
-The standard red board background.
-
-### static [BoardBackground](API-Boards#boardbackground) Sky { get; }
-
-The standard light blue board background.
-
-### [WebColor](API-Boards#webcolor) Color { get; }
-
-Gets the color of a stock solid-color background.
-
-### string Id { get; }
-
-Gets the background&#39;s ID.
-
-### string Image { get; }
-
-Gets the image of a background.
-
-### bool? IsTiled { get; }
-
-Gets whether the image is tiled when displayed.
-
-### [ReadOnlyBoardBackgroundScalesCollection](API-Boards#readonlyboardbackgroundscalescollection) ScaledImages { get; }
-
-Gets a collections of scaled background images.
 
 # ReadOnlyBoardBackgroundScalesCollection
 
@@ -657,18 +459,4 @@ Creates a new isntance of the [WebColor](API-Boards#webcolor) class.
 **Parameter:** serialized
 
 A string representation of RGB values in the format &quot;#RRGGBB&quot;.
-
-## Properties
-
-### ushort Blue { get; }
-
-Gets the blue component.
-
-### ushort Green { get; }
-
-Gets the green component.
-
-### ushort Red { get; }
-
-Gets the red component.
 

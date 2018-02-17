@@ -22,37 +22,7 @@ The notification&#39;s ID.
 **Parameter:** auth
 
 (Optional) Custom authorization parameters. When not provided,
-[TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
-
-## Properties
-
-### DateTime CreationDate { get; }
-
-Gets the creation date of the notification.
-
-### [Member](API-Members#member) Creator { get; }
-
-Gets the member who performed the action which created the notification.
-
-### [NotificationData](API-Notifications#notificationdata) Data { get; }
-
-Gets any data associated.
-
-### DateTime? Date { get; }
-
-Gets the date and time at which the notification was issued.
-
-### string Id { get; }
-
-Gets the notification&#39;s ID.
-
-### bool? IsUnread { get; set; }
-
-Gets or sets whether the notification has been read.
-
-### [NotificationType](API-Notifications#notificationtype)? Type { get; }
-
-Gets the type of notification.
+Manatee.Trello.TrelloAuthorization.Default will be used.
 
 ## Events
 
@@ -71,160 +41,6 @@ Exposes any data associated with a notification.
 - Object
 - NotificationData
 
-## Properties
-
-### [Attachment](API-Attachments#attachment) Attachment { get; }
-
-Gets an assocated attachment.
-
-#### Associated Notification Types
-
-- AddedAttachmentToCard
-
-### [Board](API-Boards#board) Board { get; }
-
-Gets an assocated board.
-
-#### Associated Notification Types
-
-- AddedToBoard
-- AddAdminToBoard
-- CloseBoard
-- RemovedFromBoard
-- MakeAdminOfBoard
-
-### [Board](API-Boards#board) BoardSource { get; }
-
-Gets an assocated board.
-
-### [Board](API-Boards#board) BoardTarget { get; }
-
-Gets an assocated board.
-
-### [Card](API-Cards#card) Card { get; }
-
-Gets an assocated card.
-
-#### Associated Notification Types
-
-- AddedAttachmentToCard
-- AddedToCard
-- AddedMemberToCard
-- ChangeCard
-- CommentCard
-- CreatedCard
-- RemovedFromCard
-- RemovedMemberFromCard
-- MentionedOnCard
-- UpdateCheckItemStateOnCard
-- CardDueSoon
-
-### [Card](API-Cards#card) CardSource { get; }
-
-Gets an assocated card.
-
-### [CheckItem](API-Cards#checkitem) CheckItem { get; }
-
-Gets an assocated checklist item.
-
-#### Associated Notification Types
-
-- UpdateCheckItemStateOnCard
-
-### [CheckList](API-Cards#checklist) CheckList { get; }
-
-Gets an assocated checklist.
-
-### [List](API-Lists#list) List { get; }
-
-Gets an assocated list.
-
-### [List](API-Lists#list) ListAfter { get; }
-
-Gets the current list.
-
-#### Remarks
-
-For some action types, this information may be in the [List](API-Notifications#list-list--get-) or [OldList](API-Notifications#list-oldlist--get-) properties.
-
-### [List](API-Lists#list) ListBefore { get; }
-
-Gets the previous list.
-
-#### Remarks
-
-For some action types, this information may be in the [List](API-Notifications#list-list--get-) or [OldList](API-Notifications#list-oldlist--get-) properties.
-
-### [Member](API-Members#member) Member { get; }
-
-Gets an assocated member.
-
-#### Associated Notification Types
-
-- AddedMemberToCard
-- RemovedMemberFromCard
-- MentionedOnCard
-
-### string OldDescription { get; }
-
-Gets the previous description.
-
-#### Associated Notification Types
-
-- ChangeCard
-
-### [List](API-Lists#list) OldList { get; }
-
-Gets the previous list.
-
-#### Remarks
-
-For some action types, this information may be in the [ListAfter](API-Notifications#list-listafter--get-) or [ListBefore](API-Notifications#list-listbefore--get-) properties.
-
-### [Position](API-Common-Types#position) OldPosition { get; }
-
-Gets the previous position.
-
-#### Associated Notification Types
-
-- ChangeCard
-
-### string OldText { get; }
-
-Gets the previous text value.
-
-#### Associated Notification Types
-
-- CommentCard
-
-### [Organization](API-Organizations#organization) Organization { get; }
-
-Gets an assocated organization.
-
-#### Associated Notification Types
-
-- AddedToOrganization
-- AddAdminToOrganization
-- RemovedFromOrganization
-- MakeAdminOfOrganization
-
-### string Text { get; set; }
-
-Gets assocated text.
-
-#### Associated Notification Types
-
-- CommentCard
-
-### bool? WasArchived { get; }
-
-Gets whether the object was previously archived.
-
-#### Associated Notification Types
-
-- ChangeCard
-- CloseBoard
-
 # NotificationType
 
 Enumerates known types of notifications.
@@ -240,21 +56,13 @@ Enumerates known types of notifications.
 
 ## Fields
 
-### AddAdminToBoard
+### Unknown
 
-Indicates the current member was added to a board as an admin.
-
-### AddAdminToOrganization
-
-Indicates the current member was added to an organization as an admin.
+Not recognized. May have been created since the current version of this API.
 
 ### AddedAttachmentToCard
 
 Indicates an attachment was added to a card.
-
-### AddedMemberToCard
-
-Indicates another member was added to an card.
 
 ### AddedToBoard
 
@@ -268,13 +76,17 @@ Indicates the current member was added to a card.
 
 Indicates the current member was added to an organization.
 
-### All
+### AddedMemberToCard
 
-Indicates all notification types.
+Indicates another member was added to an card.
 
-### CardDueSoon
+### AddAdminToBoard
 
-Indicates a card due date is approaching.
+Indicates the current member was added to a board as an admin.
+
+### AddAdminToOrganization
+
+Indicates the current member was added to an organization as an admin.
 
 ### ChangeCard
 
@@ -292,18 +104,6 @@ Indicates another member commented on a card.
 
 Indicates another member created a card.
 
-### MakeAdminOfBoard
-
-Indicates the current member was made an admin of a board.
-
-### MakeAdminOfOrganization
-
-Indicates the current member was made an admin of an organization.
-
-### MentionedOnCard
-
-Indicates the current member was mentioned on a card.
-
 ### RemovedFromBoard
 
 Indicates the current member was removed from a board.
@@ -312,21 +112,37 @@ Indicates the current member was removed from a board.
 
 Indicates the current member was removed from a card.
 
-### RemovedFromOrganization
-
-Indicates the current member was removed from an organization.
-
 ### RemovedMemberFromCard
 
 Indicates another member was removed from a card.
 
-### Unknown
+### RemovedFromOrganization
 
-Not recognized. May have been created since the current version of this API.
+Indicates the current member was removed from an organization.
+
+### MentionedOnCard
+
+Indicates the current member was mentioned on a card.
 
 ### UpdateCheckItemStateOnCard
 
 Indicates a checklist item was updated.
+
+### MakeAdminOfBoard
+
+Indicates the current member was made an admin of a board.
+
+### MakeAdminOfOrganization
+
+Indicates the current member was made an admin of an organization.
+
+### CardDueSoon
+
+Indicates a card due date is approaching.
+
+### All
+
+Indicates all notification types.
 
 # ReadOnlyNotificationCollection
 
