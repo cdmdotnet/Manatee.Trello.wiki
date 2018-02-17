@@ -9,6 +9,32 @@ A label.
 - Object
 - Label
 
+## Properties
+
+### [Board](API-Boards#board) Board { get; }
+
+Gets the board on which the label is defined.
+
+### LabelColor? Color { get; set; }
+
+Gets and sets the color. Use null for no color.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the label.
+
+### string Id { get; }
+
+Gets the label&#39;s ID.
+
+### string Name { get; set; }
+
+Gets and sets the label&#39;s name.
+
+### int? Uses { get; }
+
+Gets the number of cards which use this label.
+
 # BoardLabelCollection
 
 A collection of labels for boards.

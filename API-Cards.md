@@ -21,7 +21,7 @@ The card&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 #### Remarks
 
@@ -29,37 +29,117 @@ The supplied ID can be either the full or short ID.
 
 ## Properties
 
-### [CheckList](API-Cards#checklist) this[string key] { get; }
+### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
-Retrieves a check list which matches the supplied key.
-
-**Parameter:** key
-
-The key to match.
-
-#### Returns
-
-The matching check list, or null if none found.
+Gets the collection of actions performed on this card.
 
 #### Remarks
 
-Matches on Manatee.Trello.CheckList.Id and Manatee.Trello.CheckList.Name. Comparison is case-sensitive.
+By default imposed by Trello, this contains actions of types [ActionType.CommentCard](API-Actions#commentcard) and [ActionType.UpdateCardIdList](API-Actions#updatecardidlist).
 
-### [CheckList](API-Cards#checklist) this[int index] { get; }
+### [AttachmentCollection](API-Attachments#attachmentcollection) Attachments { get; }
 
-Retrieves the check list at the specified index.
+Gets the collection of attachments contained in the card.
 
-**Parameter:** index
+### [Badges](API-Cards#badges) Badges { get; }
 
-The index.
+Gets the badges summarizing the card&#39;s content.
 
-**Exception:** System.ArgumentOutOfRangeException
+### [Board](API-Boards#board) Board { get; }
 
-*index* is less than 0 or greater than or equal to the number of elements in the collection.
+Gets the board to which the card belongs.
 
-#### Returns
+### [CheckListCollection](API-Cards#checklistcollection) CheckLists { get; }
 
-The check list.
+Gets the collection of checklists contained in the card.
+
+### [CommentCollection](API-Actions#commentcollection) Comments { get; }
+
+Gets the collection of comments made on the card.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the card.
+
+### string Description { get; set; }
+
+Gets or sets the card&#39;s description.
+
+### DateTime? DueDate { get; set; }
+
+Gets or sets the card&#39;s due date.
+
+### string Id { get; }
+
+Gets the card&#39;s ID.
+
+### bool? IsArchived { get; set; }
+
+Gets or sets whether the card is archived.
+
+### bool? IsComplete { get; set; }
+
+Gets or sets whether the card is complete. Associated with [DueDate](API-Cards#datetime-duedate--get-set-).
+
+### bool? IsSubscribed { get; set; }
+
+Gets or sets whether the current member is subscribed to the card.
+
+### [CardLabelCollection](API-Labels#cardlabelcollection) Labels { get; }
+
+Gets the collection of labels on the card.
+
+### DateTime? LastActivity { get; }
+
+Gets the most recent date of activity on the card.
+
+### [List](API-Lists#list) List { get; set; }
+
+Gets or sets the list to the card belongs.
+
+### [MemberCollection](API-Members#membercollection) Members { get; }
+
+Gets the collection of members who are assigned to the card.
+
+### string Name { get; set; }
+
+Gets or sets the card&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets or sets the card&#39;s position.
+
+### [ReadOnlyPowerUpDataCollection](API-Power-Ups#readonlypowerupdatacollection) PowerUpData { get; }
+
+Gets card-specific power-up data.
+
+### int? ShortId { get; }
+
+Gets the card&#39;s short ID.
+
+### string ShortUrl { get; }
+
+Gets the card&#39;s short URL.
+
+#### Remarks
+
+Because this value does not change, it can be used as a permalink.
+
+### [CardStickerCollection](API-Stickers#cardstickercollection) Stickers { get; }
+
+Gets the collection of stickers which appear on the card.
+
+### string Url { get; }
+
+Gets the card&#39;s full URL.
+
+#### Remarks
+
+Trello will likely change this value as the name changes. You can use [ShortUrl](API-Cards#string-shorturl--get-) for permalinks.
+
+### [ReadOnlyMemberCollection](API-Members#readonlymembercollection) VotingMembers { get; }
+
+Gets all members who have voted for this card.
 
 ## Events
 
@@ -88,24 +168,6 @@ A read-only collection of cards.
 - Object
 - ReadOnlyCollection&lt;Card&gt;
 - ReadOnlyCardCollection
-
-## Properties
-
-### [Card](API-Cards#card) this[string key] { get; }
-
-Retrieves a card which matches the supplied key.
-
-**Parameter:** key
-
-The key to match.
-
-#### Returns
-
-The matching card, or null if none found.
-
-#### Remarks
-
-Matches on Manatee.Trello.Card.Id and Manatee.Trello.Card.Name. Comparison is case-sensitive.
 
 # CardCollection
 
@@ -157,6 +219,52 @@ Represents a collection of badges which summarize the contents of a card.
 - Object
 - Badges
 
+## Properties
+
+### int? Attachments { get; }
+
+Gets the number of attachments on this card.
+
+### int? CheckItems { get; }
+
+Gets the number of check items on this card.
+
+### int? CheckItemsChecked { get; }
+
+Gets the number of check items on this card which are checked.
+
+### int? Comments { get; }
+
+Gets the number of comments on this card.
+
+### DateTime? DueDate { get; }
+
+Gets the due date for this card.
+
+### string FogBugz { get; }
+
+Gets some FogBugz information.
+
+### bool? HasDescription { get; }
+
+Gets whether this card has a description.
+
+### bool? HasVoted { get; }
+
+Gets whether the current member has voted for this card.
+
+### bool? IsComplete { get; }
+
+Gets wheterh this card has been marked complete.
+
+### bool? IsSubscribed { get; }
+
+Gets whether the current member is subscribed to this card.
+
+### int? Votes { get; }
+
+Gets the number of votes for this card.
+
 # CheckList
 
 Represents a checklist.
@@ -180,41 +288,37 @@ The check list&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
-### [CheckItem](API-Cards#checkitem) this[string key] { get; }
+### [Board](API-Boards#board) Board { get; }
 
-Retrieves a check list item which matches the supplied key.
+Gets the board on which the checklist belongs.
 
-**Parameter:** key
+### [Card](API-Cards#card) Card { get; set; }
 
-The key to match.
+Gets or sets the card on which the checklist belongs.
 
-#### Returns
+### [CheckItemCollection](API-Cards#checkitemcollection) CheckItems { get; }
 
-The matching check list item, or null if none found.
+Gets the collection of items in the checklist.
 
-#### Remarks
+### DateTime CreationDate { get; }
 
-Matches on Manatee.Trello.CheckItem.Id and Manatee.Trello.CheckItem.Name. Comparison is case-sensitive.
+Gets the creation date of the checklist.
 
-### [CheckItem](API-Cards#checkitem) this[int index] { get; }
+### string Id { get; }
 
-Retrieves the check list item at the specified index.
+Gets the checklist&#39;s ID.
 
-**Parameter:** index
+### string Name { get; set; }
 
-The index.
+Gets the checklist&#39;s name.
 
-**Exception:** System.ArgumentOutOfRangeException
+### [Position](API-Common-Types#position) Position { get; set; }
 
-*index* is less than 0 or greater than or equal to the number of elements in the collection.
-
-#### Returns
-
-The check list item.
+Gets the checklist&#39;s position.
 
 ## Events
 
@@ -262,6 +366,32 @@ Represents a checklist item.
 - Object
 - CheckItem
 
+## Properties
+
+### [CheckList](API-Cards#checklist) CheckList { get; set; }
+
+Gets or sets the checklist to which the item belongs.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the checklist item.
+
+### string Id { get; }
+
+Gets or sets the checklist item&#39;s ID.
+
+### string Name { get; set; }
+
+Gets or sets the checklist item&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets or sets the checklist item&#39;s position.
+
+### [CheckItemState](API-CheckLists#checkitemstate)? State { get; set; }
+
+Gets or sets the checklist item&#39;s state.
+
 ## Events
 
 ### Action&lt;CheckItem, IEnumerable&lt;string&gt;&gt; Updated
@@ -304,24 +434,6 @@ A read-only collection of members.
 - Object
 - ReadOnlyCollection&lt;Member&gt;
 - ReadOnlyMemberCollection
-
-## Properties
-
-### [Member](API-Members#member) this[string key] { get; }
-
-Retrieves a member which matches the supplied key.
-
-**Parameter:** key
-
-The key to match.
-
-#### Returns
-
-The matching member, or null if none found.
-
-#### Remarks
-
-Matches on Manatee.Trello.Member.Id, Manatee.Trello.Member.FullName, and Manatee.Trello.Member.UserName. Comparison is case-sensitive.
 
 # MemberCollection
 

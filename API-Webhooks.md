@@ -25,11 +25,11 @@ The [TrelloAuthorization](API-Configuration#trelloauthorization) under which the
 
 # Webhook&lt;T&gt;
 
-Represents a webhook.
-
 **Type Parameter:** T : Manatee.Trello.Contracts.ICanWebhook
 
 The type of object to which the webhook is attached.
+
+Represents a webhook.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -51,7 +51,33 @@ The id.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
+
+## Properties
+
+### string CallBackUrl { get; set; }
+
+Gets or sets a callback URL for the webhook.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the webhook.
+
+### string Description { get; set; }
+
+Gets or sets a description for the webhook.
+
+### string Id { get; }
+
+Gets the webhook&#39;s ID.
+
+### bool? IsActive { get; set; }
+
+Gets or sets whether the webhook is active.
+
+### Target { get; set; }
+
+Gets or sets the webhook&#39;s target.
 
 ## Events
 

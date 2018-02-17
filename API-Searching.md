@@ -9,6 +9,32 @@ Performs a search.
 - Object
 - Search
 
+## Properties
+
+### IEnumerable&lt;Action&gt; Actions { get; }
+
+Gets the collection of actions returned by the search.
+
+### IEnumerable&lt;Board&gt; Boards { get; }
+
+Gets the collection of boards returned by the search.
+
+### IEnumerable&lt;Card&gt; Cards { get; }
+
+Gets the collection of cards returned by the search.
+
+### IEnumerable&lt;Member&gt; Members { get; }
+
+Gets the collection of members returned by the search.
+
+### IEnumerable&lt;Organization&gt; Organizations { get; }
+
+Gets the collection of organizations returned by the search.
+
+### string Query { get; }
+
+Gets the query.
+
 # SearchFor
 
 Provides an easy mechanism to build search queries.
@@ -24,7 +50,7 @@ Provides an easy mechanism to build search queries.
 
 ### static [SearchFor](API-Searching#searchfor) CreatedWithinDays(int days)
 
-Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past *days* days.
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past  days.
 
 **Parameter:** days
 
@@ -34,7 +60,7 @@ The number of days.
 
 ### static [SearchFor](API-Searching#searchfor) DueWithinDays(int days)
 
-Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the next *days* hours.
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the next  hours.
 
 **Parameter:** days
 
@@ -44,7 +70,7 @@ The number of days.
 
 ### static [SearchFor](API-Searching#searchfor) EditedWithinDays(int days)
 
-Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past *days* days.
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past  days.
 
 **Parameter:** days
 

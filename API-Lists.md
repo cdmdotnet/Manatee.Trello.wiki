@@ -21,41 +21,45 @@ The list&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
 
-### [Card](API-Cards#card) this[string key] { get; }
+### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
-Retrieves a card which matches the supplied key.
+Gets the collection of actions performed on the list.
 
-**Parameter:** key
+### [Board](API-Boards#board) Board { get; set; }
 
-The key to match.
+Gets or sets the board on which the list belongs.
 
-#### Returns
+### [CardCollection](API-Cards#cardcollection) Cards { get; }
 
-The matching card, or null if none found.
+Gets the collection of cards contained in the list.
 
-#### Remarks
+### DateTime CreationDate { get; }
 
-Matches on Manatee.Trello.Card.Id and Manatee.Trello.Card.Name. Comparison is case-sensitive.
+Gets the creation date of the list.
 
-### [Card](API-Cards#card) this[int index] { get; }
+### string Id { get; }
 
-Retrieves the card at the specified index.
+Gets the list&#39;s ID.
 
-**Parameter:** index
+### bool? IsArchived { get; set; }
 
-The index.
+Gets or sets whether the list is archived.
 
-**Exception:** System.ArgumentOutOfRangeException
+### bool? IsSubscribed { get; set; }
 
-*index* is less than 0 or greater than or equal to the number of elements in the collection.
+Gets or sets whether the current member is subscribed to the list.
 
-#### Returns
+### string Name { get; set; }
 
-The card.
+Gets the list&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets the list&#39;s position.
 
 ## Events
 
@@ -84,24 +88,6 @@ A read-only collection of lists.
 - Object
 - ReadOnlyCollection&lt;List&gt;
 - ReadOnlyListCollection
-
-## Properties
-
-### [List](API-Lists#list) this[string key] { get; }
-
-Retrieves a list which matches the supplied key.
-
-**Parameter:** key
-
-The key to match.
-
-#### Returns
-
-The matching list, or null if none found.
-
-#### Remarks
-
-Matches on Manatee.Trello.List.Id and Manatee.Trello.List.Name. Comparison is case-sensitive.
 
 # ListCollection
 

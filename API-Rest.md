@@ -8,6 +8,12 @@ Defines methods required to create an instance of IRestClient.
 
 - IRestClientProvider
 
+## Properties
+
+### [IRestRequestProvider](API-Rest#irestrequestprovider) RequestProvider { get; }
+
+Creates requests for the client.
+
 ## Methods
 
 ### [IRestClient](API-Rest#irestclient) CreateRestClient(string apiBaseUrl)
@@ -30,6 +36,12 @@ Implements IRestClientProvider for WebApi.
 
 - Object
 - WebApiClientProvider
+
+## Properties
+
+### [IRestRequestProvider](API-Rest#irestrequestprovider) RequestProvider { get; }
+
+Creates requests for the client.
 
 ## Methods
 
@@ -67,7 +79,7 @@ The request.
 
 Makes a RESTful call and ignores any return data.
 
-**Type Parameter:** T (no constraints)
+**Type Parameter:** T
 
 **Parameter:** request
 
@@ -103,6 +115,20 @@ Defines properties and methods required to make RESTful requests.
 **Inheritance hierarchy:**
 
 - IRestRequest
+
+## Properties
+
+### [RestMethod](API-Rest#restmethod) Method { get; set; }
+
+Gets and sets the method to be used in the call.
+
+### string Resource { get; }
+
+Gets the URI enpoint for the request.
+
+### [IRestResponse](API-Rest#irestresponse) Response { get; set; }
+
+Stores the response returned by the server.
 
 ## Methods
 
@@ -174,6 +200,16 @@ Defines a file to be included in a REST request.
 
 Defines a key to be used when attaching a file to a REST request.
 
+## Properties
+
+### Byte[] ContentBytes { get; set; }
+
+The file data
+
+### string FileName { get; set; }
+
+The file name to use for the uploaded file
+
 # IRestResponse
 
 Defines properties required for objects returned by RESTful calls.
@@ -184,17 +220,37 @@ Defines properties required for objects returned by RESTful calls.
 
 - IRestResponse
 
+## Properties
+
+### string Content { get; }
+
+The JSON content returned by the call.
+
+### Exception Exception { get; set; }
+
+Gets any exception that was thrown during the call.
+
+### System.Net.HttpStatusCode StatusCode { get; }
+
+Gets the status code.
+
 # IRestResponse&lt;T&gt;
 
-Defines required properties returned by RESTful calls.
-
-**Type Parameter:** T (no constraints)
+**Type Parameter:** T
 
 The type expected to be returned by the call.
+
+Defines required properties returned by RESTful calls.
 
 **Assembly:** Manatee.Trello.dll
 
 **Inheritance hierarchy:**
 
 - IRestResponse&lt;T&gt;
+
+## Properties
+
+### Data { get; }
+
+The deserialized data.
 

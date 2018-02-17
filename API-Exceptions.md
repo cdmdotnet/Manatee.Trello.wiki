@@ -46,9 +46,9 @@ The exception which occurred during the call.
 
 # ValidationException&lt;T&gt;
 
-Thrown when validation fails on a Trello object property.
+**Type Parameter:** T
 
-**Type Parameter:** T (no constraints)
+Thrown when validation fails on a Trello object property.
 
 **Assembly:** Manatee.Trello.dll
 
@@ -57,4 +57,10 @@ Thrown when validation fails on a Trello object property.
 - Object
 - Exception
 - ValidationException&lt;T&gt;
+
+## Properties
+
+### IEnumerable&lt;string&gt; Errors { get; }
+
+Gets a collection of errors that occurred while validating the value.
 
