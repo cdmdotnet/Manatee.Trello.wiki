@@ -50,12 +50,163 @@ Enumerates known types of [Action](API-Actions#action)s.
 
 - Object
 - ValueType
-- Enum
 - ActionType
 
 ## Fields
 
-### Unknown
+### static [ActionType](API-Actions#actiontype) AddAttachmentToCard
+
+Indicates an [Attachment](API-Attachments#attachment) was added to a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) AddChecklistToCard
+
+Indicates a [CheckList](API-Cards#checklist) was added to a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) AddMemberToBoard
+
+Indicates a [Member](API-Members#member) was added to a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) AddMemberToCard
+
+Indicates a [Member](API-Members#member) was added to a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) AddMemberToOrganization
+
+Indicates a [Member](API-Members#member) was added to an [Organization](API-Organizations#organization).
+
+### static [ActionType](API-Actions#actiontype) AddToOrganizationBoard
+
+Indicates a [Organization](API-Organizations#organization) was added to a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) CommentCard
+
+Indicates a comment was added to a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) ConvertToCardFromCheckItem
+
+Indicates a [CheckItem](API-Cards#checkitem) item was converted to [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) CopyBoard
+
+Indicates a [Board](API-Boards#board) was copied.
+
+### static [ActionType](API-Actions#actiontype) CopyCard
+
+Indicates a [Card](API-Cards#card) was copied.
+
+### static [ActionType](API-Actions#actiontype) CopyCommentCard
+
+Indicates a comment was copied from one [Card](API-Cards#card) to another.
+
+### static [ActionType](API-Actions#actiontype) CreateBoard
+
+Indicates a [Board](API-Boards#board) was created.
+
+### static [ActionType](API-Actions#actiontype) CreateCard
+
+Indicates a [Card](API-Cards#card) was created.
+
+### static [ActionType](API-Actions#actiontype) CreateList
+
+Indicates a [List](API-Lists#list) was created.
+
+### static [ActionType](API-Actions#actiontype) CreateOrganization
+
+Indicates an [Organization](API-Organizations#organization) was created.
+
+### static [ActionType](API-Actions#actiontype) DeleteAttachmentFromCard
+
+Indicates an [Attachment](API-Attachments#attachment) was deleted from a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) DeleteBoardInvitation
+
+Indicates an invitation to a [Board](API-Boards#board) was rescinded.
+
+### static [ActionType](API-Actions#actiontype) DeleteCard
+
+Indicates a [Card](API-Cards#card) was deleted.
+
+### static [ActionType](API-Actions#actiontype) DeleteOrganizationInvitation
+
+Indicates an invitation to an [Organization](API-Organizations#organization) was rescinded.
+
+### static [ActionType](API-Actions#actiontype) DisablePlugin
+
+Indicates a plugin was disabled.
+
+### static [ActionType](API-Actions#actiontype) DisablePowerUp
+
+Indicates a power-up was disabled.
+
+### static [ActionType](API-Actions#actiontype) EmailCard
+
+Indicates a [Card](API-Cards#card) was created via email.
+
+### static [ActionType](API-Actions#actiontype) EnablePlugin
+
+Indicates a plugin was enabled.
+
+### static [ActionType](API-Actions#actiontype) EnablePowerUp
+
+Indicates a power-up was enabled.
+
+### static [ActionType](API-Actions#actiontype) MakeAdminOfBoard
+
+Indicates a [Member](API-Members#member) was made an admin of a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) MakeNormalMemberOfBoard
+
+Indicates a [Member](API-Members#member) was made a normal [Member](API-Members#member) of a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) MakeNormalMemberOfOrganization
+
+Indicates a [Member](API-Members#member) was made a normal [Member](API-Members#member) of an [Organization](API-Organizations#organization).
+
+### static [ActionType](API-Actions#actiontype) MakeObserverOfBoard
+
+Indicates a [Member](API-Members#member) was made an observer of a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) MemberJoinedTrello
+
+Indicates a [Member](API-Members#member) joined Trello.
+
+### static [ActionType](API-Actions#actiontype) MoveCardFromBoard
+
+Indicates a [Card](API-Cards#card) was moved from one [Board](API-Boards#board) to another.
+
+### static [ActionType](API-Actions#actiontype) MoveCardToBoard
+
+Indicates a [Card](API-Cards#card) was moved from one [Board](API-Boards#board) to another.
+
+### static [ActionType](API-Actions#actiontype) MoveListFromBoard
+
+Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) to another.
+
+### static [ActionType](API-Actions#actiontype) MoveListToBoard
+
+Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) to another.
+
+### static [ActionType](API-Actions#actiontype) RemoveChecklistFromCard
+
+Indicates a [CheckList](API-Cards#checklist) was removed from a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) RemoveFromOrganizationBoard
+
+Indicates an [Organization](API-Organizations#organization) was removed from a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) RemoveMemberFromCard
+
+Indicates a [Member](API-Members#member) was removed from a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) UnconfirmedBoardInvitation
+
+Indicates an invitation to a [Board](API-Boards#board) was created.
+
+### static [ActionType](API-Actions#actiontype) UnconfirmedOrganizationInvitation
+
+Indicates an invitation to an [Organization](API-Organizations#organization) was created.
+
+### static [ActionType](API-Actions#actiontype) Unknown
 
 Not recognized. May have been created since the current version of this API.
 
@@ -63,217 +214,33 @@ Not recognized. May have been created since the current version of this API.
 
 This value is not supported by Trello&#39;s API.
 
-### AddAttachmentToCard
-
-Indicates an [Attachment](API-Attachments#attachment) was added to a [Card](API-Cards#card).
-
-### AddChecklistToCard
-
-Indicates a [CheckList](API-Cards#checklist) was added to a [Card](API-Cards#card).
-
-### AddMemberToBoard
-
-Indicates a [Member](API-Members#member) was added to a [Board](API-Boards#board).
-
-### AddMemberToCard
-
-Indicates a [Member](API-Members#member) was added to a [Card](API-Cards#card).
-
-### AddMemberToOrganization
-
-Indicates a [Member](API-Members#member) was added to an [Organization](API-Organizations#organization).
-
-### AddToOrganizationBoard
-
-Indicates a [Organization](API-Organizations#organization) was added to a [Board](API-Boards#board).
-
-### CommentCard
-
-Indicates a comment was added to a [Card](API-Cards#card).
-
-### ConvertToCardFromCheckItem
-
-Indicates a [CheckItem](API-Cards#checkitem) item was converted to [Card](API-Cards#card).
-
-### CopyBoard
-
-Indicates a [Board](API-Boards#board) was copied.
-
-### CopyCard
-
-Indicates a [Card](API-Cards#card) was copied.
-
-### CopyCommentCard
-
-Indicates a comment was copied from one [Card](API-Cards#card) to another.
-
-### CreateBoard
-
-Indicates a [Board](API-Boards#board) was created.
-
-### CreateCard
-
-Indicates a [Card](API-Cards#card) was created.
-
-### CreateList
-
-Indicates a [List](API-Lists#list) was created.
-
-### CreateOrganization
-
-Indicates an [Organization](API-Organizations#organization) was created.
-
-### DeleteAttachmentFromCard
-
-Indicates an [Attachment](API-Attachments#attachment) was deleted from a [Card](API-Cards#card).
-
-### DeleteBoardInvitation
-
-Indicates an invitation to a [Board](API-Boards#board) was rescinded.
-
-### DeleteCard
-
-Indicates a [Card](API-Cards#card) was deleted.
-
-### DeleteOrganizationInvitation
-
-Indicates an invitation to an [Organization](API-Organizations#organization) was rescinded.
-
-### DisablePowerUp
-
-Indicates a power-up was disabled.
-
-### EmailCard
-
-Indicates a [Card](API-Cards#card) was created via email.
-
-### EnablePowerUp
-
-Indicates a power-up was enabled.
-
-### MakeAdminOfBoard
-
-Indicates a [Member](API-Members#member) was made an admin of a [Board](API-Boards#board).
-
-### MakeNormalMemberOfBoard
-
-Indicates a [Member](API-Members#member) was made a normal [Member](API-Members#member) of a [Board](API-Boards#board).
-
-### MakeNormalMemberOfOrganization
-
-Indicates a [Member](API-Members#member) was made a normal [Member](API-Members#member) of an [Organization](API-Organizations#organization).
-
-### MakeObserverOfBoard
-
-Indicates a [Member](API-Members#member) was made an observer of a [Board](API-Boards#board).
-
-### MemberJoinedTrello
-
-Indicates a [Member](API-Members#member) joined Trello.
-
-### MoveCardFromBoard
-
-Indicates a [Card](API-Cards#card) was moved from one [Board](API-Boards#board) to another.
-
-### MoveCardToBoard
-
-Indicates a [Card](API-Cards#card) was moved from one [Board](API-Boards#board) to another.
-
-### MoveListFromBoard
-
-Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) to another.
-
-### MoveListToBoard
-
-Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) to another.
-
-### RemoveChecklistFromCard
-
-Indicates a [CheckList](API-Cards#checklist) was removed from a [Card](API-Cards#card).
-
-### RemoveFromOrganizationBoard
-
-Indicates an [Organization](API-Organizations#organization) was removed from a [Board](API-Boards#board).
-
-### RemoveMemberFromCard
-
-Indicates a [Member](API-Members#member) was removed from a [Card](API-Cards#card).
-
-### UnconfirmedBoardInvitation
-
-Indicates an invitation to a [Board](API-Boards#board) was created.
-
-### UnconfirmedOrganizationInvitation
-
-Indicates an invitation to an [Organization](API-Organizations#organization) was created.
-
-### UpdateBoard
+### static [ActionType](API-Actions#actiontype) UpdateBoard
 
 Indicates a [Board](API-Boards#board) was updated.
 
-### UpdateCard
+### static [ActionType](API-Actions#actiontype) UpdateCard
 
 Indicates a [Card](API-Cards#card) was updated.
 
-### UpdateCardClosed
-
-Indicates a [Card](API-Cards#card) was archived or unarchived.
-
-### UpdateCardDesc
-
-Indicates a [Card](API-Cards#card) description was updated.
-
-### UpdateCardIdList
-
-Indicates a [Card](API-Cards#card) was moved to a new [List](API-Lists#list).
-
-### UpdateCardName
-
-Indicates a [Card](API-Cards#card) name was updated.
-
-### UpdateCheckItemStateOnCard
+### static [ActionType](API-Actions#actiontype) UpdateCheckItemStateOnCard
 
 Indicates a [CheckItem](API-Cards#checkitem) was checked or unchecked.
 
-### UpdateChecklist
+### static [ActionType](API-Actions#actiontype) UpdateChecklist
 
 Indicates a [CheckList](API-Cards#checklist) was updated.
 
-### UpdateList
+### static [ActionType](API-Actions#actiontype) UpdateList
 
 Indicates a[List](API-Lists#list) was updated.
 
-### UpdateListClosed
-
-Indicates a [List](API-Lists#list) was archived.
-
-### UpdateListName
-
-Indicates the name of a [List](API-Lists#list) was updated.
-
-### UpdateMember
+### static [ActionType](API-Actions#actiontype) UpdateMember
 
 Indicates a [Member](API-Members#member) was updated.
 
-### UpdateOrganization
+### static [ActionType](API-Actions#actiontype) UpdateOrganization
 
 Indicates an [Organization](API-Organizations#organization) was updated.
-
-### EnablePlugin
-
-Indicates a plugin was enabled.
-
-### DisablePlugin
-
-Indicates a plugin was disabled.
-
-### DefaultForCardActions
-
-Indictes the default set of values returned by Manatee.Trello.Card.Actions.
-
-### All
-
-Indicates all action types
 
 # ReadOnlyActionCollection
 
@@ -289,7 +256,7 @@ A read-only collection of actions.
 
 # CommentCollection
 
-A collection of [Action](API-Actions#action)s of types [ActionType.CommentCard](API-Actions#commentcard) and [ActionType.CopyCommentCard](API-Actions#copycommentcard).
+A collection of [Action](API-Actions#action)s of types [ActionType.CommentCard](API-Actions#static-actiontype-commentcard) and [ActionType.CopyCommentCard](API-Actions#static-actiontype-copycommentcard).
 
 **Assembly:** Manatee.Trello.dll
 
