@@ -9,6 +9,12 @@ Performs a search.
 - Object
 - Search
 
+## Methods
+
+### void Refresh()
+
+Marks the search to be refreshed the next time data is accessed.
+
 # SearchFor
 
 Provides an easy mechanism to build search queries.
@@ -22,6 +28,12 @@ Provides an easy mechanism to build search queries.
 
 ## Methods
 
+### static [SearchFor](API-Searching#searchfor) CreatedWithinDay()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past 24 hours.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
 ### static [SearchFor](API-Searching#searchfor) CreatedWithinDays(int days)
 
 Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past *days* days.
@@ -29,6 +41,24 @@ Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter
 **Parameter:** days
 
 The number of days.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) CreatedWithinMonth()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past month.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) CreatedWithinWeek()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past week.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) DueWithinDay()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the next 24 hours.
 
 **Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
 
@@ -42,6 +72,24 @@ The number of days.
 
 **Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
 
+### static [SearchFor](API-Searching#searchfor) DueWithinMonth()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the next month.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) DueWithinWeek()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the next week.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) EditedWithinDay()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past 24 hours.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
 ### static [SearchFor](API-Searching#searchfor) EditedWithinDays(int days)
 
 Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past *days* days.
@@ -49,6 +97,36 @@ Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter
 **Parameter:** days
 
 The number of days.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) EditedWithinMonth()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past month.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) EditedWithinWeek()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items due in the past week.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) IsArchived()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only archived items.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) IsOpen()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only unarchived items.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) IsStarred()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only starred items.
 
 **Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
 
@@ -79,6 +157,12 @@ Creates a new [SearchFor](API-Searching#searchfor) specifying a member search pa
 **Parameter:** member
 
 The member to search for.
+
+**Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### static [SearchFor](API-Searching#searchfor) Overdue()
+
+Creates a new [SearchFor](API-Searching#searchfor) specifying a search parameter to restrict to only items which are overdue.
 
 **Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
 
@@ -131,6 +215,16 @@ Creates a new [SearchFor](API-Searching#searchfor) specifying a text search para
 The text to search for.
 
 **Returns:** A new [SearchFor](API-Searching#searchfor) parameter list.
+
+### string ToString()
+
+Returns a string that represents the current object.
+
+**Returns:** A string that represents the current object.
+
+#### Filterpriority
+
+2
 
 # SearchModelType
 

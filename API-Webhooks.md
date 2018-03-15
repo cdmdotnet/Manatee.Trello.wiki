@@ -59,3 +59,17 @@ The id.
 
 Raised when data on the webhook is updated.
 
+## Methods
+
+### void Delete()
+
+Permanently deletes the webhook from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the webhook to be refreshed the next time data is accessed.
+

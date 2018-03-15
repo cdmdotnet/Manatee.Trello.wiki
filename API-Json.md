@@ -41,6 +41,12 @@ Wrapper class for the Manatee.Json.Serializer for use with RestSharp.
 - Object
 - ManateeSerializer
 
+## Constructors
+
+### ManateeSerializer()
+
+Creates and initializes a new instance of the ManateeJsonSerializer class.
+
 ## Methods
 
 ### string Serialize(Object obj)

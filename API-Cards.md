@@ -77,6 +77,24 @@ Applies the changes an action represents.
 
 The action.
 
+### void Delete()
+
+Permanently deletes the card from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the card to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.Card.Name, or Manatee.Trello.Card.ShortId if the card has been deleted.
+
+**Returns:** A string that represents the current object.
+
 # ReadOnlyCardCollection
 
 A read-only collection of cards.
@@ -222,6 +240,26 @@ The check list item.
 
 Raised when data on the check list is updated.
 
+## Methods
+
+### void Delete()
+
+Permanently deletes the check list from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the check list to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.CheckList.Name.
+
+**Returns:** A string that represents the current object.
+
 # CheckListCollection
 
 A collection of checklists.
@@ -267,6 +305,26 @@ Represents a checklist item.
 ### Action&lt;CheckItem, IEnumerable&lt;string&gt;&gt; Updated
 
 Raised when data on the checklist item is updated.
+
+## Methods
+
+### void Delete()
+
+Deletes the checklist item.
+
+#### Remarks
+
+This permanently deletes the checklist item from Trello&#39;s server, however, this object will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the checklist item to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.CheckItem.Name.
+
+**Returns:** A string that represents the current object.
 
 # CheckItemCollection
 

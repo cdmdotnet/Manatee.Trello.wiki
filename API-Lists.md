@@ -73,6 +73,20 @@ Applies the changes an action represents.
 
 The action.
 
+### void Refresh()
+
+Marks the list to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns a string that represents the current object.
+
+**Returns:** A string that represents the current object.
+
+#### Filterpriority
+
+2
+
 # ReadOnlyListCollection
 
 A read-only collection of lists.

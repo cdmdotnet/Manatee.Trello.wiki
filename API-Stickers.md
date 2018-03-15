@@ -65,6 +65,30 @@ Represents the stock Warning sticker.
 
 Raised when data on the attachment is updated.
 
+## Methods
+
+### void Delete()
+
+Permanently deletes the sticker from Trello. To remove a sticker from a card, use 
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the card to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns a string that represents the current object.
+
+**Returns:** A string that represents the current object.
+
+#### Filterpriority
+
+2
+
 # CardStickerCollection
 
 A collection of [Sticker](API-Stickers#sticker)s.

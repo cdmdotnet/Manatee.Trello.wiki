@@ -30,6 +30,14 @@ Manatee.Trello.TrelloAuthorization.Default will be used.
 
 Raised when data on the notification is updated.
 
+## Methods
+
+### string ToString()
+
+Returns a string that represents the notification. The content will vary based on the value of Manatee.Trello.Notification.Type.
+
+**Returns:** A string that represents the current object.
+
 # NotificationData
 
 Exposes any data associated with a notification.

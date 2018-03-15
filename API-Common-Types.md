@@ -204,3 +204,15 @@ The object to compare with the current object.
 
 2
 
+### int GetHashCode()
+
+Serves as a hash function for a particular type.
+
+**Returns:** A hash code for the current System.Object.
+
+### string ToString()
+
+Returns a string that represents the current object.
+
+**Returns:** A string that represents the current object.
+

@@ -9,6 +9,26 @@ A label.
 - Object
 - Label
 
+## Methods
+
+### void Delete()
+
+Permanently deletes the label and all of its usages from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible. Any cards that have the label assigned will update as normal.
+
+### void Refresh()
+
+Marks the label to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.Label.Name and Manatee.Trello.Label.Color.
+
+**Returns:** A string that represents the current object.
+
 # BoardLabelCollection
 
 A collection of labels for boards.

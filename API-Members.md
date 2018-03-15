@@ -43,6 +43,16 @@ Applies the changes an action represents.
 
 The action.
 
+### void Refresh()
+
+Marks the member to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.Member.FullName.
+
+**Returns:** A string that represents the current object.
+
 # Me
 
 Represents the current member.

@@ -73,6 +73,24 @@ Applies the changes an action represents.
 
 The action.
 
+### void Delete()
+
+Permanently deletes the board from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the board to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.Board.Name.
+
+**Returns:** A string that represents the attachment.
+
 # ReadOnlyBoardCollection
 
 A read-only collectin of boards.
@@ -148,6 +166,12 @@ Associates a Manatee.Trello.BoardMembership.Member to a [Board](API-Boards#board
 ### Action&lt;BoardMembership, IEnumerable&lt;string&gt;&gt; Updated
 
 Raised when data on the membership is updated.
+
+## Methods
+
+### void Refresh()
+
+Marks the board membership to be refreshed the next time data is accessed.
 
 # BoardMembershipType
 
@@ -459,4 +483,12 @@ Creates a new isntance of the [WebColor](API-Boards#webcolor) class.
 **Parameter:** serialized
 
 A string representation of RGB values in the format &quot;#RRGGBB&quot;.
+
+## Methods
+
+### string ToString()
+
+Returns an HTML-compatible color code.
+
+**Returns:** A string that represents the current object.
 

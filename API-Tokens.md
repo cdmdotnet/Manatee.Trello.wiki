@@ -27,6 +27,26 @@ The token&#39;s ID.
 
 The supplied ID can be either the full ID or the token itself.
 
+## Methods
+
+### void Delete()
+
+Permanently deletes the token from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the token to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.Token.AppName.
+
+**Returns:** A string that represents the current object.
+
 # TokenPermission
 
 Represents permissions granted by a token.

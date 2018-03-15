@@ -43,6 +43,24 @@ Applies the changes an action represents.
 
 The action.
 
+### void Delete()
+
+Permanently deletes the organization from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### void Refresh()
+
+Marks the organization to be refreshed the next time data is accessed.
+
+### string ToString()
+
+Returns the Manatee.Trello.Organization.DisplayName.
+
+**Returns:** A string that represents the current object.
+
 # ReadOnlyOrganizationCollection
 
 A read-only collection of organizations.

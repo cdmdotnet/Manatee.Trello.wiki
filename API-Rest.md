@@ -31,6 +31,12 @@ Implements IRestClientProvider for WebApi.
 - Object
 - WebApiClientProvider
 
+## Constructors
+
+### WebApiClientProvider()
+
+Creates a new instance of the [WebApiClientProvider](API-Rest#webapiclientprovider) class.
+
 ## Methods
 
 ### [IRestClient](API-Rest#irestclient) CreateRestClient(string apiBaseUrl)

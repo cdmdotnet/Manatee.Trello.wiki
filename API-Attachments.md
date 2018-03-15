@@ -15,6 +15,22 @@ Represents an attachment to a card.
 
 Raised when data on the attachment is updated.
 
+## Methods
+
+### void Delete()
+
+Permanently deletes the attachment from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### string ToString()
+
+Returns the Manatee.Trello.Attachment.Name.
+
+**Returns:** A string that represents the attachment.
+
 # AttachmentCollection
 
 A collection of attachments.

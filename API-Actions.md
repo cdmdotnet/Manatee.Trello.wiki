@@ -29,6 +29,22 @@ The action&#39;s ID.
 
 Raised when any data on the [Action](API-Actions#action) instance is updated.
 
+## Methods
+
+### void Delete()
+
+Permanently deletes the action from Trello.
+
+#### Remarks
+
+This instance will remain in memory and all properties will remain accessible.
+
+### string ToString()
+
+Returns a string that represents the action. The content will vary based on the value of Manatee.Trello.Action.Type.
+
+**Returns:** A string that represents the action.
+
 # ActionData
 
 Exposes any data associated with an action.

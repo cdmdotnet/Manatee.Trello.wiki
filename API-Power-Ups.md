@@ -9,6 +9,14 @@ Provides a base implementation for Trello Power-Ups.
 - Object
 - PowerUpBase
 
+## Methods
+
+### string ToString()
+
+Returns the Manatee.Trello.PowerUpBase.Name
+
+**Returns:** A string that represents the current object.
+
 # UnknownPowerUp
 
 Provides an implementation for an unknown power-up.
