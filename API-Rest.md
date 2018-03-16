@@ -4,9 +4,17 @@ Defines methods required to create an instance of IRestClient.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Rest
+
 **Inheritance hierarchy:**
 
 - IRestClientProvider
+
+## Properties
+
+### [IRestRequestProvider](API-Rest#irestrequestprovider) RequestProvider { get; }
+
+Creates requests for the client.
 
 ## Methods
 
@@ -26,6 +34,8 @@ Implements IRestClientProvider for WebApi.
 
 **Assembly:** Manatee.Trello.WebApi.dll
 
+**Namespace:** Manatee.Trello.WebApi
+
 **Inheritance hierarchy:**
 
 - Object
@@ -36,6 +46,12 @@ Implements IRestClientProvider for WebApi.
 ### WebApiClientProvider()
 
 Creates a new instance of the [WebApiClientProvider](API-Rest#webapiclientprovider) class.
+
+## Properties
+
+### [IRestRequestProvider](API-Rest#irestrequestprovider) RequestProvider { get; }
+
+Creates requests for the client.
 
 ## Methods
 
@@ -55,13 +71,15 @@ Defines methods required to make RESTful calls.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Rest
+
 **Inheritance hierarchy:**
 
 - IRestClient
 
 ## Methods
 
-### Execute(IRestRequest request)
+### [IRestResponse](API-Rest#irestresponse) Execute(IRestRequest request)
 
 Makes a RESTful call and ignores any return data.
 
@@ -69,21 +87,27 @@ Makes a RESTful call and ignores any return data.
 
 The request.
 
-### Execute(IRestRequest request)
+### Execute&lt;T&gt;(IRestRequest request)
 
-Makes a RESTful call and ignores any return data.
+Makes a RESTful call and expects a single object to be returned.
 
 **Type Parameter:** T (no constraints)
 
+The expected type of object to receive in response.
+
 **Parameter:** request
 
 The request.
+
+**Returns:** The response.
 
 # IRestRequestProvider
 
 Defines methods to generate IRequest objects used to make RESTful calls.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello.Rest
 
 **Inheritance hierarchy:**
 
@@ -94,6 +118,8 @@ Defines methods to generate IRequest objects used to make RESTful calls.
 Implements IRestRequestProvider for WebApi.
 
 **Assembly:** Manatee.Trello.WebApi.dll
+
+**Namespace:** Manatee.Trello.WebApi
 
 **Inheritance hierarchy:**
 
@@ -106,9 +132,25 @@ Defines properties and methods required to make RESTful requests.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Rest
+
 **Inheritance hierarchy:**
 
 - IRestRequest
+
+## Properties
+
+### [RestMethod](API-Rest#restmethod) Method { get; set; }
+
+Gets and sets the method to be used in the call.
+
+### string Resource { get; }
+
+Gets the URI enpoint for the request.
+
+### [IRestResponse](API-Rest#irestresponse) Response { get; set; }
+
+Stores the response returned by the server.
 
 ## Methods
 
@@ -137,6 +179,8 @@ The value.
 Enumerates the RESTful call methods required by TrelloService.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello.Rest
 
 **Inheritance hierarchy:**
 
@@ -169,6 +213,8 @@ Defines a file to be included in a REST request.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Rest
+
 **Inheritance hierarchy:**
 
 - Object
@@ -180,15 +226,41 @@ Defines a file to be included in a REST request.
 
 Defines a key to be used when attaching a file to a REST request.
 
+## Properties
+
+### Byte[] ContentBytes { get; set; }
+
+The file data
+
+### string FileName { get; set; }
+
+The file name to use for the uploaded file
+
 # IRestResponse
 
 Defines properties required for objects returned by RESTful calls.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Rest
+
 **Inheritance hierarchy:**
 
 - IRestResponse
+
+## Properties
+
+### string Content { get; }
+
+The JSON content returned by the call.
+
+### Exception Exception { get; set; }
+
+Gets any exception that was thrown during the call.
+
+### System.Net.HttpStatusCode StatusCode { get; }
+
+Gets the status code.
 
 # IRestResponse&lt;T&gt;
 
@@ -200,7 +272,15 @@ The type expected to be returned by the call.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Rest
+
 **Inheritance hierarchy:**
 
 - IRestResponse&lt;T&gt;
+
+## Properties
+
+### Data { get; }
+
+The deserialized data.
 

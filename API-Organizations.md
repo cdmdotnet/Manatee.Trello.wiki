@@ -4,6 +4,8 @@ Represents an organization.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -21,11 +23,69 @@ The organization&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 #### Remarks
 
 The supplied ID can be either the full ID or the organization&#39;s name.
+
+## Properties
+
+### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
+
+Gets the collection of actions performed on the organization.
+
+### [BoardCollection](API-Boards#boardcollection) Boards { get; }
+
+Gets the collection of boards owned by the organization.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the organization.
+
+### string Description { get; set; }
+
+Gets or sets the organization&#39;s description.
+
+### string DisplayName { get; set; }
+
+Gets or sets the organization&#39;s display name.
+
+### string Id { get; }
+
+Gets the organization&#39;s ID.
+
+### bool IsBusinessClass { get; }
+
+Gets whether the organization has business class status.
+
+### [ReadOnlyMemberCollection](API-Members#readonlymembercollection) Members { get; }
+
+Gets the collection of members who belong to the organization.
+
+### [OrganizationMembershipCollection](API-Organizations#organizationmembershipcollection) Memberships { get; }
+
+Gets the collection of members and their priveledges on this organization.
+
+### string Name { get; set; }
+
+Gets the organization&#39;s name.
+
+### [ReadOnlyPowerUpDataCollection](API-Power-Ups#readonlypowerupdatacollection) PowerUpData { get; }
+
+Gets specific data regarding power-ups.
+
+### [OrganizationPreferences](API-Organizations#organizationpreferences) Preferences { get; }
+
+Gets the set of preferences for the organization.
+
+### string Url { get; }
+
+Gets the organization&#39;s URL.
+
+### string Website { get; set; }
+
+Gets or sets the organization&#39;s website.
 
 ## Events
 
@@ -57,7 +117,7 @@ Marks the organization to be refreshed the next time data is accessed.
 
 ### string ToString()
 
-Returns the Manatee.Trello.Organization.DisplayName.
+Returns the [DisplayName](API-Organizations#string-displayname--get-set-).
 
 **Returns:** A string that represents the current object.
 
@@ -66,6 +126,8 @@ Returns the Manatee.Trello.Organization.DisplayName.
 A read-only collection of organizations.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -97,6 +159,8 @@ A collection of organizations.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -125,6 +189,8 @@ The organization&#39;s name will be derived from the display name and can be cha
 Enumerates known board membership types.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -161,6 +227,8 @@ A collection of organization memberships.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -196,16 +264,54 @@ Represents the preferences for an organization.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
 - OrganizationPreferences
+
+## Properties
+
+### string AssociatedDomain { get; set; }
+
+Gets or sets a domain to associate with the organization.
+
+#### Remarks
+
+Still researching what this means.
+
+### bool? ExternalMembersDisabled { get; set; }
+
+Gets or sets whether external members are disabled.
+
+#### Remarks
+
+Still researching what this means.
+
+### [OrganizationBoardVisibility](API-Organizations#organizationboardvisibility)? OrganizationBoardVisibility { get; set; }
+
+Gets or sets the visibility of organization-viewable boards owned by the organization.
+
+### [OrganizationPermissionLevel](API-Organizations#organizationpermissionlevel)? PermissionLevel { get; set; }
+
+Gets or sets the general visibility of the organization.
+
+### [OrganizationBoardVisibility](API-Organizations#organizationboardvisibility)? PrivateBoardVisibility { get; set; }
+
+Gets or sets the visibility of private-viewable boards owned by the organization.
+
+### [OrganizationBoardVisibility](API-Organizations#organizationboardvisibility)? PublicBoardVisibility { get; set; }
+
+Gets or sets the visibility of public-viewable boards owned by the organizations.
 
 # OrganizationBoardVisibility
 
 Enumerates known visibility levels for board in orgainzations.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -237,6 +343,8 @@ Indicates that a board within an organization will be visible to the organizatio
 Enumerates known values for organization permission levels
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 

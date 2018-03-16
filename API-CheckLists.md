@@ -4,6 +4,8 @@ Represents a checklist.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -21,9 +23,29 @@ The check list&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
+
+### [Board](API-Boards#board) Board { get; }
+
+Gets the board on which the checklist belongs.
+
+### [Card](API-Cards#card) Card { get; set; }
+
+Gets or sets the card on which the checklist belongs.
+
+### [CheckItemCollection](API-Cards#checkitemcollection) CheckItems { get; }
+
+Gets the collection of items in the checklist.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the checklist.
+
+### string Id { get; }
+
+Gets the checklist&#39;s ID.
 
 ### [CheckItem](API-Cards#checkitem) this[string key] { get; }
 
@@ -39,7 +61,7 @@ The matching check list item, or null if none found.
 
 #### Remarks
 
-Matches on Manatee.Trello.CheckItem.Id and Manatee.Trello.CheckItem.Name. Comparison is case-sensitive.
+Matches on [Id](API-Cards#string-id--get-) and [Name](API-Cards#string-name--get-set-). Comparison is case-sensitive.
 
 ### [CheckItem](API-Cards#checkitem) this[int index] { get; }
 
@@ -56,6 +78,14 @@ The index.
 #### Returns
 
 The check list item.
+
+### string Name { get; set; }
+
+Gets the checklist&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets the checklist&#39;s position.
 
 ## Events
 
@@ -79,7 +109,7 @@ Marks the check list to be refreshed the next time data is accessed.
 
 ### string ToString()
 
-Returns the Manatee.Trello.CheckList.Name.
+Returns the [Name](API-Cards#string-name--get-set-).
 
 **Returns:** A string that represents the current object.
 
@@ -88,6 +118,8 @@ Returns the Manatee.Trello.CheckList.Name.
 A collection of checklists.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -118,10 +150,38 @@ Represents a checklist item.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
 - CheckItem
+
+## Properties
+
+### [CheckList](API-Cards#checklist) CheckList { get; set; }
+
+Gets or sets the checklist to which the item belongs.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the checklist item.
+
+### string Id { get; }
+
+Gets or sets the checklist item&#39;s ID.
+
+### string Name { get; set; }
+
+Gets or sets the checklist item&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets or sets the checklist item&#39;s position.
+
+### [CheckItemState](API-CheckLists#checkitemstate)? State { get; set; }
+
+Gets or sets the checklist item&#39;s state.
 
 ## Events
 
@@ -145,7 +205,7 @@ Marks the checklist item to be refreshed the next time data is accessed.
 
 ### string ToString()
 
-Returns the Manatee.Trello.CheckItem.Name.
+Returns the [Name](API-Cards#string-name--get-set-).
 
 **Returns:** A string that represents the current object.
 
@@ -154,6 +214,8 @@ Returns the Manatee.Trello.CheckItem.Name.
 Enumerates known values for an item in a checklist.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -181,6 +243,8 @@ Indicates that the checlist item is checked.
 A collection of checklist items.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 

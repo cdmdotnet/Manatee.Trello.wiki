@@ -4,10 +4,38 @@ A label.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
 - Label
+
+## Properties
+
+### [Board](API-Boards#board) Board { get; }
+
+Gets the board on which the label is defined.
+
+### LabelColor? Color { get; set; }
+
+Gets and sets the color. Use null for no color.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the label.
+
+### string Id { get; }
+
+Gets the label&#39;s ID.
+
+### string Name { get; set; }
+
+Gets and sets the label&#39;s name.
+
+### int? Uses { get; }
+
+Gets the number of cards which use this label.
 
 ## Methods
 
@@ -25,7 +53,7 @@ Marks the label to be refreshed the next time data is accessed.
 
 ### string ToString()
 
-Returns the Manatee.Trello.Label.Name and Manatee.Trello.Label.Color.
+Returns the [Name](API-Labels#string-name--get-set-) and [Color](API-Labels#labelcolor-color--get-set-).
 
 **Returns:** A string that represents the current object.
 
@@ -34,6 +62,8 @@ Returns the Manatee.Trello.Label.Name and Manatee.Trello.Label.Color.
 A collection of labels for boards.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -46,6 +76,8 @@ A collection of labels for boards.
 A collection of labels for cards.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 

@@ -4,6 +4,8 @@ Thrown when Trello reports an error with a request.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Exceptions
+
 **Inheritance hierarchy:**
 
 - Object
@@ -52,9 +54,17 @@ Thrown when validation fails on a Trello object property.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello.Exceptions
+
 **Inheritance hierarchy:**
 
 - Object
 - Exception
 - ValidationException&lt;T&gt;
+
+## Properties
+
+### IEnumerable&lt;string&gt; Errors { get; }
+
+Gets a collection of errors that occurred while validating the value.
 

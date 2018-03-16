@@ -4,10 +4,38 @@ Performs a search.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
 - Search
+
+## Properties
+
+### IEnumerable&lt;Action&gt; Actions { get; }
+
+Gets the collection of actions returned by the search.
+
+### IEnumerable&lt;Board&gt; Boards { get; }
+
+Gets the collection of boards returned by the search.
+
+### IEnumerable&lt;Card&gt; Cards { get; }
+
+Gets the collection of cards returned by the search.
+
+### IEnumerable&lt;Member&gt; Members { get; }
+
+Gets the collection of members returned by the search.
+
+### IEnumerable&lt;Organization&gt; Organizations { get; }
+
+Gets the collection of organizations returned by the search.
+
+### string Query { get; }
+
+Gets the query.
 
 ## Methods
 
@@ -20,6 +48,8 @@ Marks the search to be refreshed the next time data is accessed.
 Provides an easy mechanism to build search queries.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -231,6 +261,8 @@ Returns a string that represents the current object.
 Enumerates the model types for which one can search.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 

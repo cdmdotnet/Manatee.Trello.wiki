@@ -4,6 +4,8 @@ Represents a list.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -21,9 +23,37 @@ The list&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
+
+### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
+
+Gets the collection of actions performed on the list.
+
+### [Board](API-Boards#board) Board { get; set; }
+
+Gets or sets the board on which the list belongs.
+
+### [CardCollection](API-Cards#cardcollection) Cards { get; }
+
+Gets the collection of cards contained in the list.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the list.
+
+### string Id { get; }
+
+Gets the list&#39;s ID.
+
+### bool? IsArchived { get; set; }
+
+Gets or sets whether the list is archived.
+
+### bool? IsSubscribed { get; set; }
+
+Gets or sets whether the current member is subscribed to the list.
 
 ### [Card](API-Cards#card) this[string key] { get; }
 
@@ -39,7 +69,7 @@ The matching card, or null if none found.
 
 #### Remarks
 
-Matches on Manatee.Trello.Card.Id and Manatee.Trello.Card.Name. Comparison is case-sensitive.
+Matches on [Id](API-Cards#string-id--get-) and [Name](API-Cards#string-name--get-set-). Comparison is case-sensitive.
 
 ### [Card](API-Cards#card) this[int index] { get; }
 
@@ -56,6 +86,14 @@ The index.
 #### Returns
 
 The card.
+
+### string Name { get; set; }
+
+Gets the list&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets the list&#39;s position.
 
 ## Events
 
@@ -93,6 +131,8 @@ A read-only collection of lists.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -115,13 +155,15 @@ The matching list, or null if none found.
 
 #### Remarks
 
-Matches on Manatee.Trello.List.Id and Manatee.Trello.List.Name. Comparison is case-sensitive.
+Matches on [Id](API-Lists#string-id--get-) and [Name](API-Lists#string-name--get-set-). Comparison is case-sensitive.
 
 # ListCollection
 
 A collection of lists.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 

@@ -4,6 +4,8 @@ Represents a card.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -21,13 +23,69 @@ The card&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 #### Remarks
 
 The supplied ID can be either the full or short ID.
 
 ## Properties
+
+### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
+
+Gets the collection of actions performed on this card.
+
+#### Remarks
+
+By default imposed by Trello, this contains actions of types [ActionType.CommentCard](API-Actions#static-actiontype-commentcard) and Manatee.Trello.ActionType.UpdateCardIdList.
+
+### [AttachmentCollection](API-Attachments#attachmentcollection) Attachments { get; }
+
+Gets the collection of attachments contained in the card.
+
+### [Badges](API-Cards#badges) Badges { get; }
+
+Gets the badges summarizing the card&#39;s content.
+
+### [Board](API-Boards#board) Board { get; }
+
+Gets the board to which the card belongs.
+
+### [CheckListCollection](API-Cards#checklistcollection) CheckLists { get; }
+
+Gets the collection of checklists contained in the card.
+
+### [CommentCollection](API-Actions#commentcollection) Comments { get; }
+
+Gets the collection of comments made on the card.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the card.
+
+### string Description { get; set; }
+
+Gets or sets the card&#39;s description.
+
+### DateTime? DueDate { get; set; }
+
+Gets or sets the card&#39;s due date.
+
+### string Id { get; }
+
+Gets the card&#39;s ID.
+
+### bool? IsArchived { get; set; }
+
+Gets or sets whether the card is archived.
+
+### bool? IsComplete { get; set; }
+
+Gets or sets whether the card is complete. Associated with [DueDate](API-Cards#datetime-duedate--get-set-).
+
+### bool? IsSubscribed { get; set; }
+
+Gets or sets whether the current member is subscribed to the card.
 
 ### [CheckList](API-Cards#checklist) this[string key] { get; }
 
@@ -43,7 +101,7 @@ The matching check list, or null if none found.
 
 #### Remarks
 
-Matches on Manatee.Trello.CheckList.Id and Manatee.Trello.CheckList.Name. Comparison is case-sensitive.
+Matches on [Id](API-Cards#string-id--get-) and [Name](API-Cards#string-name--get-set-). Comparison is case-sensitive.
 
 ### [CheckList](API-Cards#checklist) this[int index] { get; }
 
@@ -60,6 +118,62 @@ The index.
 #### Returns
 
 The check list.
+
+### [CardLabelCollection](API-Labels#cardlabelcollection) Labels { get; }
+
+Gets the collection of labels on the card.
+
+### DateTime? LastActivity { get; }
+
+Gets the most recent date of activity on the card.
+
+### [List](API-Lists#list) List { get; set; }
+
+Gets or sets the list to the card belongs.
+
+### [MemberCollection](API-Members#membercollection) Members { get; }
+
+Gets the collection of members who are assigned to the card.
+
+### string Name { get; set; }
+
+Gets or sets the card&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets or sets the card&#39;s position.
+
+### [ReadOnlyPowerUpDataCollection](API-Power-Ups#readonlypowerupdatacollection) PowerUpData { get; }
+
+Gets card-specific power-up data.
+
+### int? ShortId { get; }
+
+Gets the card&#39;s short ID.
+
+### string ShortUrl { get; }
+
+Gets the card&#39;s short URL.
+
+#### Remarks
+
+Because this value does not change, it can be used as a permalink.
+
+### [CardStickerCollection](API-Stickers#cardstickercollection) Stickers { get; }
+
+Gets the collection of stickers which appear on the card.
+
+### string Url { get; }
+
+Gets the card&#39;s full URL.
+
+#### Remarks
+
+Trello will likely change this value as the name changes. You can use [ShortUrl](API-Cards#string-shorturl--get-) for permalinks.
+
+### [ReadOnlyMemberCollection](API-Members#readonlymembercollection) VotingMembers { get; }
+
+Gets all members who have voted for this card.
 
 ## Events
 
@@ -91,7 +205,7 @@ Marks the card to be refreshed the next time data is accessed.
 
 ### string ToString()
 
-Returns the Manatee.Trello.Card.Name, or Manatee.Trello.Card.ShortId if the card has been deleted.
+Returns the [Name](API-Cards#string-name--get-set-), or [ShortId](API-Cards#int-shortid--get-) if the card has been deleted.
 
 **Returns:** A string that represents the current object.
 
@@ -100,6 +214,8 @@ Returns the Manatee.Trello.Card.Name, or Manatee.Trello.Card.ShortId if the card
 A read-only collection of cards.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -123,13 +239,15 @@ The matching card, or null if none found.
 
 #### Remarks
 
-Matches on Manatee.Trello.Card.Id and Manatee.Trello.Card.Name. Comparison is case-sensitive.
+Matches on [Id](API-Cards#string-id--get-) and [Name](API-Cards#string-name--get-set-). Comparison is case-sensitive.
 
 # CardCollection
 
 A collection of cards.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -170,16 +288,66 @@ Represents a collection of badges which summarize the contents of a card.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
 - Badges
+
+## Properties
+
+### int? Attachments { get; }
+
+Gets the number of attachments on this card.
+
+### int? CheckItems { get; }
+
+Gets the number of check items on this card.
+
+### int? CheckItemsChecked { get; }
+
+Gets the number of check items on this card which are checked.
+
+### int? Comments { get; }
+
+Gets the number of comments on this card.
+
+### DateTime? DueDate { get; }
+
+Gets the due date for this card.
+
+### string FogBugz { get; }
+
+Gets some FogBugz information.
+
+### bool? HasDescription { get; }
+
+Gets whether this card has a description.
+
+### bool? HasVoted { get; }
+
+Gets whether the current member has voted for this card.
+
+### bool? IsComplete { get; }
+
+Gets wheterh this card has been marked complete.
+
+### bool? IsSubscribed { get; }
+
+Gets whether the current member is subscribed to this card.
+
+### int? Votes { get; }
+
+Gets the number of votes for this card.
 
 # CheckList
 
 Represents a checklist.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -198,9 +366,29 @@ The check list&#39;s ID.
 
 **Parameter:** auth
 
-(Optional) Custom authorization parameters. When not provided, Manatee.Trello.TrelloAuthorization.Default will be used.
+(Optional) Custom authorization parameters. When not provided, [TrelloAuthorization.Default](API-Configuration#static-trelloauthorization-default--get-) will be used.
 
 ## Properties
+
+### [Board](API-Boards#board) Board { get; }
+
+Gets the board on which the checklist belongs.
+
+### [Card](API-Cards#card) Card { get; set; }
+
+Gets or sets the card on which the checklist belongs.
+
+### [CheckItemCollection](API-Cards#checkitemcollection) CheckItems { get; }
+
+Gets the collection of items in the checklist.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the checklist.
+
+### string Id { get; }
+
+Gets the checklist&#39;s ID.
 
 ### [CheckItem](API-Cards#checkitem) this[string key] { get; }
 
@@ -216,7 +404,7 @@ The matching check list item, or null if none found.
 
 #### Remarks
 
-Matches on Manatee.Trello.CheckItem.Id and Manatee.Trello.CheckItem.Name. Comparison is case-sensitive.
+Matches on [Id](API-Cards#string-id--get-) and [Name](API-Cards#string-name--get-set-). Comparison is case-sensitive.
 
 ### [CheckItem](API-Cards#checkitem) this[int index] { get; }
 
@@ -233,6 +421,14 @@ The index.
 #### Returns
 
 The check list item.
+
+### string Name { get; set; }
+
+Gets the checklist&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets the checklist&#39;s position.
 
 ## Events
 
@@ -256,7 +452,7 @@ Marks the check list to be refreshed the next time data is accessed.
 
 ### string ToString()
 
-Returns the Manatee.Trello.CheckList.Name.
+Returns the [Name](API-Cards#string-name--get-set-).
 
 **Returns:** A string that represents the current object.
 
@@ -265,6 +461,8 @@ Returns the Manatee.Trello.CheckList.Name.
 A collection of checklists.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -295,10 +493,38 @@ Represents a checklist item.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
 - CheckItem
+
+## Properties
+
+### [CheckList](API-Cards#checklist) CheckList { get; set; }
+
+Gets or sets the checklist to which the item belongs.
+
+### DateTime CreationDate { get; }
+
+Gets the creation date of the checklist item.
+
+### string Id { get; }
+
+Gets or sets the checklist item&#39;s ID.
+
+### string Name { get; set; }
+
+Gets or sets the checklist item&#39;s name.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets or sets the checklist item&#39;s position.
+
+### [CheckItemState](API-CheckLists#checkitemstate)? State { get; set; }
+
+Gets or sets the checklist item&#39;s state.
 
 ## Events
 
@@ -322,7 +548,7 @@ Marks the checklist item to be refreshed the next time data is accessed.
 
 ### string ToString()
 
-Returns the Manatee.Trello.CheckItem.Name.
+Returns the [Name](API-Cards#string-name--get-set-).
 
 **Returns:** A string that represents the current object.
 
@@ -331,6 +557,8 @@ Returns the Manatee.Trello.CheckItem.Name.
 A collection of checklist items.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
@@ -357,6 +585,8 @@ A read-only collection of members.
 
 **Assembly:** Manatee.Trello.dll
 
+**Namespace:** Manatee.Trello
+
 **Inheritance hierarchy:**
 
 - Object
@@ -379,13 +609,15 @@ The matching member, or null if none found.
 
 #### Remarks
 
-Matches on Manatee.Trello.Member.Id, Manatee.Trello.Member.FullName, and Manatee.Trello.Member.UserName. Comparison is case-sensitive.
+Matches on [Id](API-Members#string-id--get-), [FullName](API-Members#string-fullname--get-), and [UserName](API-Members#string-username--get-). Comparison is case-sensitive.
 
 # MemberCollection
 
 A collection of members.
 
 **Assembly:** Manatee.Trello.dll
+
+**Namespace:** Manatee.Trello
 
 **Inheritance hierarchy:**
 
