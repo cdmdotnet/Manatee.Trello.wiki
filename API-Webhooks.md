@@ -79,7 +79,7 @@ Gets the webhook&#39;s ID.
 
 Gets or sets whether the webhook is active.
 
-### Target { get; set; }
+### T Target { get; set; }
 
 Gets or sets the webhook&#39;s target.
 

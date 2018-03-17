@@ -36,7 +36,7 @@ Defines methods required by the IRestClient to deserialize a response from JSON 
 
 ## Methods
 
-### Deserialize&lt;T&gt;(string content)
+### T Deserialize&lt;T&gt;(string content)
 
 Attempts to deserialize a RESTful response to the indicated type.
 
@@ -71,7 +71,7 @@ Creates and initializes a new instance of the ManateeJsonSerializer class.
 
 ## Methods
 
-### Deserialize&lt;T&gt;(string content)
+### T Deserialize&lt;T&gt;(string content)
 
 Attempts to deserialize a RESTful response to the indicated type.
 
@@ -157,7 +157,7 @@ Creates instances of JSON interfaces.
 
 ## Methods
 
-### Create&lt;T&gt;()
+### T Create&lt;T&gt;()
 
 Creates an instance of the requested JSON interface.
 
@@ -182,7 +182,7 @@ Creates instances of JSON interfaces.
 
 ## Methods
 
-### Create&lt;T&gt;()
+### T Create&lt;T&gt;()
 
 Creates an instance of the requested JSON interface.
 

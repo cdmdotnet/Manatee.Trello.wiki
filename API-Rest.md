@@ -87,7 +87,7 @@ Makes a RESTful call and ignores any return data.
 
 The request.
 
-### Execute&lt;T&gt;(IRestRequest request)
+### IRestResponse`1 Execute&lt;T&gt;(IRestRequest request)
 
 Makes a RESTful call and expects a single object to be returned.
 
@@ -280,7 +280,7 @@ The type expected to be returned by the call.
 
 ## Properties
 
-### Data { get; }
+### T Data { get; }
 
 The deserialized data.
 
