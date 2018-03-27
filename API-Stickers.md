@@ -63,6 +63,10 @@ Represents the stock Warning sticker.
 
 ## Properties
 
+### static Manatee.Trello.Sticker+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### string Id { get; }
 
 Gets the checklist&#39;s ID.
@@ -109,7 +113,7 @@ Raised when data on the attachment is updated.
 
 ### void Delete()
 
-Permanently deletes the sticker from Trello. To remove a sticker from a card, use 
+Permanently deletes the sticker from Trello. To remove a sticker from a card, use Manatee.Trello.CardStickerCollection.Remove(Manatee.Trello.Sticker)
 
 #### Remarks
 
@@ -179,6 +183,14 @@ Thrown when *name* is null, empty, or whitespace.
 **Exception:** Manatee.Trello.Exceptions.ValidationException`1
 
 Thrown when *rotation* is less than 0 or greater than 359.
+
+### void Remove(Sticker sticker)
+
+Removes a sticker from a card.
+
+**Parameter:** sticker
+
+The sticker to remove.
 
 # MemberStickerCollection
 

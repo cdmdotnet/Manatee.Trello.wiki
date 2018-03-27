@@ -27,6 +27,10 @@ The action&#39;s ID.
 
 ## Properties
 
+### static Manatee.Trello.Action+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### DateTime CreationDate { get; }
 
 Gets the creation date.
@@ -184,6 +188,10 @@ Gets an assocated checklist.
 - RemoveChecklistFromCard
 - UpdateChecklist
 
+### [Label](API-Labels#label) Label { get; }
+
+Gets the associated label.
+
 ### DateTime? LastEdited { get; }
 
 Gets the date/time a comment was last edited.
@@ -329,13 +337,29 @@ Enumerates known types of [Action](API-Actions#action)s.
 
 ## Fields
 
+### static [ActionType](API-Actions#actiontype) AddAdminToBoard
+
+Indicates a [Member](API-Members#member) was added to a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) AddAdminToOrganization
+
+Indicates a [Member](API-Members#member) was added to a [Organization](API-Organizations#organization).
+
 ### static [ActionType](API-Actions#actiontype) AddAttachmentToCard
 
 Indicates an [Attachment](API-Attachments#attachment) was added to a [Card](API-Cards#card).
 
+### static [ActionType](API-Actions#actiontype) AddBoardsPinnedToMember
+
+Indicates a [Member](API-Members#member) pinned a [Board](API-Boards#board).
+
 ### static [ActionType](API-Actions#actiontype) AddChecklistToCard
 
 Indicates a [CheckList](API-Cards#checklist) was added to a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) AddLabelToCard
+
+Indicates a [Label](API-Labels#label) was added to a [Card](API-Cards#card).
 
 ### static [ActionType](API-Actions#actiontype) AddMemberToBoard
 
@@ -353,17 +377,13 @@ Indicates a [Member](API-Members#member) was added to an [Organization](API-Orga
 
 Indicates a [Organization](API-Organizations#organization) was added to a [Board](API-Boards#board).
 
-### static [ActionType](API-Actions#actiontype) All { get; }
-
-Indicates all action types
-
 ### static [ActionType](API-Actions#actiontype) CommentCard
 
 Indicates a comment was added to a [Card](API-Cards#card).
 
 ### static [ActionType](API-Actions#actiontype) ConvertToCardFromCheckItem
 
-Indicates a [CheckItem](API-Cards#checkitem) item was converted to [Card](API-Cards#card).
+Indicates a [CheckList](API-Cards#checklist) item was converted to [Card](API-Cards#card).
 
 ### static [ActionType](API-Actions#actiontype) CopyBoard
 
@@ -373,6 +393,10 @@ Indicates a [Board](API-Boards#board) was copied.
 
 Indicates a [Card](API-Cards#card) was copied.
 
+### static [ActionType](API-Actions#actiontype) CopyChecklist
+
+Indicates a [CheckList](API-Cards#checklist) was copied.
+
 ### static [ActionType](API-Actions#actiontype) CopyCommentCard
 
 Indicates a comment was copied from one [Card](API-Cards#card) to another.
@@ -381,9 +405,25 @@ Indicates a comment was copied from one [Card](API-Cards#card) to another.
 
 Indicates a [Board](API-Boards#board) was created.
 
+### static [ActionType](API-Actions#actiontype) CreateBoardInvitation
+
+Indicates a [Member](API-Members#member) was invided to a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) CreateBoardPreference
+
+Indicates a [Board](API-Boards#board) preference was created.
+
 ### static [ActionType](API-Actions#actiontype) CreateCard
 
 Indicates a [Card](API-Cards#card) was created.
+
+### static [ActionType](API-Actions#actiontype) CreateChecklist
+
+Indicates a [CheckList](API-Cards#checklist) was created.
+
+### static [ActionType](API-Actions#actiontype) CreateLabel
+
+Indicates a [Label](API-Labels#label) was created.
 
 ### static [ActionType](API-Actions#actiontype) CreateList
 
@@ -393,9 +433,9 @@ Indicates a [List](API-Lists#list) was created.
 
 Indicates an [Organization](API-Organizations#organization) was created.
 
-### static [ActionType](API-Actions#actiontype) DefaultForCardActions { get; }
+### static [ActionType](API-Actions#actiontype) CreateOrganizationInvitation
 
-Indictes the default set of values returned by [Actions](API-Cards#readonlyactioncollection-actions--get-).
+Indicates a [Member](API-Members#member) was invided to an [Organization](API-Organizations#organization).
 
 ### static [ActionType](API-Actions#actiontype) DeleteAttachmentFromCard
 
@@ -409,13 +449,21 @@ Indicates an invitation to a [Board](API-Boards#board) was rescinded.
 
 Indicates a [Card](API-Cards#card) was deleted.
 
+### static [ActionType](API-Actions#actiontype) DeleteCheckItem
+
+Indicates a [CheckItem](API-Cards#checkitem) was deleted.
+
+### static [ActionType](API-Actions#actiontype) DeleteLabel
+
+Indicates a [Label](API-Labels#label) was deleted.
+
 ### static [ActionType](API-Actions#actiontype) DeleteOrganizationInvitation
 
 Indicates an invitation to an [Organization](API-Organizations#organization) was rescinded.
 
 ### static [ActionType](API-Actions#actiontype) DisablePlugin
 
-Indicates a plugin was disabled.
+Indicates a power-up was disabled.
 
 ### static [ActionType](API-Actions#actiontype) DisablePowerUp
 
@@ -427,7 +475,7 @@ Indicates a [Card](API-Cards#card) was created via email.
 
 ### static [ActionType](API-Actions#actiontype) EnablePlugin
 
-Indicates a plugin was enabled.
+Indicates a power-up was enabled.
 
 ### static [ActionType](API-Actions#actiontype) EnablePowerUp
 
@@ -436,6 +484,10 @@ Indicates a power-up was enabled.
 ### static [ActionType](API-Actions#actiontype) MakeAdminOfBoard
 
 Indicates a [Member](API-Members#member) was made an admin of a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) MakeAdminOfOrganization
+
+Indicates a [Member](API-Members#member) was made an admin of an [Organization](API-Organizations#organization).
 
 ### static [ActionType](API-Actions#actiontype) MakeNormalMemberOfBoard
 
@@ -469,6 +521,18 @@ Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) 
 
 Indicates a [List](API-Lists#list) was moved from one [Board](API-Boards#board) to another.
 
+### static [ActionType](API-Actions#actiontype) RemoveAdminFromBoard
+
+Indicates a [Member](API-Members#member) was removed as an admin from a [Board](API-Boards#board).
+
+### static [ActionType](API-Actions#actiontype) RemoveAdminFromOrganization
+
+Indicates a [Member](API-Members#member) was removed as an admin from an [Organization](API-Organizations#organization).
+
+### static [ActionType](API-Actions#actiontype) RemoveBoardsPinnedFromMember
+
+Indicates an [Member](API-Members#member) unpinnned a [Board](API-Boards#board).
+
 ### static [ActionType](API-Actions#actiontype) RemoveChecklistFromCard
 
 Indicates a [CheckList](API-Cards#checklist) was removed from a [Card](API-Cards#card).
@@ -477,9 +541,21 @@ Indicates a [CheckList](API-Cards#checklist) was removed from a [Card](API-Cards
 
 Indicates an [Organization](API-Organizations#organization) was removed from a [Board](API-Boards#board).
 
+### static [ActionType](API-Actions#actiontype) RemoveLabelFromCard
+
+Indicates a [Label](API-Labels#label) was removed from a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) RemoveMemberFromBoard
+
+Indicates a [Member](API-Members#member) was removed from a [Board](API-Boards#board).
+
 ### static [ActionType](API-Actions#actiontype) RemoveMemberFromCard
 
 Indicates a [Member](API-Members#member) was removed from a [Card](API-Cards#card).
+
+### static [ActionType](API-Actions#actiontype) RemoveMemberFromOrganization
+
+Indicates a [Member](API-Members#member) was removed from an [Organization](API-Organizations#organization).
 
 ### static [ActionType](API-Actions#actiontype) UnconfirmedBoardInvitation
 
@@ -505,17 +581,25 @@ Indicates a [Board](API-Boards#board) was updated.
 
 Indicates a [Card](API-Cards#card) was updated.
 
+### static [ActionType](API-Actions#actiontype) UpdateCheckItem
+
+Indicates a [CheckItem](API-Cards#checkitem) was updated.
+
 ### static [ActionType](API-Actions#actiontype) UpdateCheckItemStateOnCard
 
-Indicates a [CheckItem](API-Cards#checkitem) was checked or unchecked.
+Indicates a [CheckList](API-Cards#checklist) was updated.
 
 ### static [ActionType](API-Actions#actiontype) UpdateChecklist
 
 Indicates a [CheckList](API-Cards#checklist) was updated.
 
+### static [ActionType](API-Actions#actiontype) UpdateLabel
+
+Indicates a [Label](API-Labels#label) was updated.
+
 ### static [ActionType](API-Actions#actiontype) UpdateList
 
-Indicates a[List](API-Lists#list) was updated.
+Indicates a [List](API-Lists#list) was updated.
 
 ### static [ActionType](API-Actions#actiontype) UpdateMember
 
@@ -524,6 +608,184 @@ Indicates a [Member](API-Members#member) was updated.
 ### static [ActionType](API-Actions#actiontype) UpdateOrganization
 
 Indicates an [Organization](API-Organizations#organization) was updated.
+
+### static [ActionType](API-Actions#actiontype) VoteOnCard
+
+Indicates a [Member](API-Members#member) voted for a [Card](API-Cards#card).
+
+## Properties
+
+### static [ActionType](API-Actions#actiontype) All { get; }
+
+Indicates all action types
+
+### static [ActionType](API-Actions#actiontype) DefaultForCardActions { get; }
+
+Indictes the default set of values returned by [Actions](API-Cards#readonlyactioncollection-actions--get-).
+
+## Methods
+
+### static String[] GetNames()
+
+Gets the names of this ActionType enumerated type.
+
+**Returns:** 
+
+### static Manatee.Trello.ActionType[] GetValues()
+
+Gets all the values of this ActionType enumerated type.
+
+**Returns:** 
+
+### static [ActionType](API-Actions#actiontype) op_BitwiseAnd(ActionType lhs, ActionType rhs)
+
+AND operator. And together ActionType instances.
+
+**Parameter:** lhs
+
+
+
+**Parameter:** rhs
+
+
+
+**Returns:** 
+
+### static [ActionType](API-Actions#actiontype) op_BitwiseOr(ActionType lhs, ActionType rhs)
+
+OR operator. Or together ActionType instances.
+
+**Parameter:** lhs
+
+
+
+**Parameter:** rhs
+
+
+
+**Returns:** 
+
+### static bool op_Equality(ActionType lhs, ActionType rhs)
+
+Equality operator.
+
+**Parameter:** lhs
+
+
+
+**Parameter:** rhs
+
+
+
+**Returns:** 
+
+### static [ActionType](API-Actions#actiontype) op_ExclusiveOr(ActionType lhs, ActionType rhs)
+
+XOR operator. Xor together ActionType instances.
+
+**Parameter:** lhs
+
+
+
+**Parameter:** rhs
+
+
+
+**Returns:** 
+
+### static bool op_Inequality(ActionType lhs, ActionType rhs)
+
+Inequality operator.
+
+**Parameter:** lhs
+
+
+
+**Parameter:** rhs
+
+
+
+**Returns:** 
+
+### int CompareTo(ActionType other)
+
+Compares based on highest bit set. Instance with higher
+bit set is bigger.
+
+**Parameter:** other
+
+
+
+**Returns:** 
+
+### bool Equals(Object obj)
+
+Overridden. Compares equality with another object.
+
+**Parameter:** obj
+
+
+
+**Returns:** 
+
+### bool Equals(ActionType other)
+
+Strongly-typed equality method.
+
+**Parameter:** other
+
+
+
+**Returns:** 
+
+### bool Equals(Object obj)
+
+Overridden. Compares equality with another object.
+
+**Parameter:** obj
+
+
+
+**Returns:** 
+
+### bool Equals(Object obj)
+
+Overridden. Compares equality with another object.
+
+**Parameter:** obj
+
+
+
+**Returns:** 
+
+### int GetHashCode()
+
+Overridden. Gets the hash code of the internal BitArray.
+
+**Returns:** 
+
+### TypeCode GetTypeCode()
+
+Returns TypeCode.Object.
+
+**Returns:** 
+
+### bool HasFlag(ActionType flags)
+
+Checks *flags* to see if all the bits set in
+that flags are also set in this flags.
+
+**Parameter:** flags
+
+
+
+**Returns:** 
+
+### string ToString()
+
+Overridden. Returns a comma-separated string.
+
+**Returns:** 
 
 # ReadOnlyActionCollection
 

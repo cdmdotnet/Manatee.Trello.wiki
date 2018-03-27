@@ -294,6 +294,10 @@ Gets or sets a check list associated with the action if any.
 
 Gets or sets the last date/time that a comment was edited.
 
+### [IJsonLabel](API-Json#ijsonlabel) Label { get; set; }
+
+Gets or sets a label associated with the action if any.
+
 ### [IJsonList](API-Json#ijsonlist) List { get; set; }
 
 Gets or sets a list associated with the action if any.
@@ -386,6 +390,10 @@ Gets or sets the size of the attachment.
 
 Gets or sets the date on which the attachment was created.
 
+### string EdgeColor { get; set; }
+
+Gets or sets the border color of the attachment preview on the card.
+
 ### bool? IsUpload { get; set; }
 
 ?
@@ -401,6 +409,10 @@ Gets or sets the type of attachment.
 ### string Name { get; set; }
 
 Gets or sets the name of the attachment.
+
+### [IJsonPosition](API-Json#ijsonposition) Pos { get; set; }
+
+Gets or sets the attachment&#39;s position.
 
 ### List&lt;IJsonImagePreview&gt; Previews { get; set; }
 
@@ -490,6 +502,14 @@ Gets or sets a board to be used as a template.
 
 Gets or sets whether this board is closed.
 
+### DateTime? DateLastActivity { get; set; }
+
+Gets or sets the date the board last had activity.
+
+### DateTime? DateLastView { get; set; }
+
+Gets or sets the date the board was last viewed.
+
 ### string Desc { get; set; }
 
 Gets or sets the board&#39;s description.
@@ -502,9 +522,25 @@ Gets or sets the board&#39;s name.
 
 Gets or sets the ID of the organization, if any, to which this board belongs.
 
+### bool? Pinned { get; set; }
+
+Gets or sets whether the board is pinned.
+
 ### [IJsonBoardPreferences](API-Json#ijsonboardpreferences) Prefs { get; set; }
 
 Gets or sets a set of preferences for the board.
+
+### string ShortLink { get; set; }
+
+Gets or sets the short link (ID).
+
+### string ShortUrl { get; set; }
+
+Gets or sets the short URL.
+
+### bool? Starred { get; set; }
+
+Gets or sets whether the board is starred on the member&#39;s dashboard.
 
 ### bool? Subscribed { get; set; }
 
@@ -528,6 +564,14 @@ Defines the JSON structure for the BoardBackground object.
 
 ## Properties
 
+### string BottomColor { get; set; }
+
+The bottom color of a gradient background.
+
+### BoardBackgroundBrightness? Brightness { get; set; }
+
+Gets the overall brightness of the background.
+
 ### string Color { get; set; }
 
 Gets or sets the color.
@@ -543,6 +587,10 @@ Gets or sets a collection of scaled images.
 ### bool? Tile { get; set; }
 
 Gets or sets whether the image should be tiled when displayed.
+
+### string TopColor { get; set; }
+
+The top color of a gradient background.
 
 # IJsonBoardMembership
 

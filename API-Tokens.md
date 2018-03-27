@@ -31,6 +31,10 @@ The supplied ID can be either the full ID or the token itself.
 
 ## Properties
 
+### static Manatee.Trello.Token+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### string AppName { get; }
 
 Gets the name of the application associated with the token.

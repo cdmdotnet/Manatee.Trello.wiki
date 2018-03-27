@@ -31,6 +31,10 @@ The supplied ID can be either the full ID or the organization&#39;s name.
 
 ## Properties
 
+### static Manatee.Trello.Organization+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
 Gets the collection of actions performed on the organization.

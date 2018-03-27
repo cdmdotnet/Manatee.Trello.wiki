@@ -27,6 +27,10 @@ The list&#39;s ID.
 
 ## Properties
 
+### static Manatee.Trello.List+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
 Gets the collection of actions performed on the list.

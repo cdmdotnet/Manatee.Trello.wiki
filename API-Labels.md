@@ -13,6 +13,10 @@ A label.
 
 ## Properties
 
+### static Manatee.Trello.Label+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### [Board](API-Boards#board) Board { get; }
 
 Gets the board on which the label is defined.

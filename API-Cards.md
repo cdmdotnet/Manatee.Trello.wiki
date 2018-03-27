@@ -31,13 +31,17 @@ The supplied ID can be either the full or short ID.
 
 ## Properties
 
+### static Manatee.Trello.Card+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
 Gets the collection of actions performed on this card.
 
 #### Remarks
 
-By default imposed by Trello, this contains actions of types [ActionType.CommentCard](API-Actions#static-actiontype-commentcard) and Manatee.Trello.ActionType.UpdateCardIdList.
+By default imposed by Trello, this contains actions of type [ActionType.CommentCard](API-Actions#static-actiontype-commentcard).
 
 ### [AttachmentCollection](API-Attachments#attachmentcollection) Attachments { get; }
 
@@ -370,6 +374,10 @@ The check list&#39;s ID.
 
 ## Properties
 
+### static Manatee.Trello.CheckList+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### [Board](API-Boards#board) Board { get; }
 
 Gets the board on which the checklist belongs.
@@ -501,6 +509,10 @@ Represents a checklist item.
 - CheckItem
 
 ## Properties
+
+### static Manatee.Trello.CheckItem+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
 
 ### [CheckList](API-Cards#checklist) CheckList { get; set; }
 

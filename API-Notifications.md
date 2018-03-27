@@ -28,6 +28,10 @@ The notification&#39;s ID.
 
 ## Properties
 
+### static Manatee.Trello.Notification+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### DateTime CreationDate { get; }
 
 Gets the creation date of the notification.

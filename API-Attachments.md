@@ -13,6 +13,10 @@ Represents an attachment to a card.
 
 ## Properties
 
+### static Manatee.Trello.Attachment+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### int? Bytes { get; }
 
 Gets the size of the attachment in bytes.
@@ -24,6 +28,10 @@ Gets the creation date of the attachment.
 ### DateTime? Date { get; }
 
 Gets the date and time the attachment was added to a card.
+
+### [WebColor](API-Boards#webcolor) EdgeColor { get; }
+
+Gets the color used as a border for the attachment preview on the card.
 
 ### string Id { get; }
 
@@ -44,6 +52,10 @@ Gets the MIME type of the attachment.
 ### string Name { get; set; }
 
 Gets the name of the attachment.
+
+### [Position](API-Common-Types#position) Position { get; set; }
+
+Gets or sets the attachment&#39;s position.
 
 ### [ReadOnlyAttachmentPreviewCollection](API-Attachments#readonlyattachmentpreviewcollection) Previews { get; }
 

@@ -31,6 +31,10 @@ The supplied ID can be either the full ID or the username.
 
 ## Properties
 
+### static Manatee.Trello.Member+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### static [Me](API-Members#me) Me { get; }
 
 Returns the [Member](API-Members#member) associated with the default [UserToken](API-Configuration#string-usertoken--get-set-).

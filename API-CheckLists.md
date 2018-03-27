@@ -27,6 +27,10 @@ The check list&#39;s ID.
 
 ## Properties
 
+### static Manatee.Trello.CheckList+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### [Board](API-Boards#board) Board { get; }
 
 Gets the board on which the checklist belongs.
@@ -158,6 +162,10 @@ Represents a checklist item.
 - CheckItem
 
 ## Properties
+
+### static Manatee.Trello.CheckItem+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
 
 ### [CheckList](API-Cards#checklist) CheckList { get; set; }
 

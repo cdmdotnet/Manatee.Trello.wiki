@@ -27,6 +27,10 @@ The board&#39;s ID.
 
 ## Properties
 
+### static Manatee.Trello.Board+Fields DownloadedFields { get; set; }
+
+Specifies which fields should be downloaded.
+
 ### [ReadOnlyActionCollection](API-Actions#readonlyactioncollection) Actions { get; }
 
 Gets the collection of actions performed on and within the board.
@@ -55,9 +59,17 @@ Gets the board&#39;s ID.
 
 Gets or sets whether the board is closed.
 
+### bool? IsPinned { get; set; }
+
+Gets or sets wheterh this board is pinned.
+
+### bool? IsStarred { get; set; }
+
+Gets or sets wheterh this board is pinned.
+
 ### bool? IsSubscribed { get; set; }
 
-Gets or sets whether the current member is subscribed to the board.
+Gets or sets whether the current member is subscribed to this board.
 
 ### [List](API-Lists#list) this[string key] { get; }
 
@@ -95,9 +107,17 @@ The list.
 
 Gets the collection of labels for the board.
 
+### DateTime? LastActivity { get; }
+
+Gets the date of the board&#39;s most recent activity.
+
+### DateTime? LastViewed { get; }
+
+Gets the date when the board was most recently viewed.
+
 ### [ListCollection](API-Lists#listcollection) Lists { get; }
 
-Gets the collection of lists on the board.
+Gets the collection of lists on this board.
 
 #### Remarks
 
@@ -138,6 +158,14 @@ Gets metadata about any active power-ups.
 ### [BoardPreferences](API-Boards#boardpreferences) Preferences { get; }
 
 Gets the set of preferences for the board.
+
+### string ShortLink { get; }
+
+Gets the board&#39;s short URI.
+
+### string ShortUrl { get; }
+
+Gets the board&#39;s short link (ID).
 
 ### string Url { get; }
 
@@ -691,6 +719,14 @@ The standard red board background.
 
 The standard light blue board background.
 
+### [WebColor](API-Boards#webcolor) BottomColor { get; }
+
+Gets the bottom color of a gradient background.
+
+### BoardBackgroundBrightness? Brightness { get; }
+
+Gets the brightness of the background.
+
 ### [WebColor](API-Boards#webcolor) Color { get; }
 
 Gets the color of a stock solid-color background.
@@ -710,6 +746,10 @@ Gets whether the image is tiled when displayed.
 ### [ReadOnlyBoardBackgroundScalesCollection](API-Boards#readonlyboardbackgroundscalescollection) ScaledImages { get; }
 
 Gets a collections of scaled background images.
+
+### [WebColor](API-Boards#webcolor) TopColor { get; }
+
+Gets the top color of a gradient background.
 
 # ReadOnlyBoardBackgroundScalesCollection
 
