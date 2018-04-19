@@ -10,6 +10,7 @@
 - [Supplying your own ReST client](Supplying-your-own-ReST-client-3)
 - [Webhooks](Webhooks-3)
 - [PowerUps](PowerUps-3)
+- [Licensing](Licensing-3)
 - [Support](Support)
 
 #### API Documentation

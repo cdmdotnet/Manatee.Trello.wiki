@@ -19,14 +19,6 @@
         {
             "assembly": "Manatee.Trello",
             "type": "Manatee.Trello.ReadOnlyPowerUpDataCollection"
-        },
-        {
-            "assembly": "Manatee.Trello",
-            "type": "Manatee.Trello.OrganizationMembershipCollection"
-        },
-        {
-            "assembly": "Manatee.Trello",
-            "type": "Manatee.Trello.OrganizationPreferences"
         }
     ]
 }
