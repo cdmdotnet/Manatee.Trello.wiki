@@ -44,19 +44,26 @@ Features:
         - Move to list
         - Reorder
     - Organizations (Teams)
-        - Read/Create/Update/Delete
+        - Add/Edit/Delete
         - Read/Set org-wide preferences & permissions
         - Add/Remove members
-        - Read/Update/Clear custom field data
+        - Add/Edit/Clear custom field data
     - Members
         - Read public member data
-        - Read/Update authenticated member
+        - Read/Update authenticated member data
+        - Read notifications for authenticated member
     - PowerUps
         - Provided base class
     - Searches
         - General search
         - Member search
         - Refresh to rerun query
+    - Tokens
+        - Read/Delete
+    - Webhooks
+        - Add/Edit/Delete
+
+The free version will permit 500 downloads and 500 uploads per hour.  If you need more than this, please consider [purchasing a license](Licensing-3).
 
 # How it all started
 

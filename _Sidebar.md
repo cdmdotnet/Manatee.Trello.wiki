@@ -1,7 +1,6 @@
 ### General Information
 
 - [Home](Home)
-- [Trello architecture](Trello-Architecture-3)
 - [Getting started](Getting-started-3)
 - [ReST request processing](ReST-request-processing-3)
 - [Configuration](Configuration-3)
