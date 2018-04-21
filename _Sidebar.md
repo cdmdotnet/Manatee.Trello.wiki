@@ -1,6 +1,42 @@
-#### General Information
+## General Information
 
-- [Home](Home.md)
+- [Home](Home)
+- [Getting started](Getting-started-3)
+- [ReST request processing](ReST-request-processing-3)
+- [Configuration](Configuration-3)
+- [Logging](Logging-3)
+- [Supplying your own JSON serializer](Supplying-your-own-JSON-serializer-3)
+- [Supplying your own ReST client](Supplying-your-own-ReST-client-3)
+- [Webhooks](Webhooks-3)
+- [PowerUps](PowerUps-3)
+- [Licensing](Licensing-3)
+- [Support](Support)
+
+## API Documentation
+
+- [Configuration](API-Configuration-3)
+- [Actions](API-Actions-3)
+- [Attachments](API-Attachments-3)
+- [Boards](API-Boards-3)
+- [Cards](API-Cards-3)
+- [CheckLists & CheckItems](API-CheckLists-3)
+- [Labels](API-Labels-3)
+- [Lists](API-Lists-3)
+- [Members](API-Members-3)
+- [Notifications](API-Notifications-3)
+- [Organizations (Teams)](API-Organizations-3)
+- [Power-ups](API-Power-Ups-3)
+- [Searching](API-Searching-3)
+- [Stickers](API-Stickers-3)
+- [Tokens](API-Tokens-3)
+- [Webhooks](API-Webhooks-3)
+- [Exceptions](API-Exceptions-3)
+- [Other Common Types](API-Common-Types-3)
+- [Implementing a JSON Provider](API-Json-3)
+- [Implementing a REST Provider](API-Rest-3)
+
+## Version 2
+
 - [Trello architecture](Trello-Architecture)
 - [Getting started](Getting-started)
 - [ReST request processing](ReST-request-processing)
@@ -10,9 +46,8 @@
 - [Supplying your own ReST client](Supplying-your-own-ReST-client)
 - [Webhooks](Webhooks)
 - [PowerUps](PowerUps)
-- [Support](Support)
 
-#### API Documentation
+### API Documentation
 
 - [Configuration](API-Configuration)
 - [Actions](API-Actions)
