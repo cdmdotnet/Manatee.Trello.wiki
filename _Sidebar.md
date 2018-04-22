@@ -4,7 +4,6 @@
 - [Getting started](Getting-started-3)
 - [ReST request processing](ReST-request-processing-3)
 - [Configuration](Configuration-3)
-- [Logging](Logging-3)
 - [Supplying your own JSON serializer](Supplying-your-own-JSON-serializer-3)
 - [Supplying your own ReST client](Supplying-your-own-ReST-client-3)
 - [Webhooks](Webhooks-3)
