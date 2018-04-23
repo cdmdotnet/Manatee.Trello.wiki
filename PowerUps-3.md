@@ -6,7 +6,9 @@ To support this new feature and allow anyone to create their own power-up, they 
 
 > **NOTE** Prior to its integration into the primary API, Custom Fields was published as a separate Nuget package.  It has been integrated as of version 3.
 
-This section describes the base functionality in Manatee.Trello for implementing power-ups, using the Custom Fields power-up (provided by Manatee.Trello.CustomFields) as an example.
+This section describes the base functionality in Manatee.Trello for implementing power-ups.
+
+Although it's no longer a power-up this section still uses the Custom Fields power-up implementation as an example.  I'll update the wiki when I create a new power-up.  Really, nothing about the particulars of implementing a power-up have changed, so the example is still valid.
 
 # Data organization
 

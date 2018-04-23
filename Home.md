@@ -1,4 +1,4 @@
-Manatee.Trello is a .Net wrapper for [Trello’s RESTful API](https://developers.trello.com/advanced-reference) written C#.  The goal of this library is to expose the functionality of Trello as an intuitive, fully object-oriented design that allows the developer to interact with Trello objects in a familiar way.
+Manatee.Trello is a .Net wrapper for [Trello’s RESTful API](https://developers.trello.com/advanced-reference) written C#.  The goal of this library is to expose the functionality of Trello as an intuitive, fully object-oriented design that allows the developer to interact with Trello objects in a way familiar to the average .Net developer.
 
 Every object possesses the properties one would expect to find by simply using the [Trello web UI](http://trello.com).  For example, a Board has a collection of Lists, each of which has a collection of Cards.  A Card also references back to the List and Board in which it is contained.
 
@@ -15,7 +15,7 @@ Features:
 - All entities implement interfaces to support unit testing & dependency injection
 - Extensible framework to support Trello PowerUps
 - CustomFields, Voting, and Card Aging PowerUps built in (must be enabled on the board)
-- Supports simultaneous usage of multiple accounts
+- Supports simultaneous usage of multiple Trello accounts
 - Entity caching to avoid unnecessary duplication of entities
 - Seams available for providing custom implementations of:
     - Cache
