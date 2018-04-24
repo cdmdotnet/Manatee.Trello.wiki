@@ -2,11 +2,15 @@
     "sections":[
         {
             "assembly":"Manatee.Trello",
-            "type":"Manatee.Trello.Exceptions.TrelloInteractionException"
+            "type":"Manatee.Trello.TrelloInteractionException"
         },
         {
             "assembly":"Manatee.Trello",
-            "type":"Manatee.Trello.Exceptions.ValidationException`1"
+            "type":"Manatee.Trello.ValidationException`1"
+        },
+        {
+            "assembly":"Manatee.Trello",
+            "type":"Manatee.Trello.LicenseException"
         }
     ]
 }

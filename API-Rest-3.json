@@ -5,8 +5,8 @@
 			"type":"Manatee.Trello.Rest.IRestClientProvider"
 		},
 		{
-			"assembly":"Manatee.Trello.WebApi",
-			"type":"Manatee.Trello.WebApi.WebApiClientProvider"
+			"assembly":"Manatee.Trello",
+			"type":"Manatee.Trello.Rest.DefaultRestClientProvider"
 		},
 		{
 			"assembly":"Manatee.Trello",
@@ -15,10 +15,6 @@
 		{
 			"assembly":"Manatee.Trello",
 			"type":"Manatee.Trello.Rest.IRestRequestProvider"
-		},
-		{
-			"assembly":"Manatee.Trello.WebApi",
-			"type":"Manatee.Trello.WebApi.WebApiRequestProvider"
 		},
 		{
 			"assembly":"Manatee.Trello",

@@ -2,10 +2,6 @@
     "sections":[
         {
             "assembly":"Manatee.Trello",
-            "type":"Manatee.Trello.Webhook"
-        },
-        {
-            "assembly":"Manatee.Trello",
             "type":"Manatee.Trello.Webhook`1"
         }
     ]

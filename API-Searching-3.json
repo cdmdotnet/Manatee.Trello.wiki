@@ -6,7 +6,7 @@
         },
         {
             "assembly":"Manatee.Trello",
-            "type":"Manatee.Trello.SearchFor"
+            "type":"Manatee.Trello.SearchQuery"
         },
         {
             "assembly": "Manatee.Trello",

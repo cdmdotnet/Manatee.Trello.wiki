@@ -9,8 +9,8 @@
 			"type":"Manatee.Trello.Json.IDeserializer"
 		},
 		{
-			"assembly":"Manatee.Trello.ManateeJson",
-			"type":"Manatee.Trello.ManateeJson.ManateeSerializer"
+			"assembly":"Manatee.Trello",
+			"type":"Manatee.Trello.Json.DefaultJsonSerializer"
 		},
 		{
 			"assembly":"Manatee.Trello",
@@ -29,8 +29,8 @@
 			"type":"Manatee.Trello.Json.IJsonFactory"
 		},
 		{
-			"assembly":"Manatee.Trello.ManateeJson",
-			"type":"Manatee.Trello.ManateeJson.ManateeFactory"
+			"assembly":"Manatee.Trello",
+			"type":"Manatee.Trello.Json.DefaultJsonFactory"
 		},
 		{
 			"assembly":"Manatee.Trello",
