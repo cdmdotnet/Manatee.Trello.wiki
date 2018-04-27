@@ -1,4 +1,4 @@
-Out of the box, Manatee.Trello supports 500 downloads and 500 uploads per hour.  If more activity is required for your application, please purchase a license.
+Out of the box, Manatee.Trello supports 300 downloads and 150 uploads per hour.  If more activity is required for your application, please purchase a license.
 
 Licenses come in three varieties:
 
