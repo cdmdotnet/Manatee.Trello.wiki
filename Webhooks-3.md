@@ -15,6 +15,8 @@ The URI which is passed in must be set up to receive POST messages.  Within the 
 
 > **NOTE** In the example above, the member is cached upon creation.  If a message is received for an entity which has not been downloaded, there is no change.
 
+> **IMPORTANT** When you create a webhook, Trello will make a HEAD request to callbackURL you provide to verify that it is a valid URL. Failing to respond to the HEAD request will result in the webhook failing to be created.
+
 # Working with webhooks
 
 There are several properties on the `Webhook` entity that you can use to modify its behavior.
